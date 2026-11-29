@@ -89,17 +89,17 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\frac{dy}{dx}$, $f'(x)$, $\dot{x}$ | First derivative | MP | $\dot{x}$, a derivative with respect to time, appears only in the private notes |
 | $\frac{d^2y}{dx^2}$, $f''(x)$ | Second derivative | MP | |
 | $\frac{\partial f}{\partial x}$, $f_x$, $\partial_x f$ | Partial derivative | MP, QF | Subscripts such as $V_S$, $w_\tau$, $w_y$ are partial derivatives |
-| $\frac{\partial^2 f}{\partial x\,\partial y}$ | Mixed partial derivative | MP | |
+| $\frac{\partial^2 f}{\partial x\thinspace\partial y}$ | Mixed partial derivative | MP | |
 | $\nabla f$, $\nabla_x f$ | Gradient (vector of partial derivatives) | — | |
-| $\int f(x)\,dx$, $\int_a^b f(x)\,dx$ | Indefinite and definite integral | MP | |
+| $\int f(x)\	hinspace dx$, $\int_a^b f(x)\	hinspace dx$ | Indefinite and definite integral | MP | |
 | $\iint$ | Double integral | — | |
 | $\lim_{x \to a}$ | Limit | MP | |
 | $\delta x$ | A small (finite) increment of $x$ | QF | $\delta t$ is a small time step |
 | $\Delta x$ | A finite change in $x$ | MP, QF | $\Delta t$ is a time step; $\Delta$ is also the option delta |
 | $h$ | Step size in a finite difference | MP | |
 | $h(x)$ | A smooth test function in a derivation | — | Not the step size $h$ |
-| $O(h^n)$ | Order of the error, $\le c\,h^n$ for small $h$ | MP, QF | |
-| $u, v$ | Parts in integration by parts, $\int u\,dv = uv - \int v\,du$; the substitution variable | MP | |
+| $O(h^n)$ | Order of the error, $\le c\	hinspace h^n$ for small $h$ | MP, QF | |
+| $u, v$ | Parts in integration by parts, $\int u\	hinspace dv = uv - \int v\	hinspace du$; the substitution variable | MP | |
 | $x(t), y(t)$ | Parametric curve | MP | |
 | $L(x, y, \lambda)$, $\mathcal{L}$ | Lagrangian | MP | |
 | $\lambda$ | Lagrange multiplier | MP | |
@@ -126,7 +126,7 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\mathrm{tr}(A)$ | Trace | — | |
 | $\mathrm{diag}(\sigma)$ | Diagonal matrix with $\sigma$ on the diagonal | MP, QF | |
 | $I$, $I_n$ | Identity matrix | MP | Also an information set; see [Time series](#time-series-and-econometrics) |
-| $\mathbf{0}$, $\mathbf{1}$ | Vector of zeros; vector of ones | MP | $\mathbf{1}_{A}$ is also an indicator; see [Probability](#probability-and-statistics) |
+| $\mathbf{0}$, $\mathbf{1}$ | Vector of zeros; vector of ones | MP | $\mathbf 1_A$ is also an indicator; see [Probability](#probability-and-statistics) |
 | $\lambda$, $\mathbf{v}$ | Eigenvalue and eigenvector, $A\mathbf{v} = \lambda\mathbf{v}$ | MP | |
 | $\Lambda$, $Q$ | Diagonal matrix of eigenvalues; matrix of eigenvectors, $A = Q \Lambda Q^\top$ | — | |
 | $L$, $U$ | Lower and upper triangular factors (Cholesky, LU) | — | |
@@ -168,7 +168,7 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $t_\nu$, $\nu$ | Student's $t$ distribution; degrees of freedom | MP | |
 | $\chi^2_k$ | Chi-squared distribution with $k$ degrees of freedom | — | |
 | $f(x)$, $F(x)$ | PDF, CDF | MP, QF | $f_{\mathbb{Q}}$ is the risk-neutral density |
-| $\mathbf{1}_{A}$, $\mathbf{1}_{\lbrace S_T \ge K \rbrace}$ | Indicator: 1 if $A$ holds, else 0 | — | |
+| $\mathbf 1_A$, $\mathbf 1_{\lbrace S_T \ge K \rbrace}$ | Indicator: 1 if $A$ holds, else 0 | — | |
 | $\boldsymbol{\mu}$, $\Sigma$, $\boldsymbol{\Sigma}$ | Mean vector; covariance matrix | MP, QF | |
 | $\mathbf{R}$, $R$ | Correlation matrix, $\Sigma = DRD$ | MP, QF | Also a return; see [Overloaded symbols](#overloaded-symbols) |
 | $H_0$, $H_1$ | Null and alternative hypotheses | — | |
@@ -210,30 +210,30 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\theta_t$ | Girsanov kernel (market price of risk) | — | |
 | $\mathcal{F}_t$ | Filtration: the information known at time $t$ | — | |
 | $M_t$ | Martingale | — | |
-| $dS = \mu S\,dt + \sigma S\,dW_t$ | Geometric Brownian motion | MP, QF | |
+| $dS = \mu S\	hinspace dt + \sigma S\	hinspace dW_t$ | Geometric Brownian motion | MP, QF | |
 | $\mu$ | Drift | MP, QF | |
 | $\sigma$ | Volatility (diffusion coefficient) | MP, QF | |
-| $A(\cdot)$, $B(\cdot)$ | Drift and diffusion of a general SDE, $dG = A\,dt + B\,dX$ | — | Sometimes the other way round, $dS = A\,dW_t + B\,dt$: read which differential each multiplies |
+| $A(\cdot)$, $B(\cdot)$ | Drift and diffusion of a general SDE, $dG = A\	hinspace dt + B\	hinspace dX$ | — | Sometimes the other way round, $dS = A\	hinspace dW_t + B\	hinspace dt$: read which differential each multiplies |
 | $G$ | A generic diffusion process | — | $A$, $B$, $C$ can also be constants inside a particular SDE |
 | $\delta W$ | Brownian increment over a finite step $\delta t$ | — | |
-| $\psi = \sqrt{dt}\,\phi$ | Standard normal draw scaled to one time step | — | Mean $0$, variance $dt$ |
+| $\psi = \sqrt{dt}\thinspace\phi$ | Standard normal draw scaled to one time step | — | Mean $0$, variance $dt$ |
 | $F(W_t, t)$ | Function of Brownian motion and time in Itô's lemma | — | $q(t)$ is an arbitrary function of time added to $F$ |
-| $\overline{F}(W_t)$, $G(W_\tau)$ | Boundary term and integrand of the time integral when a stochastic integral is rewritten | — | $\int_0^t f(W_\tau)\,dW_\tau = \overline{F}(W_t) + \int_0^t G(W_\tau)\,d\tau$ |
+| $\overline{F}(W_t)$, $G(W_\tau)$ | Boundary term and integrand of the time integral when a stochastic integral is rewritten | — | $\int_0^t f(W_\tau)\	hinspace dW_\tau = \overline{F}(W_t) + \int_0^t G(W_\tau)\	hinspace d\tau$ |
 | $F_t$, $G_t$; $F_0$, $G_0$ | A process defined as a function of $W_t$ and $t$; its starting value | — | $F_t$ is not a forward price here |
 | $Y = f(Z)$ | A process $Z$ and its transform $Y$ | — | e.g. $Z = \log y$, so $Y = e^Z = y$; $Z$ is not a normal draw here |
-| $\alpha$, $\beta$, $\delta$ | Drift constant, mean-reversion speed and diffusion constant of a log process | — | $d(\log y) = (\alpha - \beta\log y)\,dt + \delta\,dW_t$ |
+| $\alpha$, $\beta$, $\delta$ | Drift constant, mean-reversion speed and diffusion constant of a log process | — | $d(\log y) = (\alpha - \beta\log y)\	hinspace dt + \delta\	hinspace dW_t$ |
 | $m(t)$ | Mean of a stochastic process at time $t$ | — | Found by averaging its SDE, e.g. $dm/dt = \tfrac{1}{2}(\ln a)^2 m$ for $a^{W_t}$ |
-| $\int_0^t H_\tau\,dW_\tau$ | Stochastic (Itô) integral of the integrand $H$ | — | $\tau$ is the running time; each $H_{t_i}$ is taken at the start of its step |
+| $\int_0^t H_\tau\	hinspace dW_\tau$ | Stochastic (Itô) integral of the integrand $H$ | — | $\tau$ is the running time; each $H_{t_i}$ is taken at the start of its step |
 | $W_i$ | Brownian motion after $i$ time steps | — | $W_{i+1} - W_i$ is the next increment |
 | $(dW)^2 = dt$ | Itô multiplication rule | — | |
 | $-\tfrac{1}{2}\sigma^2$ | Itô correction | QF | |
 | $p(y, t; y', t')$ | Transition probability density | — | Used in Fokker–Planck and backward Kolmogorov equations |
 | $p(r, t)$, $p_\infty(r)$ | Probability density of a process; its steady state | — | |
-| $u(r, t)$, $w(r, t)$ | Drift and diffusion in the Fokker–Planck equation | — | $dr = u\,dt + w\,dW_t$ |
+| $u(r, t)$, $w(r, t)$ | Drift and diffusion in the Fokker–Planck equation | — | $dr = u\	hinspace dt + w\	hinspace dW_t$ |
 | $J$ | Probability flux | — | $J = up - \tfrac{1}{2}\partial_r(w^2 p)$; zero at a no-flow boundary |
 | $\nu$, $\beta$ | Scale and power of a rate-dependent diffusion | — | $w = \nu r^\beta$ |
 | $c^2$ | Diffusion coefficient of a random walk | — | |
-| $\gamma$, $\kappa$ | Mean-reversion speed | — | Vasicek: $dr = \gamma(\bar{r} - r)\,dt + \sigma\,dX$, or $\kappa(\theta - r)$ |
+| $\gamma$, $\kappa$ | Mean-reversion speed | — | Vasicek: $dr = \gamma(\bar{r} - r)\	hinspace dt + \sigma\	hinspace dX$, or $\kappa(\theta - r)$ |
 | $\bar{r}$, $\theta$ | Long-run mean level | — | |
 | $\phi$, $\varepsilon$ | Standard normal draw in a discretised SDE, e.g. $\sigma\phi\sqrt{\delta t}$ | MP | QF writes $Z$ |
 
@@ -269,7 +269,7 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $p$ | Risk-neutral probability of an up move | QF | |
 | $p^{\mathbb{P}}$ | Real-world probability of an up move, $\frac{e^{\mu\Delta t} - d}{u - d}$ | QF | Does not enter the price |
 | $V^+$, $V^-$ | Option values after an up and a down move in a binomial tree | QF | |
-| $S_{i,j}$, $V_{i,j}$ | Stock price and option value at node $(i, j)$ of a tree: step $i$, after $j$ down moves | QF | |
+| $S_{i	hinspace j}$, $V_{i	hinspace j}$ | Stock price and option value at node $(i, j)$ of a tree: step $i$, after $j$ down moves | QF | |
 | $D_T$, $F_T$ | Discount factor and forward price to $T$ | — | |
 | $\kappa$, $\nu$ | Transaction cost rate; shares traded | — | |
 | $\Lambda(S)$ | Exotic payoff in static hedging | — | |
@@ -282,9 +282,9 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\sigma_{\text{imp}}$, $\sigma^{\text{mkt}}_{ij}$ | Implied volatility; market quote at expiry $T_i$, strike $K_j$ | QF | |
 | $\sigma_{\text{loc}}$ | Local volatility (Dupire) | — | |
 | $y = \ln(K/F_T)$ | Log-moneyness | — | Also a generic variable |
-| $w(T, y) = T\,\sigma_{\text{imp}}^2$ | Total implied variance | — | Also portfolio weights |
+| $w(T, y) = T\thinspace\sigma_{\text{imp}}^2$ | Total implied variance | — | Also portfolio weights |
 | $g$ | Denominator of the Dupire formula in $(w, y)$ form | — | |
-| $\text{RR}_{25}$, $\text{BF}_{25}$ | 25-delta risk reversal (call vol minus put vol, a measure of skew) and butterfly (average wing vol minus ATM vol, a measure of curvature) | — | FX quoting convention |
+| $`\text{RR}_{25}`$, $`\text{BF}_{25}`$ | 25-delta risk reversal (call vol minus put vol, a measure of skew) and butterfly (average wing vol minus ATM vol, a measure of curvature) | — | FX quoting convention |
 
 ## Interest rates and fixed income
 
@@ -360,7 +360,7 @@ The same letter means different things in different places.  Read the context.
 | $\nu$ | Degrees of freedom; shares traded; a drift constant; a diffusion scale.  Vega is $\mathcal{V}$, never $\nu$ |
 | $\tau$ | Time to expiry $T - t$; running time inside an integral; Black–Litterman scaling constant |
 | $\alpha$, $\beta$ | Significance level; Jensen's alpha and market beta; GARCH coefficients; exponents in a PDE substitution; drift constant and mean-reversion speed; $\beta$ is also a power in a diffusion |
-| $\psi$ | Uniform variates or a sampling density; a scaled normal draw $\sqrt{dt}\,\phi$ |
+| $\psi$ | Uniform variates or a sampling density; a scaled normal draw $\sqrt{dt}\thinspace\phi$ |
 | $a$, $b$ | Polynomial coefficients; constant PDE coefficients; $a$ is also the base of $a^x$ and a constant inside an SDE solution |
 | $u$, $v$ | Parts in integration by parts; unknown functions in a PDE; $u$ is also an up factor, an error term and a drift; $v$ is also a variance |
 | $T$ | Expiry date; time to expiry in years (QF); sample length in time series |
