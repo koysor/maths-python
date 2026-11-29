@@ -91,15 +91,15 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\frac{\partial f}{\partial x}$, $f_x$, $\partial_x f$ | Partial derivative | MP, QF | Subscripts such as $V_S$, $w_\tau$, $w_y$ are partial derivatives |
 | $\frac{\partial^2 f}{\partial x\thinspace\partial y}$ | Mixed partial derivative | MP | |
 | $\nabla f$, $\nabla_x f$ | Gradient (vector of partial derivatives) | — | |
-| $\int f(x)\	hinspace dx$, $\int_a^b f(x)\	hinspace dx$ | Indefinite and definite integral | MP | |
+| $\int f(x)\thinspace dx$, $\int_a^b f(x)\thinspace dx$ | Indefinite and definite integral | MP | |
 | $\iint$ | Double integral | — | |
 | $\lim_{x \to a}$ | Limit | MP | |
 | $\delta x$ | A small (finite) increment of $x$ | QF | $\delta t$ is a small time step |
 | $\Delta x$ | A finite change in $x$ | MP, QF | $\Delta t$ is a time step; $\Delta$ is also the option delta |
 | $h$ | Step size in a finite difference | MP | |
 | $h(x)$ | A smooth test function in a derivation | — | Not the step size $h$ |
-| $O(h^n)$ | Order of the error, $\le c\	hinspace h^n$ for small $h$ | MP, QF | |
-| $u, v$ | Parts in integration by parts, $\int u\	hinspace dv = uv - \int v\	hinspace du$; the substitution variable | MP | |
+| $O(h^n)$ | Order of the error, $\le c\thinspace h^n$ for small $h$ | MP, QF | |
+| $u, v$ | Parts in integration by parts, $\int u\thinspace dv = uv - \int v\thinspace du$; the substitution variable | MP | |
 | $x(t), y(t)$ | Parametric curve | MP | |
 | $L(x, y, \lambda)$, $\mathcal{L}$ | Lagrangian | MP | |
 | $\lambda$ | Lagrange multiplier | MP | |
@@ -210,30 +210,30 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\theta_t$ | Girsanov kernel (market price of risk) | — | |
 | $\mathcal{F}_t$ | Filtration: the information known at time $t$ | — | |
 | $M_t$ | Martingale | — | |
-| $dS = \mu S\	hinspace dt + \sigma S\	hinspace dW_t$ | Geometric Brownian motion | MP, QF | |
+| $dS = \mu S\thinspace dt + \sigma S\thinspace dW_t$ | Geometric Brownian motion | MP, QF | |
 | $\mu$ | Drift | MP, QF | |
 | $\sigma$ | Volatility (diffusion coefficient) | MP, QF | |
-| $A(\cdot)$, $B(\cdot)$ | Drift and diffusion of a general SDE, $dG = A\	hinspace dt + B\	hinspace dX$ | — | Sometimes the other way round, $dS = A\	hinspace dW_t + B\	hinspace dt$: read which differential each multiplies |
+| $A(\cdot)$, $B(\cdot)$ | Drift and diffusion of a general SDE, $dG = A\thinspace dt + B\thinspace dX$ | — | Sometimes the other way round, $dS = A\thinspace dW_t + B\thinspace dt$: read which differential each multiplies |
 | $G$ | A generic diffusion process | — | $A$, $B$, $C$ can also be constants inside a particular SDE |
 | $\delta W$ | Brownian increment over a finite step $\delta t$ | — | |
 | $\psi = \sqrt{dt}\thinspace\phi$ | Standard normal draw scaled to one time step | — | Mean $0$, variance $dt$ |
 | $F(W_t, t)$ | Function of Brownian motion and time in Itô's lemma | — | $q(t)$ is an arbitrary function of time added to $F$ |
-| $\overline{F}(W_t)$, $G(W_\tau)$ | Boundary term and integrand of the time integral when a stochastic integral is rewritten | — | $\int_0^t f(W_\tau)\	hinspace dW_\tau = \overline{F}(W_t) + \int_0^t G(W_\tau)\	hinspace d\tau$ |
+| $\overline{F}(W_t)$, $G(W_\tau)$ | Boundary term and integrand of the time integral when a stochastic integral is rewritten | — | $\int_0^t f(W_\tau)\thinspace dW_\tau = \overline{F}(W_t) + \int_0^t G(W_\tau)\thinspace d\tau$ |
 | $F_t$, $G_t$; $F_0$, $G_0$ | A process defined as a function of $W_t$ and $t$; its starting value | — | $F_t$ is not a forward price here |
 | $Y = f(Z)$ | A process $Z$ and its transform $Y$ | — | e.g. $Z = \log y$, so $Y = e^Z = y$; $Z$ is not a normal draw here |
-| $\alpha$, $\beta$, $\delta$ | Drift constant, mean-reversion speed and diffusion constant of a log process | — | $d(\log y) = (\alpha - \beta\log y)\	hinspace dt + \delta\	hinspace dW_t$ |
+| $\alpha$, $\beta$, $\delta$ | Drift constant, mean-reversion speed and diffusion constant of a log process | — | $d(\log y) = (\alpha - \beta\log y)\thinspace dt + \delta\thinspace dW_t$ |
 | $m(t)$ | Mean of a stochastic process at time $t$ | — | Found by averaging its SDE, e.g. $dm/dt = \tfrac{1}{2}(\ln a)^2 m$ for $a^{W_t}$ |
-| $\int_0^t H_\tau\	hinspace dW_\tau$ | Stochastic (Itô) integral of the integrand $H$ | — | $\tau$ is the running time; each $H_{t_i}$ is taken at the start of its step |
+| $\int_0^t H_\tau\thinspace dW_\tau$ | Stochastic (Itô) integral of the integrand $H$ | — | $\tau$ is the running time; each $H_{t_i}$ is taken at the start of its step |
 | $W_i$ | Brownian motion after $i$ time steps | — | $W_{i+1} - W_i$ is the next increment |
 | $(dW)^2 = dt$ | Itô multiplication rule | — | |
 | $-\tfrac{1}{2}\sigma^2$ | Itô correction | QF | |
 | $p(y, t; y', t')$ | Transition probability density | — | Used in Fokker–Planck and backward Kolmogorov equations |
 | $p(r, t)$, $p_\infty(r)$ | Probability density of a process; its steady state | — | |
-| $u(r, t)$, $w(r, t)$ | Drift and diffusion in the Fokker–Planck equation | — | $dr = u\	hinspace dt + w\	hinspace dW_t$ |
+| $u(r, t)$, $w(r, t)$ | Drift and diffusion in the Fokker–Planck equation | — | $dr = u\thinspace dt + w\thinspace dW_t$ |
 | $J$ | Probability flux | — | $J = up - \tfrac{1}{2}\partial_r(w^2 p)$; zero at a no-flow boundary |
 | $\nu$, $\beta$ | Scale and power of a rate-dependent diffusion | — | $w = \nu r^\beta$ |
 | $c^2$ | Diffusion coefficient of a random walk | — | |
-| $\gamma$, $\kappa$ | Mean-reversion speed | — | Vasicek: $dr = \gamma(\bar{r} - r)\	hinspace dt + \sigma\	hinspace dX$, or $\kappa(\theta - r)$ |
+| $\gamma$, $\kappa$ | Mean-reversion speed | — | Vasicek: $dr = \gamma(\bar{r} - r)\thinspace dt + \sigma\thinspace dX$, or $\kappa(\theta - r)$ |
 | $\bar{r}$, $\theta$ | Long-run mean level | — | |
 | $\phi$, $\varepsilon$ | Standard normal draw in a discretised SDE, e.g. $\sigma\phi\sqrt{\delta t}$ | MP | QF writes $Z$ |
 
@@ -269,7 +269,7 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $p$ | Risk-neutral probability of an up move | QF | |
 | $p^{\mathbb{P}}$ | Real-world probability of an up move, $\frac{e^{\mu\Delta t} - d}{u - d}$ | QF | Does not enter the price |
 | $V^+$, $V^-$ | Option values after an up and a down move in a binomial tree | QF | |
-| $S_{i	hinspace j}$, $V_{i	hinspace j}$ | Stock price and option value at node $(i, j)$ of a tree: step $i$, after $j$ down moves | QF | |
+| $S_{i,j}$, $V_{i,j}$ | Stock price and option value at node $(i, j)$ of a tree: step $i$, after $j$ down moves | QF | |
 | $D_T$, $F_T$ | Discount factor and forward price to $T$ | — | |
 | $\kappa$, $\nu$ | Transaction cost rate; shares traded | — | |
 | $\Lambda(S)$ | Exotic payoff in static hedging | — | |
