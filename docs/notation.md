@@ -46,19 +46,34 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $A \cup B$, $A \cap B$, $A \subset B$ | Union, intersection, subset | — | |
 | $A'$ | Complement of event $A$ | — | Also the transpose of a matrix; see [Linear algebra](#linear-algebra) |
 | $\emptyset$, $\mathcal{S}$ | Empty set; sample space | — | $\mathcal{S}$ is also a state space in reinforcement learning |
+| $\lbrace 2, 4, 6 \rbrace$ | The set with the members listed | — | |
+| $(a, b)$, $[a, b]$, $[a, b)$ | Open, closed and half-open intervals | — | $\infty$ always takes a round bracket, as in $[0, \infty)$ |
+| $\overline{\mathbb{Q}}$ | Irrational numbers: the reals that are not rational | — | A bar also marks a complex conjugate $\bar{z}$ or a sample mean $\bar{x}$ |
 | $\forall$, $\exists$ | For all, there exists | — | |
-| $\Rightarrow$, $\iff$ | Implies, if and only if | MP | |
+| $\Rightarrow$, $\Longrightarrow$, $\iff$ | Implies, if and only if | MP, QF | $\Longrightarrow$ is the same as $\Rightarrow$, written long between displayed steps |
+| $\longrightarrow$, $\xrightarrow{n \to \infty}$ | Leads to; tends to, under the condition written over the arrow | — | |
+| $\mapsto$ | Maps to, as in $\mathbf{x} \mapsto A\mathbf{x}$ | — | |
+| s.t. | Such that | — | |
 | $\approx$, $\propto$, $\equiv$ | Approximately equal, proportional to, identically equal / equivalent | MP, QF | |
+| $\neq$ | Not equal to | MP | |
+| $\pm$ | Plus or minus: $2 \pm 3i$ is the pair $2 + 3i$ and $2 - 3i$ | MP, QF | In a formula such as $(A \pm B)_{ij} = a_{ij} \pm b_{ij}$, read it once with each sign |
+| $\cdot$ | Multiplication of numbers | MP | Between vectors it is the dot product; see [Linear algebra](#linear-algebra) |
+| $\dots$, $\ldots$, $\cdots$ | And so on, continuing the pattern | MP, QF | $\cdots$ is centred, for use between operators: $1 + 2 + \cdots + n$ |
 | $\ll$, $\gg$ | Much less than, much greater than | — | |
 | $\infty$ | Infinity | MP, QF | |
+| $x \to a$ | $x$ tends to $a$: gets arbitrarily close without reaching it | MP | $x \to \infty$: $x$ grows without bound |
+| $^\circ$ | Degrees, $180^\circ = \pi$ radians | — | |
 | $\sum$, $\prod$ | Sum, product | MP, QF | |
 | $n!$, $\binom{n}{k}$ | Factorial; binomial coefficient, $\frac{n!}{k!(n-k)!}$ | MP, QF | |
+| $(-1)^n$ | A sign that alternates with $n$ | — | |
 | $\lvert x \rvert$ | Absolute value | MP, QF | |
 | $\lfloor x \rfloor$, $\lceil x \rceil$ | Floor, ceiling | — | |
 | $\max$, $\min$, $\arg\max$, $\arg\min$, $\sup$, $\inf$ | Maximum, minimum, the argument achieving them, supremum, infimum | MP, QF | |
 | $x^+$, $(x)^+$ | $\max(x, 0)$ | — | Payoffs are usually written with $\max$ in QF |
 | $x^*$ | Optimal value of $x$ | QF | $w^*$ is the optimal weight |
 | $a \bmod n$ | Remainder after dividing $a$ by $n$ | — | |
+| $\begin{cases} \ldots \end{cases}$ | Piecewise definition: use the line whose condition holds | MP | |
+| $\underbrace{\ldots}_{\text{label}}$ | A brace naming the term above it | MP | |
 
 ## Algebra, functions and logarithms
 
@@ -66,21 +81,27 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 |---|---|---|---|
 | $f(x)$, $g(x)$ | Functions of $x$ | MP, QF | |
 | $f^{-1}$ | Inverse function | — | Not $1/f$ |
-| $f \circ g$ | Composition, $f(g(x))$ | — | |
+| $f \circ g$, $fg(x)$ | Composition, $f(g(x))$ | — | $fg$ is the A Level form: apply $g$ first |
 | $e$ | Euler's number, $2.71828\ldots$ | MP, QF | |
 | $\exp(x)$ | $e^x$ | MP, QF | |
 | $\ln x$ | Natural logarithm (base $e$) | MP, QF | |
 | $\log x$, $\log_b x$ | Logarithm; to base $b$ | MP | Unsubscripted $\log$ means $\ln$ in the finance material |
 | $i$ | Imaginary unit, $i^2 = -1$ | MP | Also an index; see [Overloaded symbols](#overloaded-symbols) |
 | $z = a + bi$, $\bar{z}$, $\lvert z \rvert$ | Complex number, its conjugate, its modulus | MP | |
-| $\sin, \cos, \tan, \sec, \mathrm{cosec}, \cot$ | Trigonometric functions | MP | |
+| $\arg z$; $z = re^{i\theta}$ | Argument of $z$; polar form with modulus $r$ and argument $\theta$ | — | $r$ is not a rate here; $e^{i\theta} = \cos\theta + i\sin\theta$ |
+| $\alpha \pm i\beta$ | A complex-conjugate pair, real part $\alpha$, imaginary part $\beta$ | — | Roots of a real auxiliary equation come in such pairs |
+| $\sin, \cos, \tan, \sec, \mathrm{cosec}, \cot$ | Trigonometric functions | MP | $\sin^2 x$ means $(\sin x)^2$; the exception is $\sin^{-1} x$ |
 | $\arcsin, \arctan$, $\sin^{-1}$ | Inverse trigonometric functions | — | $\sin^{-1}x$ means $\arcsin x$, not $1/\sin x$ |
 | $\sinh, \cosh, \tanh$ | Hyperbolic functions | — | |
+| $R\sin(x + \alpha)$ | Harmonic form of $a\sin x + b\cos x$: amplitude $R = \sqrt{a^2 + b^2}$, phase angle $\alpha$ | — | |
 | $\pi$ | $3.14159\ldots$ | MP, QF | Also a policy in reinforcement learning |
 | $a, b, c$ | Coefficients of a polynomial, e.g. $ax^2 + bx + c$ | MP | |
+| $\deg(p)$ | Degree of a polynomial, its highest power | — | |
+| $F(x, y) = 0$ | Implicit equation of a curve | — | |
 | $a^x$, $a$ | Exponential with constant base $a$ | — | $\frac{d}{dx}a^x = a^x \ln a$ |
 | $C$ | Constant of integration | MP | Also a call price; see [Overloaded symbols](#overloaded-symbols) |
 | $c_1$, $c_2$ | Constants of integration, when there are several | — | |
+| $A$, $B$, $C$, $D$, $E$ | Constants: in partial fractions, in a general solution, or unknowns in a trial solution | — | $\bar C$ is the conjugate of a complex constant $C$ |
 
 ## Calculus
 
@@ -88,12 +109,19 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 |---|---|---|---|
 | $\frac{dy}{dx}$, $f'(x)$, $\dot{x}$ | First derivative | MP | $\dot{x}$, a derivative with respect to time, appears only in the private notes |
 | $\frac{d^2y}{dx^2}$, $f''(x)$ | Second derivative | MP | |
+| $f^{(n)}(x)$, $\frac{d^n f}{dx^n}$, $y^{(n)}$ | $n$-th derivative | MP | The bracket marks a count of derivatives, not a power |
+| $\dot{y}$, $\ddot{y}$ | First and second derivatives with respect to $t$ | — | Also with respect to $t = \ln x$ in an Euler equation |
 | $\frac{\partial f}{\partial x}$, $f_x$, $\partial_x f$ | Partial derivative | MP, QF | Subscripts such as $V_S$, $w_\tau$, $w_y$ are partial derivatives |
 | $\frac{\partial^2 f}{\partial x\thinspace\partial y}$ | Mixed partial derivative | MP | |
 | $\nabla f$, $\nabla_x f$ | Gradient (vector of partial derivatives) | — | |
 | $\int f(x)\thinspace dx$, $\int_a^b f(x)\thinspace dx$ | Indefinite and definite integral | MP | |
-| $\iint$ | Double integral | — | |
-| $\lim_{x \to a}$ | Limit | MP | |
+| $\left[F(x)\right]_a^b$ | $F(b) - F(a)$, with $F$ an antiderivative | — | |
+| $I_n$ | An integral indexed by $n$, as in a reduction formula | — | Also the identity matrix $I_n$ |
+| $\iint$, $\iint_R f\thinspace dA$ | Double integral; over the region $R$, with area element $dA$ | — | In polar coordinates $dA = r\thinspace dr\thinspace d\theta$ |
+| $\lim_{x \to a}$ | Limit | MP | $L$ is often the value of the limit |
+| $\frac{0}{0}$, $\frac{\infty}{\infty}$ | Indeterminate forms of a limit | — | |
+| $\overset{\frac{0}{0}}{=}$ | An equals sign labelled with its reason, here a L'Hôpital step on a $\frac{0}{0}$ form | — | |
+| $x_0$ | The point a Taylor series is expanded about | — | Maclaurin series when $x_0 = 0$ |
 | $\delta x$ | A small (finite) increment of $x$ | QF | $\delta t$ is a small time step |
 | $\Delta x$ | A finite change in $x$ | MP, QF | $\Delta t$ is a time step; $\Delta$ is also the option delta |
 | $h$ | Step size in a finite difference | MP | |
@@ -103,6 +131,15 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $x(t), y(t)$ | Parametric curve | MP | |
 | $L(x, y, \lambda)$, $\mathcal{L}$ | Lagrangian | MP | |
 | $\lambda$ | Lagrange multiplier | MP | |
+| $D = f_{xx}f_{yy} - f_{xy}^2$ | Discriminant of the second-derivative test (the determinant of the Hessian) | — | $D > 0$ with $f_{xx} > 0$ is a minimum; $D < 0$ a saddle |
+| $y(a)$, $y'(a)$ | Value and gradient at $x = a$: an initial or boundary condition | — | |
+| $a_n(x), \ldots, a_0(x)$; $g(x)$ | Coefficients and forcing term of a linear ODE | — | |
+| $P(x)$, $Q(x)$; $\mu$ | The linear first-order ODE $y' + Py = Q$; its integrating factor $\mu = e^{\int P\thinspace dx}$ | — | $\mu$ is not a mean or drift here |
+| $p = y'$ | Substitution that lowers the order of an ODE | — | |
+| $m$ | Root of an auxiliary equation (trial $e^{mx}$) or indicial equation (trial $x^m$) | — | |
+| $y_c$, $y_p$ | Complementary function and particular integral | — | Also written CF and PI |
+| $W$ | Wronskian, a determinant of solutions and their derivatives | — | Not Brownian motion |
+| $t = \ln x$ | Substitution reducing an Euler equation to constant coefficients | — | $t$ is not time here |
 | $\xi$ | Similarity variable in a PDE, e.g. $\xi = y/\sqrt{t}$ | — | |
 | $u(x, t)$, $v(x, t)$ | Unknown functions in a PDE, before and after a substitution | — | $a$ and $b$ are constant coefficients in $u_t = u_{xx} + a u_x + b u$ |
 | $\alpha, \beta$ | Constants in the substitution $u = e^{\alpha x + \beta t}v$ | — | Chosen to reduce a PDE to the heat equation $v_t = v_{xx}$ |
@@ -113,15 +150,22 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | Symbol | Meaning | Used in | Notes |
 |---|---|---|---|
 | $\mathbf{a}, \mathbf{v}, \vec{v}$ | Vector | MP, QF | Bold lower case |
+| $a_1, \ldots, a_n$ | Components of the vector $\mathbf{a}$ | — | |
+| $\lambda$, $\mu$ | Scalars in a linear combination $\lambda\mathbf{u} + \mu\mathbf{v}$ | — | $\mu$ is not a mean here |
+| $\alpha, \beta, \gamma$ | Angles a vector makes with the axes; $\cos\alpha$, $\cos\beta$, $\cos\gamma$ are its direction cosines | — | |
 | $\hat{\mathbf{a}}$ | Unit vector, $\mathbf{a}/\lVert\mathbf{a}\rVert$ | MP | A hat also marks an estimate |
-| $\lVert \mathbf{a} \rVert$ | Euclidean norm (length) | MP | |
+| $\lVert \mathbf{a} \rVert$, $\lvert \mathbf{a} \rvert$ | Euclidean norm (length) | MP | A Level writes single bars |
 | $\mathbf{a} \cdot \mathbf{b}$, $\mathbf{a}^\top \mathbf{b}$ | Dot product | MP, QF | |
 | $\mathbf{a} \times \mathbf{b}$ | Cross product | MP | |
 | $A, B, \mathbf{A}$ | Matrix | MP, QF | |
+| $m \times n$ | Order of a matrix: $m$ rows by $n$ columns | — | |
+| $\begin{pmatrix} \ldots \end{pmatrix}$, $\begin{vmatrix} \ldots \end{vmatrix}$ | A matrix written out in full; its determinant | MP | |
+| $(A \mid \mathbf{b})$ | Augmented matrix of $A\mathbf{x} = \mathbf{b}$ | — | |
 | $a_{ij}$, $C_{ij}$ | Entry in row $i$, column $j$ | MP, QF | |
 | $A^\top$, $A'$ | Transpose | MP, QF | QF uses $^\top$; the private notes often use $'$, e.g. $w'\Sigma w$ |
 | $A^{-1}$ | Inverse | MP, QF | |
 | $\det(A)$, $\lvert A \rvert$ | Determinant | MP | |
+| $M_{ij}$, $A_{ij}$ | Minor and cofactor of entry $(i, j)$ | — | $A_{ij}$ is the cofactor, not the entry $a_{ij}$ |
 | $\mathrm{adj}(A)$ | Adjugate | — | |
 | $\mathrm{tr}(A)$ | Trace | — | |
 | $\mathrm{diag}(\sigma)$ | Diagonal matrix with $\sigma$ on the diagonal | MP, QF | |
@@ -129,6 +173,9 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\mathbf{0}$, $\mathbf{1}$ | Vector of zeros; vector of ones | MP | $\mathbf 1_A$ is also an indicator; see [Probability](#probability-and-statistics) |
 | $\lambda$, $\mathbf{v}$ | Eigenvalue and eigenvector, $A\mathbf{v} = \lambda\mathbf{v}$ | MP | |
 | $\Lambda$, $Q$ | Diagonal matrix of eigenvalues; matrix of eigenvectors, $A = Q \Lambda Q^\top$ | — | |
+| $P$, $D$ | Matrix of eigenvectors and diagonal matrix of eigenvalues, $A = PDP^{-1}$ | — | The A Level letters for $Q$ and $\Lambda$ |
+| $\Sigma^{1/2}$ | Matrix square root, a matrix whose square is $\Sigma$ | — | $\Sigma^{1/2} = PD^{1/2}P^\top$ |
+| $L^1$ norm | $\sum_i \lvert x_i \rvert$ | — | |
 | $L$, $U$ | Lower and upper triangular factors (Cholesky, LU) | — | |
 | $\mathbf{x} = A^{-1}\mathbf{b}$ | Solution of $A\mathbf{x} = \mathbf{b}$ | MP | |
 
@@ -138,6 +185,8 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 |---|---|---|---|
 | $X, Y, Z$ | Random variables | MP, QF | $Z$ is usually standard normal |
 | $x, y$ | Values (realisations) of $X, Y$ | MP, QF | |
+| $p_i$ | Probability of the value $x_i$ of a discrete random variable | — | |
+| $\mu_X$, $\sigma_X$ | Mean and standard deviation of $X$ | MP | |
 | $P(A)$, $\Pr(A)$, $\mathrm{P}(A)$ | Probability of event $A$ | MP, QF | Not the same as the measure $\mathbb{P}$ |
 | $P(A \mid B)$ | Conditional probability | — | |
 | $\mathbb{E}[X]$, $E[X]$, $E(X)$ | Expectation | MP, QF | Preferred: $\mathbb{E}[X]$ |
@@ -150,6 +199,11 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\sigma_{ij}$, $\sigma_{XY}$ | Covariance of $i$ and $j$ | MP, QF | |
 | $\rho$, $\rho_{XY}$, $\rho_{ij}$ | Correlation coefficient | MP, QF | Also the option Greek rho |
 | $\bar{x}$, $s$ | Sample mean, sample standard deviation | MP, QF | $\bar{\phi}$ is the sample mean of draws of $\phi$ |
+| $\bar{X}$ | Sample mean viewed as a random variable | — | |
+| $S_{xx}$, $S_{yy}$, $S_{xy}$ | Sums of squared deviations and of products of deviations, e.g. $S_{xy} = \sum (x - \bar{x})(y - \bar{y})$ | — | |
+| $Q_1$, $Q_3$, $\text{IQR}$ | Lower and upper quartiles; interquartile range $Q_3 - Q_1$ | — | |
+| $r$, $r_s$, $d$ | Pearson correlation; Spearman's rank correlation; difference in ranks | — | |
+| $a$, $b$, $\hat{y}_i$ | Intercept and slope of a regression line $y = a + bx$; fitted value | — | |
 | $\hat{\theta}$ | Estimate of parameter $\theta$ | — | e.g. $\hat{\beta}$ |
 | $n$ | Sample size; number of trials | MP, QF | |
 | $X \sim D$ | $X$ has distribution $D$ | MP, QF | |
@@ -157,13 +211,15 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\phi(x)$ | Standard normal PDF | MP | QF writes $n(x)$; MP writes $f(x)$ where $\phi$ is the random variable |
 | $\phi$, $\phi_i$ | Standard normal random variable; its $i$-th realisation | MP | $\phi \sim \mathcal{N}(0, 1)$; not the density $\phi(x)$ |
 | $\Phi(x)$, $N(x)$ | Standard normal CDF | MP, QF | $N$ in pricing formulas, $\Phi$ in statistics |
-| $\Phi^{-1}$, $N^{-1}$ | Inverse normal CDF (quantile) | MP | MP writes $\Phi^{-1}$ |
+| $\Phi^{-1}$, $N^{-1}$, $F^{-1}$ | Inverse normal CDF (quantile); inverse of a general CDF $F$ | MP | MP writes $\Phi^{-1}$ |
 | $z$, $z_\alpha$ | $z$-score; normal quantile at level $\alpha$ | MP | |
 | $\mathrm{LogN}(\mu, \sigma^2)$ | Lognormal distribution | — | |
-| $\mathrm{Bin}(n, p)$, $p$ | Binomial distribution; success probability | MP, QF | $p$ is also a probability in a tree |
+| $\mathrm{Bin}(n, p)$, $B(n, p)$, $p$, $q$ | Binomial distribution; success probability; failure probability $q = 1 - p$ | MP, QF | $p$ is also a probability in a tree; $r$ is often the number of successes |
 | $\mathrm{Po}(\lambda)$, $\lambda$ | Poisson distribution; its rate | MP | |
+| $\mathrm{Exp}(\lambda)$ | Exponential distribution with rate $\lambda$ | — | |
+| $\mathbb{E}[e^{iuX}]$ | Characteristic function of $X$ at the real argument $u$ | — | The basis of Fourier option pricing |
 | $k$, $\theta$ | Shape and scale of a gamma distribution | — | Density proportional to $x^{k-1}e^{-x/\theta}$ |
-| $U[0, 1]$, $u$ | Uniform distribution; a draw from it | MP | $\phi = \Phi^{-1}(u)$ in inverse transform sampling |
+| $U[a, b]$, $U[0, 1]$, $u$ | Uniform distribution; a draw from it | MP | $\phi = \Phi^{-1}(u)$ in inverse transform sampling |
 | $a, b$ | Endpoints of an interval, as in $P(a \le \phi \le b)$ | MP | Also polynomial coefficients |
 | $t_\nu$, $\nu$ | Student's $t$ distribution; degrees of freedom | MP | |
 | $\chi^2_k$ | Chi-squared distribution with $k$ degrees of freedom | — | |
@@ -174,9 +230,11 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $H_0$, $H_1$ | Null and alternative hypotheses | — | |
 | $\alpha$ | Significance level, or confidence level for VaR | — | Also Jensen's alpha and a GARCH coefficient |
 | $\kappa$ | Kurtosis, $\mathbb{E}[(X-\mu)^4]/\sigma^4$ | — | Also a mean-reversion speed and a cost rate |
+| $\text{Skew}$, $\text{Kurt}$ | Skewness and kurtosis, written out | — | |
 | $S$, $K$ (in $\text{JB}$) | Skewness, kurtosis in the Jarque–Bera statistic | — | Clashes with spot and strike |
 | $\text{JB}$, $\text{LR}$ | Jarque–Bera statistic; likelihood ratio statistic | — | |
 | $L(\theta)$, $\ell(\theta)$ | Likelihood, log-likelihood | — | |
+| $f(x; \theta)$ | Density at $x$ with parameter $\theta$ | — | |
 | $\zeta$ | $1/\nu$, tail-heaviness parameter | — | |
 | $\psi_i$ | Uniform random variates; a sampling density | — | |
 
@@ -185,7 +243,9 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | Symbol | Meaning | Used in | Notes |
 |---|---|---|---|
 | $r_t$ | Return at time $t$ | — | Also the short rate |
-| $\varepsilon_t$, $u_t$ | Error or shock term | — | |
+| $\text{AR}(p)$, $\text{MA}(q)$ | Autoregressive model of order $p$; moving-average model of order $q$ | — | |
+| $x_t$, $\phi$, $\theta_i$ | Value of a series at time $t$; AR coefficient; MA coefficients | — | $\lvert \phi \rvert < 1$ is the AR(1) stationarity condition |
+| $\varepsilon_t$, $u_t$ | Error or shock term | — | $\sigma_\varepsilon^2$ is its variance |
 | $\mathcal{I}_{t-1}$ | Information set up to $t-1$ | — | |
 | $h_t$, $\sigma_t^2$ | Conditional variance | — | |
 | $\omega, \alpha, \beta$ | GARCH(1,1): $\sigma_t^2 = \omega + \alpha r_{t-1}^2 + \beta \sigma_{t-1}^2$ | — | |
@@ -255,6 +315,7 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $C$, $P$ | Call and put prices | QF | |
 | $c$, $p$ | Call and put premiums paid | QF | $p$ is also a probability |
 | $d_1, d_2$ | Black–Scholes terms, $d_{1,2} = \frac{\ln(S/K) + (r - q \pm \frac{1}{2}\sigma^2)T}{\sigma\sqrt{T}}$ | QF | |
+| $C_{\text{BS}}(\sigma)$, $C_{\text{mkt}}$ | Black–Scholes call price as a function of volatility; the market call price | — | Implied volatility solves $C_{\text{BS}}(\sigma) = C_{\text{mkt}}$ |
 | $\phi$ | $+1$ for a call, $-1$ for a put | QF | Also the normal PDF and a normal draw |
 | $\phi_i$, $q_i$ | Sign and quantity of leg $i$ of a strategy | QF | |
 | $\Pi$ | Value of a hedged portfolio, e.g. $\Pi = V - \Delta S$ | QF | Also Black–Litterman equilibrium returns |
@@ -301,7 +362,7 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 
 | Symbol | Meaning | Used in | Notes |
 |---|---|---|---|
-| $\mathbf{w}$, $w_i$ | Portfolio weights, summing to one | MP, QF | |
+| $\mathbf{w}$, $w_i$ | Portfolio weights, summing to one | MP, QF | $\mathbf{w}^\top\mathbf{r}$ is the portfolio return, with $\mathbf{r}$ the vector of asset returns |
 | $\mu_p$, $\sigma_p$ | Portfolio expected return and volatility | QF | Private notes write $\mu_\Pi$, $\sigma_\Pi$ |
 | $R_i$, $R_m$, $R_f$ | Return on asset $i$, the market, the risk-free asset | QF | $R_i$ is also the return over step $i$ of a random walk, $R_i = (S_{i+1} - S_i)/S_i$ |
 | $\beta_i$ | Beta, $\mathrm{Cov}(R_i, R_m)/\sigma_m^2$ | QF | |
@@ -350,6 +411,8 @@ The same letter means different things in different places.  Read the context.
 | $N$ | Standard normal CDF in pricing; the normal distribution in QF's $N(0, \Delta t)$; a count |
 | $\phi$ | Standard normal PDF; a standard normal draw; $\pm 1$ call/put sign in QF |
 | $\rho$ | Correlation; the Greek rho |
+| $\mu$ | Mean; drift; an integrating factor; a scalar in a linear combination |
+| $\lvert \cdot \rvert$ | Absolute value; complex modulus; vector length; determinant $\lvert A \rvert$.  A single bar also means *given* in $P(A \mid B)$ and separates an augmented matrix |
 | $\Delta$ / $\delta$ | Option delta; a finite change $\Delta x$; a small increment $\delta t$; a constant diffusion; $\delta_{BS}$ |
 | $\Pi$ | Hedged portfolio value; Black–Litterman equilibrium returns; portfolio subscript in $\sigma_\Pi$ |
 | $\lambda$ | Eigenvalue; Lagrange multiplier; Poisson rate; risk aversion; APT factor premium |
@@ -364,10 +427,10 @@ The same letter means different things in different places.  Read the context.
 | $a$, $b$ | Polynomial coefficients; constant PDE coefficients; $a$ is also the base of $a^x$ and a constant inside an SDE solution |
 | $u$, $v$ | Parts in integration by parts; unknown functions in a PDE; $u$ is also an up factor, an error term and a drift; $v$ is also a variance |
 | $T$ | Expiry date; time to expiry in years (QF); sample length in time series |
-| $r$ | Risk-free rate; short rate; a return $r_t$; the sample correlation in school statistics |
+| $r$ | Risk-free rate; short rate; a return $r_t$; the sample correlation in school statistics; modulus or polar radius in $re^{i\theta}$ |
 | $R$ | Return; annually compounded rate; correlation matrix |
 | $V$ | Option value; long-run variance in GARCH.  Vega is $\mathcal{V}$ |
-| $w$ | Portfolio weight; total implied variance; PDE unknown in a moving frame; a diffusion; a possible value of $W_t$ |
+| $w$, $W$ | Portfolio weight; total implied variance; PDE unknown in a moving frame; a diffusion; a possible value of $W_t$.  Capital $W$: Brownian motion; the Wronskian |
 | $C$ | Call price; constant of integration; a matrix product; a constant SDE coefficient |
 | $p$ / $c$ | Put premium; probability; risk-neutral up probability / call premium |
 | $q$ | Dividend yield; position quantity; an arbitrary function of time; a helper function or integrand |
@@ -376,7 +439,7 @@ The same letter means different things in different places.  Read the context.
 | $J$ | Cost function; probability flux |
 | $Z$ | Standard normal draw; a discount factor; a density process; the logarithm of a process |
 | $h$, $k$ | Finite-difference step; small moves in a Taylor series; a test function $h(x)$; $k$ is also a gamma shape |
-| $d$ | Down factor in a tree; differential in $dx$ |
+| $d$, $D$ | Down factor in a tree; differential in $dx$; a rank difference.  Capital $D$: diagonal eigenvalue matrix; second-derivative-test discriminant; a diagonal matrix in $\Sigma = DRD$ |
 | $S$, $K$ | Spot, strike; skewness and kurtosis inside the Jarque–Bera statistic |
 | $i$ | Imaginary unit; an index |
 | $'$ | Derivative $f'(x)$; transpose $w'$; complement $A'$ |
