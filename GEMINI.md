@@ -9,6 +9,7 @@ Educational Streamlit web application providing interactive Python code snippets
 **Live deployments:**
 
 - AWS EC2: https://koysor.duckdns.org/maths/
+- GitHub Pages (marimo notebooks): https://koysor.github.io/maths-python/ — `.github/workflows/deploy-marimo.yml` exports each `notebooks/*.py` twice, as `<name>.html` (read-only, no code) and `<name>-edit.html` (editable code).
 
 ## Commands
 
@@ -97,7 +98,7 @@ uv add <package>  # Add new dependency
   - `pages/code_snippets/`: Standalone Python scripts that are displayed and executed within the pages.
   - `assets/`: Images and other static assets.
 - `tests/`: Unit tests for mathematical logic and utilities.
-- `notebooks/`: Jupyter notebooks used for research and prototyping.
+- `notebooks/`: Educational marimo notebooks published to GitHub Pages.  They run in Pyodide in the browser, so they may import only `marimo`, `numpy`, `pandas`, `matplotlib`, `scipy` and `sympy` (never `maths_lib` or `streamlit`) and cannot use the network, files or databases.  Follow `.claude/skills/new-notebook/SKILL.md`, use `notebooks/eulers_number.py` as the reference, and add each new notebook to the tables in `README.md` and `notebooks/README.md`.
 
 ## Page Pattern
 

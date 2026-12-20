@@ -31,8 +31,17 @@ pages).
 `src/maths_lib/` is an installable package for calculations the reader never
 sees and helpers shared between pages; code displayed as part of a lesson stays
 in its page. `app/utils.py` provides the shared snippet display helper.
-`app/pages/code_snippets/` contains standalone examples used by pages;
-`notebooks/` is for exploratory work.
+`app/pages/code_snippets/` contains standalone examples used by pages.
+
+`notebooks/` holds educational marimo notebooks. Each `.py` file in it is
+exported by `.github/workflows/deploy-marimo.yml` to GitHub Pages
+(https://koysor.github.io/maths-python/) as `<name>.html` (read-only) and
+`<name>-edit.html` (editable code). They run in Pyodide in the browser, so they
+may import only `marimo`, `numpy`, `pandas`, `matplotlib`, `scipy` and `sympy`
+(never `maths_lib` or `streamlit`), and cannot use the network, files or
+databases. Follow `.claude/skills/new-notebook/SKILL.md` and use
+`notebooks/eulers_number.py` as the reference; a new notebook needs a row in the
+notebook tables of both `README.md` and `notebooks/README.md`.
 
 `tests/test_pages.py` runs every page with the `sys.path` that `streamlit run`
 sets, so pages must not import from `app.`. Anything needed at runtime belongs in
