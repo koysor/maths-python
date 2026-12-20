@@ -55,6 +55,7 @@ Each notebook is published in two versions from the same source file.  **View** 
 | The Gaussian Random Variable φ | [View](https://koysor.github.io/maths-python/gaussian_random_variable.html) | [Edit code](https://koysor.github.io/maths-python/gaussian_random_variable-edit.html) |
 | The Lognormal Distribution | [View](https://koysor.github.io/maths-python/lognormal_distribution.html) | [Edit code](https://koysor.github.io/maths-python/lognormal_distribution-edit.html) |
 | The Normal Distribution | [View](https://koysor.github.io/maths-python/normal_distribution.html) | [Edit code](https://koysor.github.io/maths-python/normal_distribution-edit.html) |
+| The Poisson Distribution | [View](https://koysor.github.io/maths-python/poisson_distribution.html) | [Edit code](https://koysor.github.io/maths-python/poisson_distribution-edit.html) |
 
 Notebooks run in Pyodide, so they can use numpy, matplotlib and other Pyodide packages, but not `maths_lib`.
 

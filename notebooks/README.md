@@ -12,6 +12,7 @@ Each notebook is published in two versions from the same source file.  **View** 
 | The Gaussian Random Variable φ | [View](https://koysor.github.io/maths-python/gaussian_random_variable.html) | [Edit code](https://koysor.github.io/maths-python/gaussian_random_variable-edit.html) |
 | The Lognormal Distribution | [View](https://koysor.github.io/maths-python/lognormal_distribution.html) | [Edit code](https://koysor.github.io/maths-python/lognormal_distribution-edit.html) |
 | The Normal Distribution | [View](https://koysor.github.io/maths-python/normal_distribution.html) | [Edit code](https://koysor.github.io/maths-python/normal_distribution-edit.html) |
+| The Poisson Distribution | [View](https://koysor.github.io/maths-python/poisson_distribution.html) | [Edit code](https://koysor.github.io/maths-python/poisson_distribution-edit.html) |
 
 Every `.py` file directly in this folder is published by `.github/workflows/deploy-marimo.yml`.  The notebooks run in Pyodide, so they can use numpy, matplotlib and other Pyodide packages, but cannot import `maths_lib`.  To run one locally:
 
