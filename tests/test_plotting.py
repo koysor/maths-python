@@ -58,3 +58,39 @@ def test_plot_transformed_shape_closes_and_transforms_the_shape():
     assert list(xs) == [0, 2, 2, 0, 0]
     assert list(ys) == [0, 0, 2, 2, 0]
     plt.close("all")
+
+
+@pytest.mark.parametrize("data", [[], [[]], [1, 2], [[[1, 2]]]])
+def test_matrix_heatmap_rejects_empty_or_non_2d_data(data):
+    """Verify non-2D or empty inputs raise ValueError."""
+    _, ax = plt.subplots()
+    with pytest.raises(ValueError, match="non-empty 2D array"):
+        matrix_heatmap(ax, data, "invalid")
+    plt.close("all")
+
+
+@pytest.mark.parametrize("bad_value", [np.nan, np.inf, -np.inf])
+def test_matrix_heatmap_rejects_non_finite_values(bad_value):
+    """Verify NaN and infinite entries raise ValueError."""
+    _, ax = plt.subplots()
+    with pytest.raises(ValueError, match="finite"):
+        matrix_heatmap(ax, [[1.0, bad_value], [0.0, 2.0]], "invalid")
+    plt.close("all")
+
+
+@pytest.mark.parametrize(
+    ("matrix", "shape"),
+    [
+        (np.eye(3), [[0, 1], [0, 1]]),
+        (np.eye(2), [[0, 1, 2]]),
+        (np.eye(2), np.empty((2, 0))),
+        ([[1, np.nan], [0, 1]], [[0, 1], [0, 1]]),
+        (np.eye(2), [[0, np.inf], [0, 1]]),
+    ],
+)
+def test_plot_transformed_shape_rejects_invalid_inputs(matrix, shape):
+    """Verify invalid matrix/shape dimensions or non-finite values raise ValueError."""
+    _, ax = plt.subplots()
+    with pytest.raises(ValueError):
+        plot_transformed_shape(ax, matrix, shape, "red", "invalid")
+    plt.close("all")

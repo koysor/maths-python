@@ -1,5 +1,6 @@
 """Symbolic and numerical calculus operations."""
 
+import math
 from collections.abc import Callable
 
 import sympy
@@ -19,12 +20,14 @@ def numerical_derivative(
     Returns:
         The approximate derivative f'(x).
     """
+    if not math.isfinite(h) or h <= 0:
+        raise ValueError("h must be a positive finite number")
     return (func(x + h) - func(x - h)) / (2 * h)
 
 
 def power_rule(variable: str, exponent: int) -> sympy.Expr:
-    """
-    Computes the derivative of a variable raised to a power.
-    """
-    x = sympy.symbols(variable)
+    """Return the derivative of a variable raised to a power."""
+    if not variable.strip():
+        raise ValueError("variable must be a non-empty string")
+    x = sympy.Symbol(variable)
     return sympy.diff(x**exponent, x)

@@ -24,7 +24,11 @@ def matrix_heatmap(ax: Axes, data: ArrayLike, title: str) -> None:
         title: Title displayed above the heatmap.
     """
     values = np.array(data, dtype=float)
-    abs_max = np.abs(values).max() or 1
+    if values.ndim != 2 or values.size == 0:
+        raise ValueError("data must be a non-empty 2D array")
+    if not np.all(np.isfinite(values)):
+        raise ValueError("data must contain only finite values")
+    abs_max = float(np.abs(values).max()) or 1.0
     values[np.abs(values) < abs_max * ROUNDING_NOISE] = 0
     if values.min() < 0:
         image = ax.imshow(
@@ -62,7 +66,15 @@ def plot_transformed_shape(
     alpha: float = 0.3,
 ) -> None:
     """Apply matrix M to a 2D shape (2×n array of column points) and plot it."""
-    transformed = np.asarray(M) @ np.asarray(shape)
+    matrix = np.asarray(M, dtype=float)
+    points = np.asarray(shape, dtype=float)
+    if matrix.shape != (2, 2):
+        raise ValueError("M must be a 2x2 matrix")
+    if points.ndim != 2 or points.shape[0] != 2 or points.shape[1] == 0:
+        raise ValueError("shape must be a non-empty 2xn array of 2D column points")
+    if not (np.all(np.isfinite(matrix)) and np.all(np.isfinite(points))):
+        raise ValueError("M and shape must contain only finite values")
+    transformed = matrix @ points
     closed = np.hstack([transformed, transformed[:, [0]]])
     ax.fill(closed[0], closed[1], color=color, alpha=alpha)
     ax.plot(closed[0], closed[1], color=color, linewidth=2, label=label)
