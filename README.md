@@ -49,6 +49,7 @@ Each notebook is published in two versions from the same source file.  **View** 
 
 | Notebook | View (read-only) | Code (editable) |
 |----------|------------------|-----------------|
+| The Binomial Distribution | [View](https://koysor.github.io/maths-python/binomial_distribution.html) | [Edit code](https://koysor.github.io/maths-python/binomial_distribution-edit.html) |
 | Euler's Number | [View](https://koysor.github.io/maths-python/eulers_number.html) | [Edit code](https://koysor.github.io/maths-python/eulers_number-edit.html) |
 | The Gaussian Random Variable φ | [View](https://koysor.github.io/maths-python/gaussian_random_variable.html) | [Edit code](https://koysor.github.io/maths-python/gaussian_random_variable-edit.html) |
 | The Normal Distribution | [View](https://koysor.github.io/maths-python/normal_distribution.html) | [Edit code](https://koysor.github.io/maths-python/normal_distribution-edit.html) |
