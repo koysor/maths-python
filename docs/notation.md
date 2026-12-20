@@ -51,7 +51,7 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\overline{\mathbb{Q}}$ | Irrational numbers: the reals that are not rational | — | A bar also marks a complex conjugate $\bar{z}$ or a sample mean $\bar{x}$ |
 | $\forall$, $\exists$ | For all, there exists | — | |
 | $\Rightarrow$, $\Longrightarrow$, $\iff$ | Implies, if and only if | MP, QF | $\Longrightarrow$ is the same as $\Rightarrow$, written long between displayed steps |
-| $\longrightarrow$, $\xrightarrow{n \to \infty}$ | Leads to; tends to, under the condition written over the arrow | — | |
+| $\longrightarrow$, $\xrightarrow{n \to \infty}$ | Leads to; tends to, under the condition written over the arrow | MP | |
 | $\mapsto$ | Maps to, as in $\mathbf{x} \mapsto A\mathbf{x}$ | — | |
 | s.t. | Such that | — | |
 | $\approx$, $\propto$, $\equiv$ | Approximately equal, proportional to, identically equal / equivalent | MP, QF | |
@@ -199,7 +199,8 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\sigma_{ij}$, $\sigma_{XY}$ | Covariance of $i$ and $j$ | MP, QF | |
 | $\rho$, $\rho_{XY}$, $\rho_{ij}$ | Correlation coefficient | MP, QF | Also the option Greek rho |
 | $\bar{x}$, $s$ | Sample mean, sample standard deviation | MP, QF | $\bar{\phi}$ is the sample mean of draws of $\phi$ |
-| $\bar{X}$ | Sample mean viewed as a random variable | — | |
+| $\bar{X}$ | Sample mean viewed as a random variable | MP | |
+| $\text{SE} = \sigma/\sqrt{n}$ | Standard error: standard deviation of $\bar{X}$ | MP | |
 | $S_{xx}$, $S_{yy}$, $S_{xy}$ | Sums of squared deviations and of products of deviations, e.g. $S_{xy} = \sum (x - \bar{x})(y - \bar{y})$ | — | |
 | $Q_1$, $Q_3$, $\text{IQR}$ | Lower and upper quartiles; interquartile range $Q_3 - Q_1$ | — | |
 | $r$, $r_s$, $d$ | Pearson correlation; Spearman's rank correlation; difference in ranks | — | |
@@ -213,7 +214,7 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\Phi(x)$, $N(x)$ | Standard normal CDF | MP, QF | $N$ in pricing formulas, $\Phi$ in statistics |
 | $\Phi^{-1}$, $N^{-1}$, $F^{-1}$ | Inverse normal CDF (quantile); inverse of a general CDF $F$ | MP | MP writes $\Phi^{-1}$ |
 | $z$, $z_\alpha$ | $z$-score; normal quantile at level $\alpha$ | MP | |
-| $\mathrm{LogN}(\mu, \sigma^2)$ | Lognormal distribution | — | |
+| $\mathrm{LogN}(\mu, \sigma^2)$ | Lognormal distribution | MP | |
 | $\mathrm{Bin}(n, p)$, $B(n, p)$, $p$, $q$ | Binomial distribution; success probability; failure probability $q = 1 - p$ | MP, QF | $p$ is also a probability in a tree; $r$ is often the number of successes |
 | $\mathrm{Po}(\lambda)$, $\lambda$ | Poisson distribution; its rate | MP | |
 | $\mathrm{Exp}(\lambda)$ | Exponential distribution with rate $\lambda$ | — | |
@@ -302,19 +303,19 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | Symbol | Meaning | Used in | Notes |
 |---|---|---|---|
 | $S$, $S_t$, $S_0$ | Underlying price; at time $t$; today | MP, QF | |
-| $S_T$ | Underlying price at expiry | QF | |
+| $S_T$ | Underlying price at expiry | MP, QF | |
 | $S_i$ | Underlying price after $i$ time steps | — | |
-| $K$ | Strike | QF | |
-| $T$ | Expiry; in QF also the time to expiry in years | QF | See $\tau$ |
+| $K$ | Strike | MP, QF | |
+| $T$ | Expiry; in QF also the time to expiry in years | MP, QF | See $\tau$ |
 | $t$ | Current time | MP, QF | |
 | $\tau = T - t$ | Time to expiry | — | QF uses $T$ for this |
-| $r$ | Risk-free rate, continuously compounded | QF | |
+| $r$ | Risk-free rate, continuously compounded | MP, QF | |
 | $q$ | Continuous dividend yield | QF | Also a position quantity in payoffs |
-| $\sigma$ | Volatility | QF | $\sigma_{\text{imp}}$ implied, $\sigma_{\text{loc}}$ local |
+| $\sigma$ | Volatility | MP, QF | $\sigma_{\text{imp}}$ implied, $\sigma_{\text{loc}}$ local |
 | $V$, $V(S, t)$ | Option value (generic) | QF | |
 | $C$, $P$ | Call and put prices | QF | |
 | $c$, $p$ | Call and put premiums paid | QF | $p$ is also a probability |
-| $d_1, d_2$ | Black–Scholes terms, $d_{1,2} = \frac{\ln(S/K) + (r - q \pm \frac{1}{2}\sigma^2)T}{\sigma\sqrt{T}}$ | QF | |
+| $d_1, d_2$ | Black–Scholes terms, $d_{1,2} = \frac{\ln(S/K) + (r - q \pm \frac{1}{2}\sigma^2)T}{\sigma\sqrt{T}}$ | MP, QF | |
 | $C_{\text{BS}}(\sigma)$, $C_{\text{mkt}}$ | Black–Scholes call price as a function of volatility; the market call price | — | Implied volatility solves $C_{\text{BS}}(\sigma) = C_{\text{mkt}}$ |
 | $\phi$ | $+1$ for a call, $-1$ for a put | QF | Also the normal PDF and a normal draw |
 | $\phi_i$, $q_i$ | Sign and quantity of leg $i$ of a strategy | QF | |
