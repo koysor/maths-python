@@ -217,13 +217,21 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\mathrm{LogN}(\mu, \sigma^2)$ | Lognormal distribution | MP | |
 | $\mathrm{Bin}(n, p)$, $B(n, p)$, $p$, $q$ | Binomial distribution; success probability; failure probability $q = 1 - p$ | MP, QF | $p$ is also a probability in a tree; $r$ is often the number of successes |
 | $\mathrm{Po}(\lambda)$, $\lambda$ | Poisson distribution; its rate | MP | |
-| $\mathrm{Exp}(\lambda)$ | Exponential distribution with rate $\lambda$ | — | |
+| $\mathrm{Exp}(\lambda)$ | Exponential distribution with rate $\lambda$ | MP | $\lambda$ is also the hazard rate of a default time |
+| $\mathrm{Ber}(p)$ | Bernoulli distribution: 1 with probability $p$, otherwise 0 | MP | |
+| $\mathrm{Geo}(p)$ | Geometric distribution: trial number of the first success | MP | Starts at 1, not 0 |
+| $U\lbrace a, \ldots, b \rbrace$ | Discrete uniform distribution on the whole numbers $a$ to $b$ | MP | |
+| $\mathrm{Beta}(\alpha, \beta)$, $\mathrm{B}(\alpha, \beta)$ | Beta distribution; the beta function | MP | Upright $\mathrm{B}$ is not the binomial $B(n, p)$ |
+| $\Gamma(k)$ | Gamma function, $(k-1)!$ for whole $k$ | MP | $\Gamma$ is also the option Greek gamma |
+| $F_{d_1, d_2}$, $d_1$, $d_2$ | $F$-distribution; numerator and denominator degrees of freedom | MP | Not the Black–Scholes $d_1$, $d_2$ |
+| $\hat{N}$ | Estimate of the largest value $N$ of a discrete uniform | MP | |
+| $O_i$, $E_i$ | Observed and expected counts in a goodness-of-fit test | MP | |
 | $\mathbb{E}[e^{iuX}]$ | Characteristic function of $X$ at the real argument $u$ | — | The basis of Fourier option pricing |
-| $k$, $\theta$ | Shape and scale of a gamma distribution | — | Density proportional to $x^{k-1}e^{-x/\theta}$ |
+| $k$, $\theta$ | Shape and scale of a gamma or Weibull distribution | MP | Gamma density proportional to $x^{k-1}e^{-x/\theta}$ |
 | $U[a, b]$, $U[0, 1]$, $u$ | Uniform distribution; a draw from it | MP | $\phi = \Phi^{-1}(u)$ in inverse transform sampling |
 | $a, b$ | Endpoints of an interval, as in $P(a \le \phi \le b)$ | MP | Also polynomial coefficients |
 | $t_\nu$, $\nu$ | Student's $t$ distribution; degrees of freedom | MP | |
-| $\chi^2_k$ | Chi-squared distribution with $k$ degrees of freedom | — | |
+| $\chi^2_k$ | Chi-squared distribution with $k$ degrees of freedom | MP | |
 | $f(x)$, $F(x)$ | PDF, CDF | MP, QF | $f_{\mathbb{Q}}$ is the risk-neutral density |
 | $\mathbf 1_A$, $\mathbf 1_{\lbrace S_T \ge K \rbrace}$ | Indicator: 1 if $A$ holds, else 0 | — | |
 | $\boldsymbol{\mu}$, $\Sigma$, $\boldsymbol{\Sigma}$ | Mean vector; covariance matrix | MP, QF | |
@@ -416,10 +424,10 @@ The same letter means different things in different places.  Read the context.
 | $\lvert \cdot \rvert$ | Absolute value; complex modulus; vector length; determinant $\lvert A \rvert$.  A single bar also means *given* in $P(A \mid B)$ and separates an augmented matrix |
 | $\Delta$ / $\delta$ | Option delta; a finite change $\Delta x$; a small increment $\delta t$; a constant diffusion; $\delta_{BS}$ |
 | $\Pi$ | Hedged portfolio value; Black–Litterman equilibrium returns; portfolio subscript in $\sigma_\Pi$ |
-| $\lambda$ | Eigenvalue; Lagrange multiplier; Poisson rate; risk aversion; APT factor premium |
+| $\lambda$ | Eigenvalue; Lagrange multiplier; Poisson rate; risk aversion; APT factor premium; hazard rate |
 | $\Lambda$ | Eigenvalue matrix; Radon–Nikodym derivative; exotic payoff |
-| $\gamma$ / $\Gamma$ | Mean-reversion speed; GJR leverage; RL discount factor / option gamma |
-| $\theta$ / $\Theta$ | Long-run mean; market price of risk; model parameters; a gamma scale / option theta |
+| $\gamma$ / $\Gamma$ | Mean-reversion speed; GJR leverage; RL discount factor / option gamma; the gamma function $\Gamma(k)$ |
+| $\theta$ / $\Theta$ | Long-run mean; market price of risk; model parameters; a gamma or Weibull scale / option theta |
 | $\kappa$ | Mean-reversion speed; kurtosis; transaction cost rate |
 | $\nu$ | Degrees of freedom; shares traded; a drift constant; a diffusion scale.  Vega is $\mathcal{V}$, never $\nu$ |
 | $\tau$ | Time to expiry $T - t$; running time inside an integral; Black–Litterman scaling constant |
