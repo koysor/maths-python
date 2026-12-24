@@ -10,7 +10,7 @@ Create an educational marimo notebook following the maths-python project convent
 **Notebook name:** $0 (snake_case filename without .py extension, e.g. `taylor_series`)
 **Topic:** $ARGUMENTS
 
-Create the file at `notebooks/$0.py`. Read `notebooks/eulers_number.py` first as the reference example.
+Create the file at `notebooks/$0.py`. Read `notebooks/binomial_distribution.py` first as the reference example.
 
 ## Marimo rules
 
