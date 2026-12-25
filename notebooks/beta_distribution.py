@@ -34,7 +34,33 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## 1. Density, mean and variance
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $X$ | A random variable: here, a proportion |
+    | $X \sim D$ | $X$ is distributed as $D$, that is, it follows distribution $D$ |
+    | $\mathrm{Beta}(\alpha, \beta)$ | Beta distribution |
+    | $\alpha$, $\beta$ | Its two shape parameters (Greek letters alpha and beta) |
+    | $f(x)$ | Probability density at $x$: probability is the area under it |
+    | $\mathrm{B}(\alpha, \beta)$ | The beta function, a constant defined below |
+    | $\Gamma$ | The gamma function (Greek capital gamma) |
+    | $\mathbb{E}[X]$ | Expectation: the long-run average value of $X$ |
+    | $\text{Var}(X)$ | Variance of $X$: the average squared distance from the mean |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     For $X \sim \mathrm{Beta}(\alpha, \beta)$ with $\alpha, \beta > 0$,
 
     $$f(x) = \frac{x^{\alpha - 1} (1 - x)^{\beta - 1}}{\mathrm{B}(\alpha, \beta)}, \qquad 0 < x < 1,$$
@@ -84,6 +110,18 @@ def _(alpha_slider, beta_slider, np, plt, stats):
 @app.cell
 def _(mo):
     mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $U[0, 1]$ | Uniform distribution on the interval from 0 to 1 |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     Things to try:
 
     - $\alpha = \beta = 1$ gives the uniform distribution $U[0, 1]$.
@@ -91,7 +129,27 @@ def _(mo):
     - Equal parameters give a symmetric shape, which narrows as they grow.
 
     ## 3. Learning a probability from data
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $p$ | An unknown probability of success |
+    | $s$, $m$ | Numbers of successes and failures observed |
+    | $\times$ | Multiplied by |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     Start with a **prior** belief $p \sim \mathrm{Beta}(\alpha, \beta)$ about a success probability $p$.  Observe $s$ successes and $m$ failures.  By Bayes' theorem the **posterior** density is proportional to prior times likelihood:
 
     $$p^{\alpha - 1}(1 - p)^{\beta - 1} \times p^{s}(1 - p)^{m} = p^{\alpha + s - 1}(1 - p)^{\beta + m - 1}.$$
@@ -139,6 +197,23 @@ def _(failures_slider, mo, np, plt, stats, successes_slider):
                 fig_update,
             ]
         )
+    )
+    return
+
+
+@app.cell
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+    ## Predict, then reveal
+
+    Starting from the same prior, you see 7 successes in 10 trials, or 700 in 1,000.  Which posterior is narrower, and which has its mean closer to 0.7?
+    """),
+            mo.accordion({"Show the answer": mo.md(r"""
+    The posterior from 1,000 trials, on both counts.  More data leaves less uncertainty and outweighs the prior.
+    """)}),
+        ]
     )
     return
 

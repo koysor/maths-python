@@ -19,13 +19,59 @@ def _():
 def _(mo):
     mo.md(r"""
     # The Gaussian Random Variable $\phi$
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\phi$ | The Greek letter phi, explained below |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     Formulas in statistics, physics and finance often contain a symbol $\phi$ with the remark "where $\phi$ is drawn from a standard Normal distribution".  This notebook is about what that remark means.
 
     The central idea is that **one value of $\phi$ is unpredictable, but many values of $\phi$ follow a precise law**.  You will draw values, watch the bell curve emerge from them, and see how the same draws produce any other Gaussian.
 
     ## 1. What is $\phi$?
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\phi \sim \mathcal{N}(\mu, \sigma^2)$ | $\phi$ is distributed as ($\sim$) a Normal with mean $\mu$ and variance $\sigma^2$ (Greek letters mu and sigma) |
+    | $\phi_i$ | The value obtained on draw number $i$ |
+    | $f(x)$ | Probability density at the value $x$ |
+    | $e$ | Euler's number, about 2.71828 |
+    | $\pi$ | Pi, about 3.14159 |
+    | $\sqrt{x}$ | Square root of $x$ |
+    | $\Phi(x)$ | Cumulative probability up to $x$ (Greek capital phi) |
+    | $P(\phi \le x)$ | Probability that $\phi$ is at most $x$ |
+    | $\le$ | Is less than or equal to (at most) |
+    | $\mathbb{E}[\phi]$ | Expectation: the long-run average of $\phi$ |
+    | $\mathrm{Var}(\phi)$ | Variance: the average squared distance from the mean |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     We write
 
     $$\phi \sim \mathcal{N}(0, 1)$$
@@ -67,7 +113,15 @@ def _(mo):
         [
             mo.md(r"""
     ## 2. Drawing $\phi$
+    """),
+            mo.md(r"""
+    **Notation**
 
+    | Symbol | Meaning |
+    |---|---|
+    | $n$ | Number of draws |
+    """).callout(kind="info"),
+            mo.md(r"""
     A random number generator supplies the draws.  Each is **independent**, so knowing $\phi_1$ tells you nothing about $\phi_2$.
 
     The **seed** fixes the sequence so that the results can be repeated.  Change it to get a different sequence from the same distribution.  Increasing $n$ adds draws to the ones you already have.  Both controls drive the rest of the notebook.
@@ -200,7 +254,16 @@ def _(mo):
         [
             mo.md(r"""
     ## 4. Probability is area
+    """),
+            mo.md(r"""
+    **Notation**
 
+    | Symbol | Meaning |
+    |---|---|
+    | $a$, $b$ | The lower and upper ends of an interval |
+    | $\int_a^b f(x)\,dx$ | Integral: the area under $f$ between $a$ and $b$ |
+    """).callout(kind="info"),
+            mo.md(r"""
     $\phi$ is continuous, so the probability of drawing any exact value is zero: $P(\phi = x) = 0$.  The height $f(x)$ is therefore **not** a probability.  Probabilities belong to intervals, and equal the area under the density:
 
     $$P(a \le \phi \le b) = \int_a^b f(x)\,dx = \Phi(b) - \Phi(a)$$
@@ -254,7 +317,17 @@ def _(mo, n_slider):
         [
             mo.md(r"""
     ## 5. Mean 0 and variance 1
+    """),
+            mo.md(r"""
+    **Notation**
 
+    | Symbol | Meaning |
+    |---|---|
+    | $\bar{\phi}$ | Sample mean of the draws: a bar means an average |
+    | $s^2$ | Sample variance |
+    | $\sum_{i=1}^{n}$ | Add up the terms for $i = 1$ to $n$ |
+    """).callout(kind="info"),
+            mo.md(r"""
     The values 0 and 1 describe the distribution, not any particular sample.  From $n$ draws we can only estimate them:
 
     $$\bar{\phi} = \frac{1}{n}\sum_{i=1}^{n} \phi_i, \qquad s^2 = \frac{1}{n-1}\sum_{i=1}^{n} (\phi_i - \bar{\phi})^2$$
@@ -284,6 +357,18 @@ def _(mo, n_draws, pd, phi_draws):
     )
 
     mo.show_code(moments_table)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\pm$ | Plus or minus: the two edges of the band |
+    """).callout(kind="info")
     return
 
 
@@ -343,7 +428,19 @@ def _(mo):
         [
             mo.md(r"""
     ## 6. Where can a draw come from?
+    """),
+            mo.md(r"""
+    **Notation**
 
+    | Symbol | Meaning |
+    |---|---|
+    | $u$ | A number drawn uniformly between 0 and 1 |
+    | $U[0, 1]$ | Uniform distribution on the interval from 0 to 1 |
+    | $\Phi^{-1}$ | Inverse of $\Phi$: turns a probability back into a value |
+    | $\Longrightarrow$ | Implies |
+    | $u \to \phi$ | $u$ is turned into $\phi$ |
+    """).callout(kind="info"),
+            mo.md(r"""
     Suppose you can only draw $u$ uniformly between 0 and 1.  Feeding it backwards through the CDF gives a Gaussian draw:
 
     $$u \sim U[0, 1] \quad \Longrightarrow \quad \phi = \Phi^{-1}(u) \sim \mathcal{N}(0, 1)$$
@@ -414,7 +511,16 @@ def _(mo):
         [
             mo.md(r"""
     ## 7. Any Gaussian from $\phi$
+    """),
+            mo.md(r"""
+    **Notation**
 
+    | Symbol | Meaning |
+    |---|---|
+    | $\mu$, $\sigma$ | Mean and standard deviation (Greek letters mu and sigma) |
+    | $X$ | The new, shifted and stretched random variable |
+    """).callout(kind="info"),
+            mo.md(r"""
     There is no need for a separate generator for each Gaussian.  Stretch $\phi$ by $\sigma$, then shift it by $\mu$:
 
     $$X = \mu + \sigma\phi \sim \mathcal{N}(\mu, \sigma^2)$$
@@ -472,6 +578,23 @@ def _(mu, n_draws, np, phi_draws, plt, sigma, stats, x_draws):
     fig_transform.tight_layout()
 
     fig_transform
+    return
+
+
+@app.cell
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+    ## Predict, then reveal
+
+    Five draws of $\phi$ in a row are positive.  What is the chance that the next is positive?
+    """),
+            mo.accordion({"Show the answer": mo.md(r"""
+    Still one half.  The draws are independent, and the distribution is symmetric about 0.
+    """)}),
+        ]
+    )
     return
 
 

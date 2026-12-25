@@ -16,9 +16,35 @@ def _():
 
 @app.cell
 def _(mo):
+    seed_input = mo.ui.number(
+        start=0, stop=99999, step=1, value=42, label="Random seed"
+    )
+    return (seed_input,)
+
+
+@app.cell
+def _(mo):
     mo.md(r"""
     # The Chi-Squared Distribution
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\chi^2$ | Chi-squared (chi is a Greek letter) |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     The chi-squared ($\chi^2$) distribution is what you get by **adding up squared standard Normal variables**.  It appears whenever we measure how far data are from what we expected.
 
     This notebook covers:
@@ -35,7 +61,31 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## 1. Definition
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $Z_1, \ldots, Z_k$ | A list of $k$ random variables |
+    | $\ldots$ | And so on, following the same pattern |
+    | $\cdots$ | And so on, in a sum |
+    | $\mathcal{N}(0, 1)$ | Standard Normal distribution: mean 0, variance 1 |
+    | $Q \sim \chi^2_k$ | $Q$ is distributed as chi-squared with $k$ degrees of freedom |
+    | $\mathbb{E}[Q]$ | Expectation: the long-run average of $Q$ |
+    | $\text{Var}(Q)$ | Variance: the average squared distance from the mean |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     If $Z_1, \ldots, Z_k$ are independent $\mathcal{N}(0, 1)$ variables, then
 
     $$Q = Z_1^2 + Z_2^2 + \cdots + Z_k^2 \sim \chi^2_k,$$
@@ -88,7 +138,27 @@ def _(mo):
     The distribution is strongly skewed for small $k$ and becomes more symmetric as $k$ grows.
 
     ## 3. Sample variances
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $n$ | Sample size |
+    | $\sigma^2$ | Population variance (Greek letter sigma) |
+    | $s^2$ | Sample variance |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     For a sample of size $n$ from a Normal population with variance $\sigma^2$, the sample variance $s^2$ satisfies
 
     $$\frac{(n - 1)s^2}{\sigma^2} \sim \chi^2_{n - 1}.$$
@@ -114,7 +184,27 @@ def _(mo, stats):
 def _(mo):
     mo.md(r"""
     ## 4. Goodness-of-fit test: is the die fair?
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $O_i$, $E_i$ | Observed and expected counts in category $i$ |
+    | $\sum_i$ | Add up over every category $i$ |
+    | $H_0$, $H_1$ | Null and alternative hypotheses |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     A die is rolled 60 times.  Compare the observed counts $O_i$ with the expected counts $E_i = 10$ using
 
     $$\chi^2 = \sum_{i} \frac{(O_i - E_i)^2}{E_i}.$$
@@ -141,6 +231,76 @@ def _(mo, np, stats):
 
     The statistic is below the critical value, so we **do not reject** $H_0$: counts this uneven are quite normal for a fair die.
     """))
+    return
+
+
+@app.cell
+def _(mo):
+    load_slider = mo.ui.slider(
+        0.0,
+        0.20,
+        step=0.01,
+        value=0.05,
+        label="Extra probability of a six",
+        show_value=True,
+    )
+    rolls_slider = mo.ui.slider(
+        steps=[30, 60, 120, 300, 600, 1200, 3000],
+        value=60,
+        label="Number of rolls",
+        show_value=True,
+    )
+    mo.md(r"""
+    ### Can the test catch a loaded die?
+
+    Load the die so that a six comes up more often, with the other five faces sharing the rest equally.  Then change the number of rolls.  The share of repeated experiments that reject $H_0$ is called the **power** of the test.
+    """)
+    return load_slider, rolls_slider
+
+
+@app.cell
+def _(load_slider, mo, np, rolls_slider, seed_input, stats):
+    _six = 1 / 6 + load_slider.value
+    _faces = np.append(np.full(5, (1 - _six) / 5), _six)
+    _rolls = rolls_slider.value
+    _rng = np.random.default_rng(int(seed_input.value or 0))
+    _counts = _rng.multinomial(_rolls, _faces, size=2000)
+    _statistics = ((_counts - _rolls / 6) ** 2 / (_rolls / 6)).sum(axis=1)
+    _power = (_statistics > stats.chi2.ppf(0.95, 5)).mean()
+    _p_value = stats.chi2.sf(_statistics[0], 5)
+    _verdict = "reject" if _p_value < 0.05 else "do not reject"
+
+    mo.show_code(
+        mo.vstack(
+            [
+                mo.hstack([load_slider, rolls_slider, seed_input], justify="start"),
+                mo.md(f"""
+    One experiment of {_rolls} rolls, faces 1 to 6: {", ".join(map(str, _counts[0]))}
+
+    Test statistic {_statistics[0]:.2f}, $p$-value {_p_value:.3f}: **{_verdict}** $H_0$.
+
+    Across 2,000 such experiments, $H_0$ is rejected in **{_power:.1%}**.
+    """),
+            ]
+        )
+    )
+    return
+
+
+@app.cell
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+    ## Predict, then reveal
+
+    A die rolled 60 times shows each face exactly 10 times.  Is that evidence against it being fair?
+    """),
+            mo.accordion({"Show the answer": mo.md(r"""
+    The test says no: the statistic is 0, the best possible fit.  A fit this perfect is very unusual, though, and a suspicious reader might ask whether the data are genuine.
+    """)}),
+        ]
+    )
     return
 
 

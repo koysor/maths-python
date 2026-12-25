@@ -16,11 +16,37 @@ def _():
 
 @app.cell
 def _(mo):
+    seed_input = mo.ui.number(
+        start=0, stop=99999, step=1, value=42, label="Random seed"
+    )
+    return (seed_input,)
+
+
+@app.cell
+def _(mo):
     mo.md(r"""
     # The Bernoulli Distribution
 
     The Bernoulli distribution describes **one** yes-or-no trial: a single coin toss, or whether one borrower defaults this year.  It is the simplest random variable that is still random, and the building block of the binomial and geometric distributions.
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $p$ | Probability of success on one trial |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     This notebook covers:
 
     1. The definition and probability formula.
@@ -35,7 +61,30 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## 1. Definition
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $X$ | A random variable: a number decided by chance |
+    | $X \sim D$ | $X$ is distributed as $D$, that is, it follows distribution $D$ |
+    | $\mathrm{Ber}(p)$ | Bernoulli distribution with success probability $p$ |
+    | $q = 1 - p$ | Probability of failure |
+    | $P(X = x)$ | Probability that $X$ takes the value $x$ |
+    | $x \in \{0, 1\}$ | $x$ is a member of the set containing 0 and 1 |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     $X$ takes the value 1 ("success") with probability $p$ and 0 ("failure") with probability $q = 1 - p$.  We write $X \sim \mathrm{Ber}(p)$, and
 
     $$P(X = x) = p^x (1 - p)^{1 - x}, \qquad x \in \{0, 1\}.$$
@@ -43,7 +92,26 @@ def _(mo):
     Putting $x = 1$ gives $p$, and $x = 0$ gives $1 - p$.
 
     ## 2. Mean and variance
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\mathbb{E}[X]$ | Expectation: the long-run average value of $X$ |
+    | $\text{Var}(X)$ | Variance of $X$: the average squared distance from the mean |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     Because $X$ is 0 or 1, $X^2 = X$.  So
 
     $$\mathbb{E}[X] = 1 \cdot p + 0 \cdot q = p, \qquad \text{Var}(X) = \mathbb{E}[X^2] - \mathbb{E}[X]^2 = p - p^2 = pq.$$
@@ -99,8 +167,8 @@ def _(mo):
 
 
 @app.cell
-def _(mo, np, p_slider, plt):
-    _rng = np.random.default_rng(42)
+def _(mo, np, p_slider, plt, seed_input):
+    _rng = np.random.default_rng(int(seed_input.value or 0))
     draws = (_rng.random(5000) < p_slider.value).astype(int)
     _trials = np.arange(1, draws.size + 1)
     running_proportion = np.cumsum(draws) / _trials
@@ -116,7 +184,7 @@ def _(mo, np, p_slider, plt):
     ax_running.legend()
     fig_running.tight_layout()
 
-    mo.show_code(fig_running)
+    mo.show_code(mo.vstack([seed_input, fig_running]))
     return
 
 
@@ -124,15 +192,35 @@ def _(mo, np, p_slider, plt):
 def _(mo):
     mo.md(r"""
     ## 4. From Bernoulli to binomial
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $n$ | Number of trials |
+    | $B(n, p)$ | Binomial distribution: the number of successes in $n$ trials |
+    | $r$ | A particular number of successes |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     Add up $n$ **independent** $\mathrm{Ber}(p)$ variables and you get the number of successes, which is $B(n, p)$.  Means add, and independent variances add, giving $np$ and $npq$.
     """)
     return
 
 
 @app.cell
-def _(mo, np, stats):
-    _rng = np.random.default_rng(1)
+def _(mo, np, stats, seed_input):
+    _rng = np.random.default_rng(int(seed_input.value or 0))
     _trials = _rng.random((100_000, 10)) < 0.3
     success_counts = _trials.sum(axis=1)
 
@@ -141,10 +229,32 @@ def _(mo, np, stats):
         for _r in range(7)
     )
     mo.show_code(
-        mo.md(
-            "Sums of 10 trials with $p = 0.3$, over 100,000 repeats:\n\n"
-            "| $r$ | Simulated | $B(10, 0.3)$ |\n|---|---|---|\n" + _rows
+        mo.vstack(
+            [
+                seed_input,
+                mo.md(
+                    "Sums of 10 trials with $p = 0.3$, over 100,000 repeats:\n\n"
+                    "| $r$ | Simulated | $B(10, 0.3)$ |\n|---|---|---|\n" + _rows
+                ),
+            ]
         )
+    )
+    return
+
+
+@app.cell
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+    ## Predict, then reveal
+
+    One trial has $p = 0.9$ and another has $p = 0.1$.  Which has the larger variance?
+    """),
+            mo.accordion({"Show the answer": mo.md(r"""
+    Neither.  The variance is $pq$, which is $0.09$ for both: swapping success and failure does not change how unpredictable a trial is.
+    """)}),
+        ]
     )
     return
 

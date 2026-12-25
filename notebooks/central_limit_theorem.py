@@ -17,13 +17,58 @@ def _():
 
 @app.cell
 def _(mo):
+    seed_input = mo.ui.number(
+        start=0, stop=99999, step=1, value=42, label="Random seed"
+    )
+    return (seed_input,)
+
+
+@app.cell
+def _(mo):
     mo.md(r"""
     # The Central Limit Theorem
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $n$ | Sample size |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     Take a sample of $n$ values from almost any distribution and work out their mean.  Do this again and again, and the sample means form a distribution of their own.  The **central limit theorem** (CLT) says that, as $n$ grows, this distribution of sample means becomes Normal, **whatever the shape of the original distribution**.
 
     That is why the Normal distribution turns up everywhere, and why it is a defensible model for quantities built from many small independent effects.
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\sigma$ | Standard deviation (Greek letter sigma) |
+    | $\sqrt{x}$ | Square root of $x$ |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     This notebook covers:
 
     1. The statement and its conditions.
@@ -39,7 +84,33 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## 1. The statement
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $X_1, X_2, \ldots, X_n$ | The $n$ random draws; $X_i$ is the $i$-th |
+    | $\ldots$ | And so on, following the same pattern |
+    | $\mu$, $\sigma^2$ | Mean and variance of each draw (Greek letters mu and sigma) |
+    | $\bar{X}$ | Sample mean: a bar means an average |
+    | $\sum_{i=1}^{n}$ | Add up the terms for $i = 1$ to $n$ |
+    | $\xrightarrow{n \to \infty}$ | Tends to, as $n$ grows without limit ($\infty$ is infinity) |
+    | $\mathcal{N}(\mu, \sigma^2)$ | Normal distribution with mean $\mu$ and variance $\sigma^2$ |
+    | $\ge$ | Is greater than or equal to (at least) |
+    | $<$ | Is less than |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     Let $X_1, X_2, \ldots, X_n$ be independent draws from one distribution with mean $\mu$ and finite variance $\sigma^2$, and let
 
     $$\bar{X} = \frac{1}{n}\sum_{i=1}^{n} X_i$$
@@ -114,8 +185,8 @@ def _(mo, parent_distributions):
 
 
 @app.cell
-def _(mo, np, parent_distributions, parent_dropdown, sample_size_slider):
-    rng_clt = np.random.default_rng(42)
+def _(mo, np, parent_distributions, parent_dropdown, sample_size_slider, seed_input):
+    rng_clt = np.random.default_rng(int(seed_input.value or 0))
     sample_count = 2000
     chosen_parent = parent_dropdown.value
     chosen_n = sample_size_slider.value
@@ -124,12 +195,19 @@ def _(mo, np, parent_distributions, parent_dropdown, sample_size_slider):
     parent_draws = _sampler(rng_clt, sample_count)
     sample_means = _sampler(rng_clt, (sample_count, chosen_n)).mean(axis=1)
 
-    mo.show_code(mo.md(f"""
+    mo.show_code(
+        mo.vstack(
+            [
+                seed_input,
+                mo.md(f"""
     | | Mean | Standard deviation |
     |---|---|---|
     | CLT prediction | {parent_mean:.4f} | $\\sigma/\\sqrt{{n}}$ = {np.sqrt(parent_variance / chosen_n):.4f} |
     | 2,000 simulated sample means | {sample_means.mean():.4f} | {sample_means.std():.4f} |
-    """))
+    """),
+            ]
+        )
+    )
     return (
         chosen_n,
         chosen_parent,
@@ -182,7 +260,25 @@ def _(
 def _(mo):
     mo.md(r"""
     ## 3. The standard error
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\text{SE}$ | Standard error |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     The standard deviation of $\bar{X}$,
 
     $$\text{SE} = \frac{\sigma}{\sqrt{n}},$$
@@ -195,8 +291,8 @@ def _(mo):
 
 
 @app.cell
-def _(mo, np, pd):
-    rng_se = np.random.default_rng(42)
+def _(mo, np, pd, seed_input):
+    rng_se = np.random.default_rng(int(seed_input.value or 0))
     se_rows = []
     for _n in [1, 4, 16, 64, 256]:
         _means = rng_se.exponential(1.0, (2000, _n)).mean(axis=1)
@@ -208,7 +304,7 @@ def _(mo, np, pd):
             }
         )
 
-    mo.show_code(pd.DataFrame(se_rows))
+    mo.show_code(mo.vstack([seed_input, pd.DataFrame(se_rows)]))
     return
 
 
@@ -216,7 +312,31 @@ def _(mo, np, pd):
 def _(mo):
     mo.md(r"""
     ## 4. The Normal approximation to the binomial
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $X \sim D$ | $X$ is distributed as $D$, that is, it follows distribution $D$ |
+    | $B(n, p)$ | Binomial distribution: successes in $n$ trials with probability $p$ |
+    | $\approx$ | Is approximately equal to |
+    | $r$ | A particular number of successes |
+    | $P(X \le 25)$ | Probability that $X$ is at most 25 |
+    | $\le$ | Is less than or equal to (at most) |
+    | $\Phi(x)$ | Probability that a standard Normal value is at most $x$ (Greek capital phi) |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     A binomial count $X \sim B(n, p)$ is a sum of $n$ independent Bernoulli trials, so the CLT says it is approximately Normal with the same mean and variance:
 
     $$X \approx \mathcal{N}\big(np,\ np(1 - p)\big),$$
@@ -275,8 +395,8 @@ def _(mo):
 
 
 @app.cell
-def _(np, plt):
-    rng_tails = np.random.default_rng(42)
+def _(mo, np, plt, seed_input):
+    rng_tails = np.random.default_rng(int(seed_input.value or 0))
     _draw_count = 5000
     _positions = np.arange(1, _draw_count + 1)
     _normal_running = np.cumsum(rng_tails.normal(size=_draw_count)) / _positions
@@ -296,7 +416,7 @@ def _(np, plt):
     ax_cauchy.legend()
     fig_cauchy.tight_layout()
 
-    fig_cauchy
+    mo.vstack([seed_input, fig_cauchy])
     return
 
 
@@ -305,6 +425,35 @@ def _(mo):
     mo.md(r"""
     **Dependence** breaks the theorem too.  Correlated observations carry less information than independent ones, so the effective sample size is smaller than $n$ and $\sigma/\sqrt{n}$ understates the true uncertainty.  Financial returns show both problems: fat tails and volatility that clusters in time.
     """).callout(kind="warn")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\pm$ | Plus or minus |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+    ## Predict, then reveal
+
+    The parent is skewed and the sample size is $n = 2$.  If you draw a million samples instead of 2,000, will the histogram of sample means become Normal?
+    """),
+            mo.accordion({"Show the answer": mo.md(r"""
+    No.  More samples only give a smoother picture of the same skewed shape.  It is a larger $n$ that makes the means Normal.
+    """)}),
+        ]
+    )
     return
 
 

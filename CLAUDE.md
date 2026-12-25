@@ -175,6 +175,38 @@ with col_right:
 - Column-based layouts for side-by-side content
 - Heatmaps: use `cmap="Blues"` with `vmin=0, vmax=abs_max*2` for non-negative matrices; use `cmap="RdBu_r"` with symmetric `vmin=-abs_max, vmax=abs_max` when the matrix contains negative values
 
+## Notation boxes in notebooks
+
+**Every notebook in `notebooks/` must explain its mathematical notation in an info box immediately before the first use of that notation.**  This applies to new notebooks and to edits of existing ones.
+
+- A box is its own `mo.md` element (a cell, or an item in the `mo.vstack` where the notation appears), shown with `.callout(kind="info")`:
+
+  ```python
+  mo.md(r"""
+  **Notation**
+
+  | Symbol | Meaning |
+  |---|---|
+  | $\mathbb{E}[X]$ | Expectation: the long-run average value of $X$ |
+  """).callout(kind="info")
+  ```
+
+- Explain everything beyond basic arithmetic: letters and what they stand for, Greek letters (with their names), operators such as $\sum$, $\le$, $\mid$ and $!$, functions such as $\ln$, and distribution names.  Write the symbol in the box in LaTeX, exactly as it is used.
+- List only notation that is new at that point, in plain English.  A heading may name a symbol, provided the box comes before its first use in the text.
+- `tests/test_notebook_notation.py` enforces this for the symbols in its `NOTATION` list, so run `uv run pytest tests/test_notebook_notation.py` after any notebook change.  Add a new symbol to that list when a notebook first uses one.  The test cannot check plain letters such as $n$ or $X$, so check those by reading the notebook.
+
+## Interactive features in notebooks
+
+Add an interactive feature where it helps the reader learn something, not for its own sake.  Consider these for every new notebook and for substantial edits:
+
+- **Change an assumption and see the conclusion break.**  This is worth the most: correlation between defaults, a loaded die, a small sample, non-Normal data.  A control that only redraws a density is worth much less if the notebook already has one.
+- **Turn a fixed worked case into controls** when its numbers are worth exploring, such as strike and volatility.
+- **Make an abstract property visible**, such as memorylessness, by drawing both sides of the identity.
+- **Let the reader choose the seed** of a simulation, so that one fixed run is not mistaken for the answer: `mo.ui.number(start=0, stop=99999, step=1, value=42, label="Random seed")`, used as `int(seed_input.value or 0)` and shown beside the output.
+- **Predict, then reveal:** one question before the summary, with the answer inside `mo.accordion({"Show the answer": ...})`.
+
+Leave a feature out if it adds nothing.  Keep computation light enough for the browser, check the controls at their extreme values, and make sure the surrounding prose stays true at every setting.  Notation boxes apply to the new content too.
+
 ## Notation guide
 
 `docs/notation.md` is the guide to all mathematical notation used in maths-python, quant-finance and a private study-notes repo (named in `CLAUDE.private.md` in the repos folder). **Every code change in this repo must check it.** If the change adds a symbol, removes the last use of one, or gives a symbol a new meaning, update the guide in the same branch and commit. If nothing changed, say so when reporting the change. The same rule is in the `CLAUDE.md` of quant-finance and of the private repo; changes there update this file in a separate commit here.

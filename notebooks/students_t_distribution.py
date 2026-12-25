@@ -16,9 +16,35 @@ def _():
 
 @app.cell
 def _(mo):
+    seed_input = mo.ui.number(
+        start=0, stop=99999, step=1, value=42, label="Random seed"
+    )
+    return (seed_input,)
+
+
+@app.cell
+def _(mo):
     mo.md(r"""
     # Student's $t$-Distribution
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $t$ | The name of the distribution in this notebook |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     When you estimate a mean from a small sample and **do not know the true standard deviation**, you have to estimate that too.  The extra uncertainty is described by Student's $t$-distribution: like a standard Normal, but with fatter tails.
 
     This notebook covers:
@@ -35,7 +61,35 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## 1. Definition
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $Z \sim D$ | $Z$ is distributed as $D$, that is, it follows distribution $D$ |
+    | $\mathcal{N}(0, 1)$ | Standard Normal distribution: mean 0, variance 1 |
+    | $\chi^2_\nu$ | Chi-squared distribution (Greek letter chi) |
+    | $\nu$ | Degrees of freedom (Greek letter nu) |
+    | $\sqrt{x}$ | Square root of $x$ |
+    | $t_\nu$ | Student's $t$-distribution with $\nu$ degrees of freedom |
+    | $n$ | Sample size |
+    | $\mu$ | Population mean (Greek letter mu) |
+    | $\bar{X}$ | Sample mean: a bar means an average |
+    | $s$ | Sample standard deviation |
+    | $\sigma$ | True standard deviation (Greek letter sigma) |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     Let $Z \sim \mathcal{N}(0, 1)$ and $V \sim \chi^2_\nu$ be independent.  Then
 
     $$T = \frac{Z}{\sqrt{V/\nu}} \sim t_\nu,$$
@@ -56,7 +110,19 @@ def _(mo):
     df_slider = mo.ui.slider(
         1, 50, step=1, value=3, label=r"Degrees of freedom $\nu$", show_value=True
     )
-    mo.vstack([mo.md("## 2. Compared with the Normal"), df_slider])
+    mo.vstack(
+        [
+            mo.md("## 2. Compared with the Normal"),
+            mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $P(\lvert X \rvert > 3)$ | Probability that $X$ is more than 3 from zero; $\lvert X \rvert$ is the size of $X$ ignoring its sign |
+    """).callout(kind="info"),
+            df_slider,
+        ]
+    )
     return (df_slider,)
 
 
@@ -94,7 +160,27 @@ def _(mo):
     With few degrees of freedom, extreme values are far more likely than under the Normal.  This is why $t$-distributions are also used to model financial returns.  As $\nu$ grows, $t_\nu$ approaches $\mathcal{N}(0, 1)$.
 
     ## 3. Worked example: a confidence interval
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\bar{x}$ | Mean of the observed sample |
+    | $\pm$ | Plus or minus: gives both ends of an interval |
+    | $t^{*}$ | The critical value taken from the $t$-distribution |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     Ten bags are weighed, in kilograms.  A 95% confidence interval for the mean weight is
 
     $$\bar{x} \pm t^{*} \frac{s}{\sqrt{n}},$$
@@ -125,23 +211,59 @@ def _(mo):
     mo.md(r"""
     ## 4. Why the Normal is not good enough
 
-    Below, 100,000 samples of size 5 are drawn from a Normal population, and a "95%" interval is built from each, once with $t^{*}$ and once with the Normal value 1.96.
+    Below, 50,000 samples of size $n$ are drawn from a Normal population, and a "95%" interval is built from each, once with $t^{*}$ and once with the Normal value 1.96.  Increase $n$ to see the gap close.
     """)
     return
 
 
 @app.cell
-def _(mo, np, stats):
-    _rng = np.random.default_rng(42)
-    _samples = _rng.standard_normal((100_000, 5))
-    _ratio = np.abs(_samples.mean(axis=1)) / (_samples.std(axis=1, ddof=1) / np.sqrt(5))
+def _(mo):
+    coverage_n_slider = mo.ui.slider(
+        2, 50, step=1, value=5, label="Sample size $n$", show_value=True
+    )
+    return (coverage_n_slider,)
 
-    mo.show_code(mo.md(f"""
+
+@app.cell
+def _(coverage_n_slider, mo, np, seed_input, stats):
+    _n = coverage_n_slider.value
+    _rng = np.random.default_rng(int(seed_input.value or 0))
+    _samples = _rng.standard_normal((50_000, _n))
+    _ratio = np.abs(_samples.mean(axis=1)) / (
+        _samples.std(axis=1, ddof=1) / np.sqrt(_n)
+    )
+    _t_star = stats.t.ppf(0.975, _n - 1)
+
+    mo.show_code(
+        mo.vstack(
+            [
+                mo.hstack([coverage_n_slider, seed_input], justify="start"),
+                mo.md(f"""
     | Critical value | Intervals containing the true mean |
     |---|---|
-    | $t_4$: {stats.t.ppf(0.975, 4):.3f} | {(_ratio <= stats.t.ppf(0.975, 4)).mean():.1%} |
+    | $t_{{{_n - 1}}}$: {_t_star:.3f} | {(_ratio <= _t_star).mean():.1%} |
     | Normal: 1.960 | {(_ratio <= 1.96).mean():.1%} |
-    """))
+    """),
+            ]
+        )
+    )
+    return
+
+
+@app.cell
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+    ## Predict, then reveal
+
+    Two samples have the same $s$, one with $n = 5$ and one with $n = 50$.  Why is the smaller sample's confidence interval wider?
+    """),
+            mo.accordion({"Show the answer": mo.md(r"""
+    For two reasons: $s/\sqrt{n}$ is larger, and $t^{*}$ is larger too.
+    """)}),
+        ]
+    )
     return
 
 

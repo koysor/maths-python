@@ -16,9 +16,35 @@ def _():
 
 @app.cell
 def _(mo):
+    seed_input = mo.ui.number(
+        start=0, stop=99999, step=1, value=42, label="Random seed"
+    )
+    return (seed_input,)
+
+
+@app.cell
+def _(mo):
     mo.md(r"""
     # The $F$-Distribution
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $F$ | The name of the distribution |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     The $F$-distribution describes a **ratio of two variance estimates**.  It is used to ask whether two populations are equally variable, and it underlies analysis of variance and tests of regression models.
 
     This notebook covers:
@@ -35,7 +61,30 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## 1. Definition
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $U \sim D$ | $U$ is distributed as $D$ |
+    | $\chi^2_d$ | Chi-squared distribution with $d$ degrees of freedom |
+    | $d_1$, $d_2$ | Numerator and denominator degrees of freedom |
+    | $F_{d_1, d_2}$ | $F$-distribution with those degrees of freedom |
+    | $\mathbb{E}[F]$ | Expectation: the long-run average of $F$ |
+    | $t_\nu$ | Student's $t$-distribution with $\nu$ (Greek letter nu) degrees of freedom |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     Let $U \sim \chi^2_{d_1}$ and $V \sim \chi^2_{d_2}$ be independent.  Then
 
     $$F = \frac{U/d_1}{V/d_2} \sim F_{d_1, d_2},$$
@@ -94,7 +143,28 @@ def _(d1_slider, d2_slider, np, plt, stats):
 def _(mo):
     mo.md(r"""
     ## 3. Testing for equal variances
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $n_1$, $n_2$ | The two sample sizes |
+    | $\sigma_1^2$, $\sigma_2^2$ | The two population variances (Greek letter sigma) |
+    | $s_1^2$, $s_2^2$ | The two sample variances |
+    | $H_0$ | Null hypothesis |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     Take independent samples of sizes $n_1$ and $n_2$ from Normal populations.  If $H_0: \sigma_1^2 = \sigma_2^2$ is true, the ratio of sample variances satisfies
 
     $$F = \frac{s_1^2}{s_2^2} \sim F_{n_1 - 1,\, n_2 - 1}.$$
@@ -133,25 +203,49 @@ def _(mo):
 
 
 @app.cell
-def _(mo, np, stats):
-    _rng = np.random.default_rng(42)
-    _low = stats.f.ppf(0.025, 29, 29)
-    _high = stats.f.ppf(0.975, 29, 29)
+def _(mo):
+    population_dropdown = mo.ui.dropdown(
+        options=["Normal", "Fat-tailed (t with 5 df)", "Skewed (exponential)"],
+        value="Skewed (exponential)",
+        label="Population",
+    )
+    demo_n_slider = mo.ui.slider(
+        steps=[5, 10, 30, 100, 300],
+        value=30,
+        label="Size of each sample",
+        show_value=True,
+    )
+    return demo_n_slider, population_dropdown
 
-    def rejection_rate(sampler):
-        """Share of 20,000 pairs of samples of 30 in which equal variances are rejected."""
-        _first = sampler((20_000, 30)).var(axis=1, ddof=1)
-        _second = sampler((20_000, 30)).var(axis=1, ddof=1)
-        _f = _first / _second
-        return ((_f < _low) | (_f > _high)).mean()
 
-    mo.show_code(mo.md(f"""
-    | Population | Rejection rate |
-    |---|---|
-    | Normal | {rejection_rate(_rng.standard_normal):.1%} |
-    | Fat-tailed ($t_5$) | {rejection_rate(lambda size: _rng.standard_t(5, size)):.1%} |
-    | Skewed (exponential) | {rejection_rate(_rng.standard_exponential):.1%} |
-    """))
+@app.cell
+def _(demo_n_slider, mo, np, population_dropdown, seed_input, stats):
+    _n = demo_n_slider.value
+    _rng = np.random.default_rng(int(seed_input.value or 0))
+    _samplers = {
+        "Normal": _rng.standard_normal,
+        "Fat-tailed (t with 5 df)": lambda size: _rng.standard_t(5, size),
+        "Skewed (exponential)": _rng.standard_exponential,
+    }
+    _sampler = _samplers[population_dropdown.value]
+    _f = _sampler((10_000, _n)).var(axis=1, ddof=1) / _sampler((10_000, _n)).var(
+        axis=1, ddof=1
+    )
+    _low, _high = stats.f.ppf([0.025, 0.975], _n - 1, _n - 1)
+    _rate = ((_f < _low) | (_f > _high)).mean()
+
+    mo.show_code(
+        mo.vstack(
+            [
+                mo.hstack(
+                    [population_dropdown, demo_n_slider, seed_input], justify="start"
+                ),
+                mo.md(
+                    f"Equal variances rejected in **{_rate:.1%}** of 10,000 pairs of samples.  A 5% test should reject about 5%."
+                ),
+            ]
+        )
+    )
     return
 
 
@@ -160,6 +254,23 @@ def _(mo):
     mo.md(r"""
     With fat-tailed or skewed data the test raises many false alarms.  Check Normality first, or use Levene's test (`scipy.stats.levene`).
     """).callout(kind="warn")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+    ## Predict, then reveal
+
+    The ratio of two sample variances is 0.4.  Can a value below 1 be evidence that the variances differ?
+    """),
+            mo.accordion({"Show the answer": mo.md(r"""
+    Yes.  The test is two-sided, so very small ratios count too.  It is the same as a ratio of 2.5 with the two samples swapped.
+    """)}),
+        ]
+    )
     return
 
 

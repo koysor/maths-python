@@ -18,6 +18,14 @@ def _():
 
 @app.cell
 def _(mo):
+    seed_input = mo.ui.number(
+        start=0, stop=99999, step=1, value=42, label="Random seed"
+    )
+    return (seed_input,)
+
+
+@app.cell
+def _(mo):
     mo.md(r"""
     # The Poisson Distribution
 
@@ -39,7 +47,26 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## 1. Assumptions
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\lambda$ | Average rate of events (Greek letter lambda) |
+    | $X \sim \mathrm{Po}(\lambda)$ | $X$ is distributed as ($\sim$) a Poisson with mean $\lambda$ |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     | Assumption | What it means |
     |---|---|
     | **Independence** | One event does not make another more or less likely |
@@ -56,7 +83,33 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## 2. The probability formula
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $P(X = r)$ | Probability that the count $X$ equals $r$ |
+    | $\ldots$ | And so on, following the same pattern |
+    | $e$ | Euler's number, about 2.71828 |
+    | $r!$ | Factorial: $r \times (r - 1) \times \cdots \times 1$ |
+    | $>$ | Is greater than |
+    | $\sum_{r=0}^{\infty}$ | Add up the terms for every $r$ from 0 without end ($\infty$ is infinity) |
+    | $\Longrightarrow$ | Implies |
+    | $\mathbb{E}[X]$ | Expectation: the long-run average value of $X$ |
+    | $\text{Var}(X)$ | Variance of $X$: the average squared distance from the mean |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     $$P(X = r) = \frac{\lambda^r e^{-\lambda}}{r!}, \qquad r = 0, 1, 2, \ldots$$
 
     where $\lambda > 0$ is the rate, $r$ is the number of events and $r!$ is $r$ factorial.  Unlike the binomial there is no upper limit on $r$.
@@ -107,7 +160,16 @@ def _(mo):
         [
             mo.md(r"""
     ## 3. Exploring the distribution
+    """),
+            mo.md(r"""
+    **Notation**
 
+    | Symbol | Meaning |
+    |---|---|
+    | $\sqrt{x}$ | Square root of $x$ |
+    | $\mathcal{N}(\lambda, \lambda)$ | Normal distribution with mean and variance $\lambda$ |
+    """).callout(kind="info"),
+            mo.md(r"""
     For small $\lambda$ the distribution is strongly skewed to the right, with most of its mass at 0, 1 and 2.  As $\lambda$ grows the peak moves right, the spread grows like $\sqrt{\lambda}$, and the shape becomes close to a Normal curve $\mathcal{N}(\lambda, \lambda)$.
     """),
             lambda_slider,
@@ -162,7 +224,21 @@ def _(mo):
         [
             mo.md(r"""
     ## 4. The binomial limit
+    """),
+            mo.md(r"""
+    **Notation**
 
+    | Symbol | Meaning |
+    |---|---|
+    | $n$, $p$ | Number of trials and probability of success on each |
+    | $B(n, p)$ | Binomial distribution |
+    | $\binom{n}{r}$ | Ways of choosing $r$ items from $n$ |
+    | $\to$ | Tends to |
+    | $\xrightarrow{n \to \infty}$ | Tends to as $n$ grows without limit |
+    | $\ge$ | Is greater than or equal to (at least) |
+    | $\le$ | Is less than or equal to (at most) |
+    """).callout(kind="info"),
+            mo.md(r"""
     Split the interval into $n$ tiny pieces, each with a small chance $p$ of containing an event.  The count is then $B(n, p)$.  Let $n \to \infty$ and $p \to 0$ while keeping the mean $np = \lambda$ fixed:
 
     $$\binom{n}{r} p^r (1 - p)^{n - r} \;\xrightarrow{n \to \infty}\; \frac{\lambda^r e^{-\lambda}}{r!}.$$
@@ -247,28 +323,46 @@ def _(mo):
 
     "Mean equals variance" is a prediction you can test.  Real counts of defaults, insurance claims or market jumps usually have a variance **larger** than their mean.  This is called **overdispersion**, and it happens when the rate itself varies: some years are riskier than others, and events cluster.
 
-    The simulation compares 5,000 years with a constant rate of 4 against 5,000 years in which the rate is itself random, drawn from a gamma distribution with mean 4.  Both have the same average count.
+    The simulation compares 5,000 years with a constant rate of 4 against 5,000 years in which the rate is itself random, drawn from a gamma distribution with mean 4.  Both have the same average count.  The slider sets how much the rate varies from year to year; at zero it is constant.
     """)
     return
 
 
 @app.cell
-def _(mo, np):
-    rng_counts = np.random.default_rng(42)
+def _(mo):
+    rate_variance_slider = mo.ui.slider(
+        0, 16, step=1, value=8, label="Variance of the yearly rate", show_value=True
+    )
+    return (rate_variance_slider,)
+
+
+@app.cell
+def _(mo, np, rate_variance_slider, seed_input):
+    rng_counts = np.random.default_rng(int(seed_input.value or 0))
     sim_years = 5000
 
     constant_rate_counts = rng_counts.poisson(4.0, size=sim_years)
 
-    # Gamma with shape 2 and scale 2 has mean 4 and variance 8
-    _random_rates = rng_counts.gamma(shape=2.0, scale=2.0, size=sim_years)
-    varying_rate_counts = rng_counts.poisson(_random_rates)
+    # A gamma with shape 16/v and scale v/4 has mean 4 and variance v
+    _v = rate_variance_slider.value
+    _random_rates = (
+        rng_counts.gamma(shape=16 / _v, scale=_v / 4, size=sim_years) if _v else 4.0
+    )
+    varying_rate_counts = rng_counts.poisson(_random_rates, size=sim_years)
 
-    mo.show_code(mo.md(f"""
+    mo.show_code(
+        mo.vstack(
+            [
+                mo.hstack([rate_variance_slider, seed_input], justify="start"),
+                mo.md(f"""
     | | Mean | Variance | Variance / mean |
     |---|---|---|---|
     | Constant rate 4 | {constant_rate_counts.mean():.2f} | {constant_rate_counts.var():.2f} | {constant_rate_counts.var() / constant_rate_counts.mean():.2f} |
     | Random rate, mean 4 | {varying_rate_counts.mean():.2f} | {varying_rate_counts.var():.2f} | {varying_rate_counts.var() / varying_rate_counts.mean():.2f} |
-    """))
+    """),
+            ]
+        )
+    )
     return constant_rate_counts, varying_rate_counts
 
 
@@ -298,6 +392,23 @@ def _(constant_rate_counts, np, plt, varying_rate_counts):
     fig_overdispersion.tight_layout()
 
     fig_overdispersion
+    return
+
+
+@app.cell
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+    ## Predict, then reveal
+
+    Events arrive at 4 a year.  Is the chance of none in six months half, or more than half, of the chance of none in a year?
+    """),
+            mo.accordion({"Show the answer": mo.md(r"""
+    Far more than half: the chances are $e^{-2}$, about 0.135, and $e^{-4}$, about 0.018.
+    """)}),
+        ]
+    )
     return
 
 
