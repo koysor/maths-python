@@ -54,18 +54,23 @@ Each notebook is published in two versions from the same source file.  **View** 
 | The Binomial Distribution | [View](https://koysor.github.io/maths-python/binomial_distribution.html) | [Edit code](https://koysor.github.io/maths-python/binomial_distribution-edit.html) |
 | The Central Limit Theorem | [View](https://koysor.github.io/maths-python/central_limit_theorem.html) | [Edit code](https://koysor.github.io/maths-python/central_limit_theorem-edit.html) |
 | The Chi-Squared Distribution | [View](https://koysor.github.io/maths-python/chi_squared_distribution.html) | [Edit code](https://koysor.github.io/maths-python/chi_squared_distribution-edit.html) |
+| Chi-Squared Test of Independence | [View](https://koysor.github.io/maths-python/chi_squared_independence.html) | [Edit code](https://koysor.github.io/maths-python/chi_squared_independence-edit.html) |
 | The Continuous Uniform Distribution | [View](https://koysor.github.io/maths-python/uniform_distribution.html) | [Edit code](https://koysor.github.io/maths-python/uniform_distribution-edit.html) |
 | The Discrete Uniform Distribution | [View](https://koysor.github.io/maths-python/discrete_uniform_distribution.html) | [Edit code](https://koysor.github.io/maths-python/discrete_uniform_distribution-edit.html) |
+| Errors and Power | [View](https://koysor.github.io/maths-python/errors_and_power.html) | [Edit code](https://koysor.github.io/maths-python/errors_and_power-edit.html) |
 | Euler's Number | [View](https://koysor.github.io/maths-python/eulers_number.html) | [Edit code](https://koysor.github.io/maths-python/eulers_number-edit.html) |
 | The Exponential Distribution | [View](https://koysor.github.io/maths-python/exponential_distribution.html) | [Edit code](https://koysor.github.io/maths-python/exponential_distribution-edit.html) |
 | The F-Distribution | [View](https://koysor.github.io/maths-python/f_distribution.html) | [Edit code](https://koysor.github.io/maths-python/f_distribution-edit.html) |
 | The Gamma and Weibull Distributions | [View](https://koysor.github.io/maths-python/gamma_weibull_distributions.html) | [Edit code](https://koysor.github.io/maths-python/gamma_weibull_distributions-edit.html) |
 | The Gaussian Random Variable φ | [View](https://koysor.github.io/maths-python/gaussian_random_variable.html) | [Edit code](https://koysor.github.io/maths-python/gaussian_random_variable-edit.html) |
 | The Geometric Distribution | [View](https://koysor.github.io/maths-python/geometric_distribution.html) | [Edit code](https://koysor.github.io/maths-python/geometric_distribution-edit.html) |
+| Hypothesis Testing | [View](https://koysor.github.io/maths-python/hypothesis_testing.html) | [Edit code](https://koysor.github.io/maths-python/hypothesis_testing-edit.html) |
 | The Lognormal Distribution | [View](https://koysor.github.io/maths-python/lognormal_distribution.html) | [Edit code](https://koysor.github.io/maths-python/lognormal_distribution-edit.html) |
+| Multiple Testing | [View](https://koysor.github.io/maths-python/multiple_testing.html) | [Edit code](https://koysor.github.io/maths-python/multiple_testing-edit.html) |
 | The Normal Distribution | [View](https://koysor.github.io/maths-python/normal_distribution.html) | [Edit code](https://koysor.github.io/maths-python/normal_distribution-edit.html) |
 | The Poisson Distribution | [View](https://koysor.github.io/maths-python/poisson_distribution.html) | [Edit code](https://koysor.github.io/maths-python/poisson_distribution-edit.html) |
 | Student's t-Distribution | [View](https://koysor.github.io/maths-python/students_t_distribution.html) | [Edit code](https://koysor.github.io/maths-python/students_t_distribution-edit.html) |
+| Tests for Means | [View](https://koysor.github.io/maths-python/tests_for_means.html) | [Edit code](https://koysor.github.io/maths-python/tests_for_means-edit.html) |
 
 Notebooks run in Pyodide, so they can use numpy, matplotlib and other Pyodide packages, but not `maths_lib`.
 

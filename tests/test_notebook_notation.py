@@ -28,6 +28,8 @@ NOTATION = {
     "factorial": r"[a-z0-9}]!",
     "distributed as": r"\\sim(?![a-z])",
     "given": r"\\mid",
+    "not equal": r"\\neq?(?![a-z])",
+    "delta": r"\\delta",
     "absolute value": r"\\lvert",
     "member of": r"\\in(?![a-z])",
     "and so on": r"\\[lc]dots",

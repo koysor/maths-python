@@ -236,8 +236,15 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\mathbf 1_A$, $\mathbf 1_{\lbrace S_T \ge K \rbrace}$ | Indicator: 1 if $A$ holds, else 0 | — | |
 | $\boldsymbol{\mu}$, $\Sigma$, $\boldsymbol{\Sigma}$ | Mean vector; covariance matrix | MP, QF | |
 | $\mathbf{R}$, $R$ | Correlation matrix, $\Sigma = DRD$ | MP, QF | Also a return; see [Overloaded symbols](#overloaded-symbols) |
-| $H_0$, $H_1$ | Null and alternative hypotheses | — | |
-| $\alpha$ | Significance level, or confidence level for VaR | — | Also Jensen's alpha and a GARCH coefficient |
+| $H_0$, $H_1$ | Null and alternative hypotheses | MP | |
+| $\beta$, $1 - \beta$ | Probability of a Type II error; power of a test | MP | $\beta$ is also a regression coefficient and a beta distribution parameter |
+| $\delta$ | True effect size in a power calculation | MP | |
+| $m$ | Number of hypothesis tests | MP | |
+| $\mu_0$ | Mean claimed by the null hypothesis | MP | |
+| $d_i$, $\bar{d}$, $s_d$ | Paired differences, their mean and standard deviation | MP | |
+| $O_{ij}$, $E_{ij}$, $R_i$, $C_j$, $N$ | Observed and expected counts, row and column totals and grand total of a contingency table | MP | |
+| $V$ | Cramér's $V$, strength of association | MP | Also an option value |
+| $\alpha$ | Significance level, or confidence level for VaR | MP | Also Jensen's alpha and a GARCH coefficient |
 | $\kappa$ | Kurtosis, $\mathbb{E}[(X-\mu)^4]/\sigma^4$ | — | Also a mean-reversion speed and a cost rate |
 | $\text{Skew}$, $\text{Kurt}$ | Skewness and kurtosis, written out | — | |
 | $S$, $K$ (in $\text{JB}$) | Skewness, kurtosis in the Jarque–Bera statistic | — | Clashes with spot and strike |
