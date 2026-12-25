@@ -17,9 +17,48 @@ def _():
 def _(mo):
     mo.md(r"""
     ### Euler's Number
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $e$ | A special constant, described below |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     The number $e$ in mathematics is a fundamental mathematical constant approximately equal to 2.71828.  It is the base of the natural logarithm and the natural exponential function.
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $n$ | A positive whole number |
+    | $\lim_{n \to \infty}$ | Limit: the value approached as $n$ grows without limit |
+    | $\to$ | Tends to |
+    | $\infty$ | Infinity |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     Mathematically, $e$ can be defined as the limit:
 
     $$e = \lim_{n \to \infty} \left( 1 + \frac{1}{n} \right)^n$$
@@ -102,6 +141,23 @@ def _(np, plt):
     fig.tight_layout()
 
     fig
+    return
+
+
+@app.cell
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+    ## Predict, then reveal
+
+    £1 earns 100% interest a year.  Is monthly or continuous compounding worth more, and by roughly how much?
+    """),
+            mo.accordion({"Show the answer": mo.md(r"""
+    Continuous compounding gives $e$, about £2.72.  Monthly gives $(1 + 1/12)^{12}$, about £2.61, so about 11p less.
+    """)}),
+        ]
+    )
     return
 
 

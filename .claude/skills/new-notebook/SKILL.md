@@ -41,6 +41,14 @@ Every `.py` file directly in `notebooks/` is exported to WebAssembly by `.github
 
 Use **British English spelling** throughout (e.g. visualisation, normalised, colour, centre), and two spaces after every full stop in prose.
 
+## Interactive features (where they add value)
+
+Follow "Interactive features in notebooks" in the repo's `CLAUDE.md`: controls that change an assumption, a seed control for simulations and a "Predict, then reveal" question.  Skip any that would not help the reader learn.
+
+## Notation boxes (required)
+
+Put an info box explaining any mathematical notation **immediately before its first use**, including notation in the introduction.  Follow the format and rules in "Notation boxes in notebooks" in the repo's `CLAUDE.md`.  `tests/test_notebook_notation.py` checks this.
+
 ## Publishing
 
 The deploy workflow picks up the notebook automatically, publishing `$0.html` (view) and `$0-edit.html` (edit code). Add a row to the notebooks table in both `README.md` ("Interactive Marimo Notebooks") and `notebooks/README.md`, keeping the tables alphabetical:
@@ -56,6 +64,7 @@ uv run marimo check notebooks/$0.py
 MPLBACKEND=Agg uv run python notebooks/$0.py   # must exit 0
 uv run black notebooks/$0.py
 uv run ruff check notebooks/$0.py
+uv run pytest tests/test_notebook_notation.py
 ```
 
 Optionally open it with `uv run marimo edit notebooks/$0.py` to check the widgets and plots look right.

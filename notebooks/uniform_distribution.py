@@ -16,6 +16,14 @@ def _():
 
 @app.cell
 def _(mo):
+    seed_input = mo.ui.number(
+        start=0, stop=99999, step=1, value=42, label="Random seed"
+    )
+    return (seed_input,)
+
+
+@app.cell
+def _(mo):
     mo.md(r"""
     # The Continuous Uniform Distribution
 
@@ -36,7 +44,32 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## 1. Density and cumulative distribution
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $X$ | A random variable: a number decided by chance |
+    | $X \sim D$ | $X$ is distributed as $D$, that is, it follows distribution $D$ |
+    | $U[a, b]$ | Uniform distribution on the interval from $a$ to $b$ |
+    | $[c, d]$ | All numbers from $c$ to $d$, endpoints included |
+    | $f(x)$ | Probability density at $x$: probability is the area under it |
+    | $P(X \le x)$ | Probability that $X$ is at most $x$ |
+    | $\le$ | Is less than or equal to (at most) |
+    | $F(x)$ | Cumulative distribution function, $P(X \le x)$ |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     For $X \sim U[a, b]$, the probability density function (PDF) $f$ and cumulative distribution function (CDF) $F$ are
 
     $$f(x) = \frac{1}{b - a}, \qquad F(x) = P(X \le x) = \frac{x - a}{b - a}, \qquad a \le x \le b.$$
@@ -44,7 +77,26 @@ def _(mo):
     Outside $[a, b]$ the density is zero.  Probability is area, so $P(c \le X \le d) = (d - c)/(b - a)$ for any $[c, d]$ inside $[a, b]$: only the **width** matters.
 
     ## 2. Mean and variance
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\mathbb{E}[X]$ | Expectation: the long-run average value of $X$ |
+    | $\text{Var}(X)$ | Variance of $X$: the average squared distance from the mean |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     $$\mathbb{E}[X] = \frac{a + b}{2}, \qquad \text{Var}(X) = \frac{(b - a)^2}{12}.$$
     """)
     return
@@ -85,7 +137,26 @@ def _(interval_slider, plt):
 def _(mo):
     mo.md(r"""
     ## 4. Worked example: waiting for a bus
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $P(A \mid B)$ | Probability of $A$ given that $B$ has happened |
+    | $\approx$ | Is approximately equal to |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     **Problem.**  The wait $X$, in minutes, is $U[0, 15]$.  You have already waited 4 minutes.  Find the probability of waiting more than 10 minutes in total.
 
     **Solution.**
@@ -111,7 +182,29 @@ def _(mo, stats):
 def _(mo):
     mo.md(r"""
     ## 5. Inverse transform sampling
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $u$ | A draw from $U[0, 1]$ |
+    | $F^{-1}$ | Inverse of $F$: turns a probability back into a value |
+    | $\lambda$ | Rate of the exponential distribution (Greek letter lambda) |
+    | $e$ | Euler's number, about 2.71828 |
+    | $\ln x$ | Natural logarithm: the power to which $e$ must be raised to give $x$ |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     If $u$ is a draw from $U[0, 1]$ and $F$ is a CDF, then $x = F^{-1}(u)$ is a draw from the distribution with CDF $F$.  For the exponential distribution $F(x) = 1 - e^{-\lambda x}$, so
 
     $$x = -\frac{\ln(1 - u)}{\lambda}.$$
@@ -120,8 +213,8 @@ def _(mo):
 
 
 @app.cell
-def _(mo, np, plt):
-    _rng = np.random.default_rng(42)
+def _(mo, np, plt, seed_input):
+    _rng = np.random.default_rng(int(seed_input.value or 0))
     uniform_draws = _rng.random(50_000)
     rate = 0.5
     exponential_draws = -np.log(1 - uniform_draws) / rate
@@ -135,7 +228,24 @@ def _(mo, np, plt):
     ax_out.set_title(r"$x = -\ln(1 - u)/\lambda$, $\lambda = 0.5$")
     fig_transform.tight_layout()
 
-    mo.show_code(fig_transform)
+    mo.show_code(mo.vstack([seed_input, fig_transform]))
+    return
+
+
+@app.cell
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+    ## Predict, then reveal
+
+    $X \sim U[0, 10]$.  What is $P(X = 5)$?
+    """),
+            mo.accordion({"Show the answer": mo.md(r"""
+    Zero.  A single point has no width, so there is no area above it.  Only intervals have positive probability.
+    """)}),
+        ]
+    )
     return
 
 

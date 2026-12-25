@@ -21,7 +21,28 @@ def _(mo):
     # The Normal (Gaussian) Distribution
 
     The Normal distribution is the classic **bell curve**.  It is symmetric, most values cluster near the mean, and the tails fall away rapidly.
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $R_i$ | Return on day $i$ |
+    | $\bar{R}$ | Average return: a bar means an average |
+    | $s$ | Standard deviation of the returns |
+    | $\phi_i$ | A random draw for day $i$ (phi is a Greek letter) |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     It matters in quantitative finance because empirical daily returns, once standardised, fit the Normal distribution remarkably well.  This notebook works through three claims about it:
 
     1. The standard Normal has mean 0, standard deviation 1 and total area 1.
@@ -37,7 +58,31 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## 1. The probability density function
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\phi(x)$ | Standard Normal density at $x$ (here $\phi$ is a function) |
+    | $e$ | Euler's number, about 2.71828 |
+    | $\pi$ | Pi, about 3.14159 |
+    | $\sqrt{x}$ | Square root of $x$ |
+    | $\mu$, $\sigma$ | Mean and standard deviation (Greek letters mu and sigma) |
+    | $N(\mu, \sigma^2)$ | Normal distribution with mean $\mu$ and variance $\sigma^2$ |
+    | $f(x)$ | Probability density at $x$: probability is the area under it |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     The **standard Normal** probability density function (PDF) is
 
     $$\phi(x) = \frac{1}{\sqrt{2\pi}} \, e^{-\frac{1}{2}x^2}$$
@@ -89,7 +134,15 @@ def _(mo):
     ## 2. Shifting and stretching: $\mu$ and $\sigma$
 
     Changing $\mu$ slides the bell left or right; changing $\sigma$ makes it wider and flatter or narrower and taller.  The area always stays 1.
+    """),
+            mo.md(r"""
+    **Notation**
 
+    | Symbol | Meaning |
+    |---|---|
+    | $z$ | Standardised value: how many standard deviations $x$ is from the mean |
+    """).callout(kind="info"),
+            mo.md(r"""
     Any Normal can be turned back into the standard Normal by **standardising**: $z = \dfrac{x - \mu}{\sigma}$.  The densities are related by $f(x) = \phi(z) / \sigma$.
     """),
             mo.hstack([mu_slider, sigma_slider], justify="start"),
@@ -150,7 +203,19 @@ def _(mo):
         [
             mo.md(r"""
     ## 3. The 68–95–99.7 rule
+    """),
+            mo.md(r"""
+    **Notation**
 
+    | Symbol | Meaning |
+    |---|---|
+    | $Z$ | A standard Normal random variable |
+    | $k$ | A number of standard deviations |
+    | $P(-k \le Z \le k)$ | Probability that $Z$ is between $-k$ and $k$ |
+    | $\le$ | Is less than or equal to (at most) |
+    | $\Phi(k)$ | Probability that $Z$ is at most $k$ (Greek capital phi) |
+    """).callout(kind="info"),
+            mo.md(r"""
     The probability that a standard Normal value lies within $k$ standard deviations of the mean is
 
     $$P(-k \le Z \le k) = \Phi(k) - \Phi(-k)$$
@@ -215,7 +280,17 @@ def _(mo):
         [
             mo.md(r"""
     ## 4. Simulating daily returns
+    """),
+            mo.md(r"""
+    **Notation**
 
+    | Symbol | Meaning |
+    |---|---|
+    | $\phi_i \sim N(0, 1)$ | $\phi_i$ is distributed as ($\sim$) a standard Normal |
+    | $S_i$ | Price after day $i$; $S_0$ is the starting price |
+    | $\prod_{j=1}^{i}$ | Product: multiply together the terms for $j = 1$ to $i$ |
+    """).callout(kind="info"),
+            mo.md(r"""
     If standardised returns are Normal, each daily return can be modelled as
 
     $$R_i = \bar{R} + s \cdot \phi_i, \qquad \phi_i \sim N(0, 1)$$
@@ -302,7 +377,17 @@ def _(mo):
         [
             mo.md(r"""
     ## 5. The caveat: fat tails
+    """),
+            mo.md(r"""
+    **Notation**
 
+    | Symbol | Meaning |
+    |---|---|
+    | $\nu$ | Degrees of freedom (Greek letter nu) |
+    | $\nu \to \infty$ | $\nu$ grows without limit ($\infty$ is infinity) |
+    | $N$ | A number of trading days |
+    """).callout(kind="info"),
+            mo.md(r"""
     Real returns have slightly **fatter tails** than a perfect Normal, so extreme moves happen more often than the model predicts.  A common stand-in for fat-tailed returns is the **Student-t** distribution with $\nu$ degrees of freedom.  Its variance is $\nu / (\nu - 2)$, so we rescale it to have variance 1 and compare it fairly with the standard Normal.
 
     The data here are synthetic: the notebook runs in your browser and cannot download market prices.  Smaller $\nu$ means fatter tails; as $\nu \to \infty$ the Student-t becomes the Normal.
@@ -391,6 +476,23 @@ def _(mo, np, nu, plt, stats, t_unit):
     fig_qq.tight_layout()
 
     mo.show_code(mo.as_html(fig_qq))
+    return
+
+
+@app.cell
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+    ## Predict, then reveal
+
+    Roughly what share of values lie **more than 2 standard deviations below** the mean?
+    """),
+            mo.accordion({"Show the answer": mo.md(r"""
+    About 2.5%.  About 95% lie within 2 standard deviations, and the other 5% is split equally between the two tails.
+    """)}),
+        ]
+    )
     return
 
 

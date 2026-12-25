@@ -16,13 +16,58 @@ def _():
 
 @app.cell
 def _(mo):
+    seed_input = mo.ui.number(
+        start=0, stop=99999, step=1, value=42, label="Random seed"
+    )
+    return (seed_input,)
+
+
+@app.cell
+def _(mo):
     mo.md(r"""
     # The Lognormal Distribution
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $Y$ | A random variable: a number decided by chance |
+    | $\ln x$ | Natural logarithm: the power to which $e$ must be raised to give $x$ |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     A positive random variable $Y$ is **lognormal** when its logarithm $\ln Y$ is Normally distributed.  Take logs and you are back on familiar ground; exponentiate a Normal and you get a lognormal.
 
     Lognormal variables are never negative and are skewed to the right, which makes them a natural model for share prices, incomes and other quantities that grow by percentages rather than by fixed amounts.  The Black–Scholes model assumes the future share price is lognormal.
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\sigma^2$ | Variance of $\ln Y$ (sigma is a Greek letter) |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     This notebook covers:
 
     1. The definition and the density.
@@ -39,7 +84,35 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## 1. Definition and density
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\mu$, $\sigma$ | Mean and standard deviation of $\ln Y$ (Greek letters mu and sigma) |
+    | $\mathcal{N}(\mu, \sigma^2)$ | Normal distribution with mean $\mu$ and variance $\sigma^2$ |
+    | $\sim$ | Is distributed as |
+    | $\mathrm{LogN}(\mu, \sigma^2)$ | Lognormal distribution |
+    | $\iff$ | If and only if: each statement implies the other |
+    | $e^x$, $\exp(x)$ | Euler's number $e \approx 2.71828$ raised to the power $x$ |
+    | $\approx$ | Is approximately equal to |
+    | $f(y)$ | Probability density at the value $y$ |
+    | $\pi$ | Pi, about 3.14159 |
+    | $\sqrt{x}$ | Square root of $x$ |
+    | $>$ | Is greater than |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     $$\ln Y \sim \mathcal{N}(\mu, \sigma^2) \quad\iff\quad Y = e^{X} \text{ with } X \sim \mathcal{N}(\mu, \sigma^2)$$
 
     We write $Y \sim \mathrm{LogN}(\mu, \sigma^2)$.  Note carefully that $\mu$ and $\sigma^2$ are the mean and variance of $\ln Y$, **not** of $Y$ itself.
@@ -80,7 +153,27 @@ def _(mo, np, stats):
 def _(mo):
     mo.md(r"""
     ## 2. Median, mean and mode
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\mathbb{E}[Y]$ | Expectation: the long-run average of $Y$ |
+    | $\text{Var}(Y)$ | Variance: the average squared distance from the mean |
+    | $<$ | Is less than |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     Because $\ln$ is increasing, it keeps the order of values, so the median of $Y$ is $e$ raised to the median of $\ln Y$:
 
     $$\text{median}(Y) = e^{\mu}.$$
@@ -99,18 +192,25 @@ def _(mo):
 
 
 @app.cell
-def _(mo, np):
-    rng_lognormal = np.random.default_rng(42)
+def _(mo, np, seed_input):
+    rng_lognormal = np.random.default_rng(int(seed_input.value or 0))
     sim_mu, sim_sigma = 0.5, 0.6
     simulated_y = np.exp(rng_lognormal.normal(sim_mu, sim_sigma, size=5000))
 
-    mo.show_code(mo.md(f"""
+    mo.show_code(
+        mo.vstack(
+            [
+                seed_input,
+                mo.md(f"""
     | $\\mathrm{{LogN}}(0.5, 0.6^2)$ | Formula | Simulated |
     |---|---|---|
     | Median $e^\\mu$ | {np.exp(sim_mu):.3f} | {np.median(simulated_y):.3f} |
     | Mean $e^{{\\mu + \\sigma^2/2}}$ | {np.exp(sim_mu + sim_sigma**2 / 2):.3f} | {simulated_y.mean():.3f} |
     | Variance | {np.exp(2 * sim_mu + sim_sigma**2) * (np.exp(sim_sigma**2) - 1):.3f} | {simulated_y.var():.3f} |
-    """))
+    """),
+            ]
+        )
+    )
     return
 
 
@@ -174,7 +274,27 @@ def _(lognormal_pdf, mu_slider, np, plt, sigma_slider):
 def _(mo):
     mo.md(r"""
     ## 4. Probabilities: take logs, then standardise
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $P(Y \le y)$ | Probability that $Y$ is at most $y$ |
+    | $\le$ | Is less than or equal to (at most) |
+    | $\Phi(x)$ | Probability that a standard Normal value is at most $x$ (Greek capital phi) |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     There is no need for a new table of probabilities.  Since $\ln$ is increasing, $Y \le y$ exactly when $\ln Y \le \ln y$, so
 
     $$P(Y \le y) = P(\ln Y \le \ln y) = \Phi\!\left(\frac{\ln y - \mu}{\sigma}\right),$$
@@ -188,7 +308,25 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## 5. Worked example: a share price in one year
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $S_0$, $S_1$ | Share price today and in one year |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     **Problem.**  A share costs $S_0 = 50$ today.  Its price $S_1$ in one year satisfies
 
     $$\ln\frac{S_1}{S_0} \sim \mathcal{N}(0.05,\ 0.25^2).$$
@@ -225,7 +363,31 @@ def _(mo, np, stats):
 def _(mo):
     mo.md(r"""
     ## 6. The $\tfrac{1}{2}\sigma^2$ in Black–Scholes
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $r$ | Risk-free interest rate |
+    | $\sigma$ | Volatility of the share price |
+    | $T$ | Time to expiry, in years |
+    | $S_T$ | Share price at expiry |
+    | $K$ | Strike price of the option |
+    | $d_{1,2}$ | The two numbers $d_1$ and $d_2$: take $+$ for $d_1$, $-$ for $d_2$ |
+    | $\pm$ | Plus or minus |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     In the Black–Scholes model, with risk-free rate $r$, volatility $\sigma$ and time to expiry $T$, the share price at expiry is lognormal under the risk-neutral measure:
 
     $$\ln S_T \sim \mathcal{N}\!\left(\ln S_0 + \left(r - \tfrac{1}{2}\sigma^2\right)T,\ \sigma^2 T\right).$$
@@ -246,22 +408,81 @@ def _(mo):
 
 
 @app.cell
-def _(mo, np, stats):
-    bs_s0, bs_strike, bs_rate, bs_vol, bs_expiry = 100.0, 105.0, 0.04, 0.2, 1.0
-    bs_d2 = (np.log(bs_s0 / bs_strike) + (bs_rate - 0.5 * bs_vol**2) * bs_expiry) / (
-        bs_vol * np.sqrt(bs_expiry)
+def _(mo):
+    strike_slider = mo.ui.slider(
+        60, 140, step=5, value=105, label="Strike $K$", show_value=True
     )
+    bs_vol_slider = mo.ui.slider(
+        0.05, 0.8, step=0.05, value=0.2, label=r"Volatility $\sigma$", show_value=True
+    )
+    bs_rate_slider = mo.ui.slider(
+        0.0, 0.10, step=0.01, value=0.04, label="Rate $r$", show_value=True
+    )
+    expiry_slider = mo.ui.slider(
+        0.25, 5.0, step=0.25, value=1.0, label="Expiry $T$ (years)", show_value=True
+    )
+    return bs_rate_slider, bs_vol_slider, expiry_slider, strike_slider
 
-    _log_mean = np.log(bs_s0) + (bs_rate - 0.5 * bs_vol**2) * bs_expiry
-    _terminal = stats.lognorm(s=bs_vol * np.sqrt(bs_expiry), scale=np.exp(_log_mean))
 
-    mo.show_code(mo.md(f"""
-    With $S_0 = 100$, $K = 105$, $r = 4\\%$, $\\sigma = 20\\%$ and $T = 1$:
+@app.cell
+def _(bs_rate_slider, bs_vol_slider, expiry_slider, mo, np, plt, stats, strike_slider):
+    _s0, _strike = 100.0, strike_slider.value
+    _rate, _vol, _expiry = (
+        bs_rate_slider.value,
+        bs_vol_slider.value,
+        expiry_slider.value,
+    )
+    _log_mean = np.log(_s0) + (_rate - 0.5 * _vol**2) * _expiry
+    _spread = _vol * np.sqrt(_expiry)
+    _d2 = (_log_mean - np.log(_strike)) / _spread
+    _terminal = stats.lognorm(s=_spread, scale=np.exp(_log_mean))
+    _mean = _s0 * np.exp(_rate * _expiry)
+    _x = np.linspace(1, 300, 600)
 
-    - $\\mathbb{{E}}[S_T]$ from the lognormal: **{_terminal.mean():.4f}**, and $S_0 e^{{rT}}$ = **{bs_s0 * np.exp(bs_rate * bs_expiry):.4f}**
+    fig_terminal, ax_terminal = plt.subplots(figsize=(8, 3.5))
+    ax_terminal.plot(_x, _terminal.pdf(_x))
+    ax_terminal.fill_between(
+        _x, _terminal.pdf(_x), where=_x >= _strike, alpha=0.3, label="$S_T > K$"
+    )
+    ax_terminal.axvline(_mean, color="C3", linestyle="--", label="Mean")
+    ax_terminal.axvline(np.exp(_log_mean), color="C1", linestyle=":", label="Median")
+    ax_terminal.set_xlabel("$S_T$")
+    ax_terminal.legend()
+    fig_terminal.tight_layout()
+
+    mo.show_code(
+        mo.vstack(
+            [
+                mo.hstack([strike_slider, bs_vol_slider], justify="start"),
+                mo.hstack([bs_rate_slider, expiry_slider], justify="start"),
+                mo.md(f"""
+    With $S_0 = 100$:
+
+    - $\\mathbb{{E}}[S_T]$ from the lognormal: **{_terminal.mean():.4f}**, and $S_0 e^{{rT}}$ = **{_mean:.4f}**
     - Median of $S_T$: **{_terminal.median():.4f}**
-    - $\\Phi(d_2)$ = **{stats.norm.cdf(bs_d2):.4f}**, and $P(S_T > K)$ from the lognormal = **{_terminal.sf(bs_strike):.4f}**
-    """))
+    - $\\Phi(d_2)$ = **{stats.norm.cdf(_d2):.4f}**, and $P(S_T > K)$ from the lognormal = **{_terminal.sf(_strike):.4f}**
+    """),
+                fig_terminal,
+            ]
+        )
+    )
+    return
+
+
+@app.cell
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+    ## Predict, then reveal
+
+    A share price is lognormal.  Is it more likely to finish above or below its mean?
+    """),
+            mo.accordion({"Show the answer": mo.md(r"""
+    Below.  The median is less than the mean, so more than half of outcomes lie under the mean.
+    """)}),
+        ]
+    )
     return
 
 

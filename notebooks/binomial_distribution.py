@@ -19,11 +19,38 @@ def _():
 
 @app.cell
 def _(mo):
+    seed_input = mo.ui.number(
+        start=0, stop=99999, step=1, value=42, label="Random seed"
+    )
+    return (seed_input,)
+
+
+@app.cell
+def _(mo):
     mo.md(r"""
     # The Binomial Distribution
 
     The binomial distribution counts **how many successes** occur in a fixed number of repeated yes-or-no trials.  Tossing a coin 20 times and counting heads, or lending to 50 firms and counting how many default, are both binomial questions, provided the trials behave themselves.
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $n$ | Number of trials |
+    | $p$ | Probability of success on each trial |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     This notebook covers:
 
     1. The four conditions a binomial model needs.
@@ -40,7 +67,27 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## 1. When is a count binomial?
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $X$ | A random variable: here, the number of successes |
+    | $X \sim D$ | $X$ is distributed as $D$, that is, it follows distribution $D$ |
+    | $B(n, p)$ | Binomial distribution |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     A random count $X$ is binomial when all four of these hold:
 
     | Condition | What it means |
@@ -59,7 +106,30 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## 2. The probability formula
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $r$ | A particular number of successes |
+    | $P(X = r)$ | Probability that $X$ equals $r$ |
+    | $\ldots$ | And so on, following the same pattern |
+    | $q = 1 - p$ | Probability of failure |
+    | $n!$ | Factorial: $n \times (n - 1) \times \cdots \times 1$ |
+    | $\binom{n}{r}$ | Binomial coefficient: ways of choosing $r$ items from $n$ |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     $$P(X = r) = \binom{n}{r} p^r (1 - p)^{n - r}, \qquad r = 0, 1, \ldots, n$$
 
     where
@@ -102,7 +172,27 @@ def _(comb, mo, np, stats):
 def _(mo):
     mo.md(r"""
     ## 3. Mean and variance
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\mathbb{E}[X]$ | Expectation: the long-run average value of $X$ |
+    | $\text{Var}(X)$ | Variance of $X$: the average squared distance from the mean |
+    | $\sum$ | Sum: add up the terms over every value of $r$ |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     A binomial count is the sum of $n$ independent **Bernoulli** trials, each worth 1 for a success and 0 for a failure.  One trial has mean $p$ and variance $p(1-p)$.  Means always add, and variances add when the trials are independent, so
 
     $$\mathbb{E}[X] = np, \qquad \text{Var}(X) = np(1 - p) = npq.$$
@@ -186,7 +276,25 @@ def _(n_slider, np, p_slider, plt, stats):
 def _(mo):
     mo.md(r"""
     ## 5. Worked example: solving for $p$
+    """)
+    return
 
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\Longrightarrow$ | Implies: the next statement follows |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     **Problem.**  $X \sim B(15, p)$ and $P(X = 4) = P(X = 5)$.  Find $p$.
 
     **Solution.**  Write both sides out with $q = 1 - p$:
@@ -225,33 +333,85 @@ def _(binomial_pmf, mo, sp):
 def _(mo):
     mo.md(r"""
     ## 6. When independence fails
-
-    The independence condition is the one most often broken in practice.  Take a portfolio of 50 loans, each with a 5% chance of default in a year.  If defaults were independent, the number of defaults would be $B(50, 0.05)$.
-
-    But defaults are **correlated**: in a bad year many firms default together.  The simulation below keeps the average default probability at exactly 5%, but makes one year in five a bad year with a 15% default probability and the other years good with 2.5%.  The average number of defaults is the same, $50 \times 0.05 = 2.5$, but the spread is far wider.
     """)
     return
 
 
 @app.cell
-def _(mo, np):
-    rng_loans = np.random.default_rng(42)
+def _(mo):
+    mo.md(r"""
+    **Notation**
+
+    | Symbol | Meaning |
+    |---|---|
+    | $\ge$ | Is greater than or equal to (at least) |
+    """).callout(kind="info")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    The independence condition is the one most often broken in practice.  Take a portfolio of 50 loans, each with a 5% chance of default in a year.  If defaults were independent, the number of defaults would be $B(50, 0.05)$.
+
+    But defaults are **correlated**: in a bad year many firms default together.  The simulation below mixes good and bad years while keeping the average default probability at exactly 5%, so the average number of defaults stays at $50 \times 0.05 = 2.5$.  Use the sliders to choose how often a bad year happens and how bad it is.  The other years are then given whatever default probability keeps the average at 5%.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    bad_year_slider = mo.ui.slider(
+        0.05,
+        0.30,
+        step=0.05,
+        value=0.20,
+        label="Share of years that are bad",
+        show_value=True,
+    )
+    bad_default_slider = mo.ui.slider(
+        0.07,
+        0.16,
+        step=0.01,
+        value=0.15,
+        label="Default probability in a bad year",
+        show_value=True,
+    )
+    return bad_default_slider, bad_year_slider
+
+
+@app.cell
+def _(bad_default_slider, bad_year_slider, mo, np, seed_input):
+    rng_loans = np.random.default_rng(int(seed_input.value or 0))
     loan_count = 50
     year_count = 5000
 
     independent_defaults = rng_loans.binomial(loan_count, 0.05, size=year_count)
 
-    _bad_year = rng_loans.random(year_count) < 0.2
-    _year_p = np.where(_bad_year, 0.15, 0.025)
+    _share, _bad_p = bad_year_slider.value, bad_default_slider.value
+    _good_p = (0.05 - _share * _bad_p) / (1 - _share)
+    _bad_year = rng_loans.random(year_count) < _share
+    _year_p = np.where(_bad_year, _bad_p, _good_p)
     correlated_defaults = rng_loans.binomial(loan_count, _year_p)
 
-    mo.show_code(mo.md(f"""
-    | | Mean defaults | Variance | $P(X \\ge 8)$ |
-    |---|---|---|---|
-    | Independent, $B(50, 0.05)$ | {independent_defaults.mean():.2f} | {independent_defaults.var():.2f} | {(independent_defaults >= 8).mean():.4f} |
-    | Correlated (good and bad years) | {correlated_defaults.mean():.2f} | {correlated_defaults.var():.2f} | {(correlated_defaults >= 8).mean():.4f} |
-    | Binomial theory, $np$ and $npq$ | 2.50 | 2.38 | |
-    """))
+    mo.show_code(
+        mo.vstack(
+            [
+                mo.hstack(
+                    [bad_year_slider, bad_default_slider, seed_input], justify="start"
+                ),
+                mo.md(f"""
+    Default probability in a good year: **{_good_p:.2%}**
+
+    | | Mean defaults | Variance | $P(X = 0)$ | $P(X \\ge 8)$ |
+    |---|---|---|---|---|
+    | Independent, $B(50, 0.05)$ | {independent_defaults.mean():.2f} | {independent_defaults.var():.2f} | {(independent_defaults == 0).mean():.4f} | {(independent_defaults >= 8).mean():.4f} |
+    | Correlated (good and bad years) | {correlated_defaults.mean():.2f} | {correlated_defaults.var():.2f} | {(correlated_defaults == 0).mean():.4f} | {(correlated_defaults >= 8).mean():.4f} |
+    | Binomial theory, $np$ and $npq$ | 2.50 | 2.38 | | |
+    """),
+            ]
+        )
+    )
     return correlated_defaults, independent_defaults, loan_count
 
 
@@ -287,8 +447,25 @@ def _(correlated_defaults, independent_defaults, loan_count, np, plt):
 @app.cell
 def _(mo):
     mo.md(r"""
-    The binomial model badly understates the chance of many defaults at once, which is exactly the event a lender most needs to plan for.
+    The further apart the good and bad years are, the more the binomial model understates the chance of many defaults at once, which is exactly the event a lender most needs to plan for.
     """).callout(kind="warn")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+    ## Predict, then reveal
+
+    Defaults are correlated but the average default probability is still 5%.  Is the chance of **no** defaults higher or lower than with independent loans?
+    """),
+            mo.accordion({"Show the answer": mo.md(r"""
+    Higher.  Correlation fattens both ends: most years are calmer than average and a few are far worse.  With the default settings, move the sliders above and compare.
+    """)}),
+        ]
+    )
     return
 
 
