@@ -1,14 +1,19 @@
+# Tools run from the project environment, so their versions are the ones in uv.lock.
 repos:
-  - repo: https://github.com/psf/black
-    rev: 26.10.1
+  - repo: local
     hooks:
       - id: black
-        language_version: python3
-
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.7
-    hooks:
-      - id: ruff
+        name: black
+        entry: uv run python -m black
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+      - id: ruff-check
+        name: ruff check
+        entry: uv run python -m ruff check --force-exclude
+        language: system
+        types_or: [python, pyi, jupyter]
+        require_serial: true
 
   - repo: https://github.com/Yelp/detect-secrets
     rev: v1.5.0
