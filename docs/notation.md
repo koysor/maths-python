@@ -373,6 +373,17 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $P(T)$, $Z(t; T)$ | Discount factor (zero-coupon bond price), $P(T) = e^{-z(T)T}$ | QF | $P$ is also a put price |
 | $\text{PV}$ | Present value | — | |
 | $\text{XCCY}$ | Cross-currency basis | — | |
+| $P$ | Dirty price of a bond per 100 nominal; the clean price is $P$ less accrued interest | QF | Not a discount factor or a put price here |
+| $c$ | Annual coupon rate, as a decimal | QF | Also a call premium |
+| $y$ | Yield to maturity, compounded $f$ times a year | QF | Not continuously compounded |
+| $f$ | Coupon payments a year | QF | |
+| $v = 1/(1 + y/f)$ | Discount factor for one coupon period | QF | |
+| $w$ | Time to the next coupon as a fraction of the coupon period | QF | |
+| $n$ | Full coupon periods after the next coupon date; in the bond notebook, the number of coupons left | QF | |
+| $t_i$, $\text{PV}_i$ | Time to payment $i$ and its present value | QF | |
+| $D_{\text{mac}}$, $D_{\text{mod}}$ | Macaulay and modified duration | QF | |
+| $\text{DV01}$ | Fall in price for a one basis point rise in yield | QF | |
+| $\mathcal{C}$ | Convexity, $\frac{1}{P} \frac{d^2P}{dy^2}$ | QF | |
 
 ## Portfolio theory and risk
 
@@ -423,7 +434,7 @@ The same letter means different things in different places.  Read the context.
 | Symbol | Meanings |
 |---|---|
 | $\mathbb{Q}$ | Rational numbers; the risk-neutral measure.  (Plain $Q$: Black–Litterman views; eigenvector matrix; RL action value.) |
-| $\mathbb{P}$ vs $P$ | $\mathbb{P}$ is the real-world measure; $P(A)$ is a probability; $P$ is a put price, a discount factor or the Black–Litterman pick matrix |
+| $\mathbb{P}$ vs $P$ | $\mathbb{P}$ is the real-world measure; $P(A)$ is a probability; $P$ is a put price, a discount factor, a bond's dirty price or the Black–Litterman pick matrix |
 | $N$ | Standard normal CDF in pricing; the normal distribution in QF's $N(0, \Delta t)$; a count |
 | $\phi$ | Standard normal PDF; a standard normal draw; $\pm 1$ call/put sign in QF |
 | $\rho$ | Correlation; the Greek rho |
@@ -446,9 +457,9 @@ The same letter means different things in different places.  Read the context.
 | $r$ | Risk-free rate; short rate; a return $r_t$; the sample correlation in school statistics; modulus or polar radius in $re^{i\theta}$ |
 | $R$ | Return; annually compounded rate; correlation matrix |
 | $V$ | Option value; long-run variance in GARCH.  Vega is $\mathcal{V}$ |
-| $w$, $W$ | Portfolio weight; total implied variance; PDE unknown in a moving frame; a diffusion; a possible value of $W_t$.  Capital $W$: Brownian motion; the Wronskian |
-| $C$ | Call price; constant of integration; a matrix product; a constant SDE coefficient |
-| $p$ / $c$ | Put premium; probability; risk-neutral up probability / call premium |
+| $w$, $W$ | Portfolio weight; total implied variance; PDE unknown in a moving frame; a diffusion; a possible value of $W_t$; the fraction of a coupon period to the next payment.  Capital $W$: Brownian motion; the Wronskian |
+| $C$ | Call price; constant of integration; a matrix product; a constant SDE coefficient.  Bond convexity is $\mathcal{C}$ |
+| $p$ / $c$ | Put premium; probability; risk-neutral up probability / call premium; annual coupon rate |
 | $q$ | Dividend yield; position quantity; an arbitrary function of time; a helper function or integrand |
 | $A$, $B$ | Matrices; events; drift and diffusion of an SDE, in either order |
 | $F$, $G$ | CDF $F$; forward price $F_T$; functions in Itô's lemma; names of processes; $G$ is also an integrand |
