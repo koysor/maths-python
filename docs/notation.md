@@ -122,7 +122,7 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\frac{0}{0}$, $\frac{\infty}{\infty}$ | Indeterminate forms of a limit | — | |
 | $\overset{\frac{0}{0}}{=}$ | An equals sign labelled with its reason, here a L'Hôpital step on a $\frac{0}{0}$ form | — | |
 | $x_0$ | The point a Taylor series is expanded about | — | Maclaurin series when $x_0 = 0$ |
-| $\delta x$ | A small (finite) increment of $x$ | QF | $\delta t$ is a small time step |
+| $\delta x$ | A small (finite) increment of $x$ | — | $\delta t$ is a small time step |
 | $\Delta x$ | A finite change in $x$ | MP, QF | $\Delta t$ is a time step; $\Delta$ is also the option delta |
 | $h$ | Step size in a finite difference | MP | |
 | $h(x)$ | A smooth test function in a derivation | — | Not the step size $h$ |
