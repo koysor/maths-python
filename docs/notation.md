@@ -384,6 +384,13 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $D_{\text{mac}}$, $D_{\text{mod}}$ | Macaulay and modified duration | QF | |
 | $\text{DV01}$ | Fall in price for a one basis point rise in yield | QF | |
 | $\mathcal{C}$ | Convexity, $\frac{1}{P} \frac{d^2P}{dy^2}$ | QF | |
+| $D(t)$ | Discount factor from a zero curve, value today of 1 paid after $t$ years | QF | The same quantity as $P(T)$; $D$ is used where $P$ is a bond price |
+| $z(t)$, $z_i$, $z_c$ | Zero rate compounded $f$ times a year, to time $t$ or to payment $i$; $z_c$ the continuously compounded rate | QF | With credit spreads $z$ compounds $f$ times a year, unlike $z(T)$ above |
+| $y_{\text{par}}$, $y_{\text{gov}}$ | Par yield; government par yield at a bond's maturity | QF | |
+| $C_i$ | Payment $i$ of a bond | QF | Not a call price |
+| $G$ | G-spread, $y - y_{\text{gov}}$ | QF | |
+| $s$ | Z-spread, added to every zero rate | QF | |
+| $\text{SDV01}$ | Fall in price for a one basis point rise in the Z-spread | QF | |
 
 ## Portfolio theory and risk
 
@@ -462,11 +469,11 @@ The same letter means different things in different places.  Read the context.
 | $p$ / $c$ | Put premium; probability; risk-neutral up probability / call premium; annual coupon rate |
 | $q$ | Dividend yield; position quantity; an arbitrary function of time; a helper function or integrand |
 | $A$, $B$ | Matrices; events; drift and diffusion of an SDE, in either order |
-| $F$, $G$ | CDF $F$; forward price $F_T$; functions in Itô's lemma; names of processes; $G$ is also an integrand |
+| $F$, $G$ | CDF $F$; forward price $F_T$; functions in Itô's lemma; names of processes; $G$ is also an integrand and the G-spread |
 | $J$ | Cost function; probability flux |
 | $Z$ | Standard normal draw; a discount factor; a density process; the logarithm of a process |
 | $h$, $k$ | Finite-difference step; small moves in a Taylor series; a test function $h(x)$; $k$ is also a gamma shape |
-| $d$, $D$ | Down factor in a tree; differential in $dx$; a rank difference.  Capital $D$: diagonal eigenvalue matrix; second-derivative-test discriminant; a diagonal matrix in $\Sigma = DRD$ |
+| $d$, $D$ | Down factor in a tree; differential in $dx$; a rank difference.  Capital $D$: discount factor $D(t)$; diagonal eigenvalue matrix; second-derivative-test discriminant; a diagonal matrix in $\Sigma = DRD$ |
 | $S$, $K$ | Spot, strike; skewness and kurtosis inside the Jarque–Bera statistic |
 | $i$ | Imaginary unit; an index |
 | $'$ | Derivative $f'(x)$; transpose $w'$; complement $A'$ |
