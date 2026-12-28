@@ -150,7 +150,12 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $W$ | Wronskian, a determinant of solutions and their derivatives | — | Not Brownian motion |
 | $t = \ln x$ | Substitution reducing an Euler equation to constant coefficients | — | $t$ is not time here |
 | $\xi$ | Similarity variable in a PDE, e.g. $\xi = y/\sqrt{t}$ | MP | |
-| $u(x, t)$, $v(x, t)$ | Unknown functions in a PDE, before and after a substitution | — | $a$ and $b$ are constant coefficients in $u_t = u_{xx} + a u_x + b u$ |
+| $u(x, t)$, $v(x, t)$ | Unknown functions in a PDE, before and after a substitution; $u$ is also the temperature in the heat equation | MP | $a$ and $b$ are constant coefficients in $u_t = u_{xx} + a u_x + b u$ |
+| $k$ | Diffusivity in the heat equation $u_t = k u_{xx}$ | MP | |
+| $u_0(x)$ | Starting temperature, $u(x, 0)$ | MP | |
+| $u_i^m$, $r = k\thinspace\delta t/\delta x^2$ | Value at grid point $i$ after $m$ time steps, and the mesh ratio of the explicit scheme | MP | The scheme is stable for $r \le \tfrac{1}{2}$ |
+| $b_n$, $a_n$ | Fourier sine and cosine coefficients of the starting temperature | MP | |
+| $G(x, t)$ | Fundamental solution of the heat equation | MP | |
 | $\alpha, \beta$ | Constants in the substitution $u = e^{\alpha x + \beta t}v$ | — | Chosen to reduce a PDE to the heat equation $v_t = v_{xx}$ |
 | $w(z, t)$, $z = x + at$ | Unknown function and position in a moving frame | — | |
 
@@ -319,7 +324,7 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\tau = t' - t$ | Time passed between the two ends of a transition density | MP | Elsewhere time to expiry, or a running time |
 | $z$, $s$ | Intermediate position and time in the Chapman–Kolmogorov equation | MP | |
 | $u(r, t)$, $w(r, t)$ | Drift and diffusion in the Fokker–Planck equation | — | $dr = u\thinspace dt + w\thinspace dW_t$ |
-| $J$ | Probability flux | — | $J = up - \tfrac{1}{2}\partial_r(w^2 p)$; zero at a no-flow boundary |
+| $J$ | Probability flux; heat flux | MP | $J = up - \tfrac{1}{2}\partial_r(w^2 p)$, zero at a no-flow boundary; $J = -k u_x$ for heat |
 | $\nu$, $\beta$ | Scale and power of a rate-dependent diffusion | — | $w = \nu r^\beta$ |
 | $c^2$ | Diffusion coefficient of a random walk | — | |
 | $p_u$, $p_m$, $p_d$ | Probabilities of an up, middle and down move in a trinomial walk | QF | |
@@ -481,7 +486,7 @@ The same letter means different things in different places.  Read the context.
 | $a$, $b$ | Polynomial coefficients; constant PDE coefficients; $a$ is also the base of $a^x$ and a constant inside an SDE solution |
 | $u$, $v$ | Parts in integration by parts; unknown functions in a PDE; $u$ is also an up factor, an error term and a drift; $v$ is also a variance |
 | $T$ | Expiry date; time to expiry in years (QF); sample length in time series |
-| $r$ | Risk-free rate; short rate; a return $r_t$; the sample correlation in school statistics; modulus or polar radius in $re^{i\theta}$ |
+| $r$ | Risk-free rate; short rate; a return $r_t$; the sample correlation in school statistics; modulus or polar radius in $re^{i\theta}$; the mesh ratio of a finite-difference scheme |
 | $R$ | Return; annually compounded rate; correlation matrix; radius of convergence ($R_n$ is a Taylor remainder) |
 | $V$ | Option value; long-run variance in GARCH; the volume of a box.  Vega is $\mathcal{V}$ |
 | $w$, $W$ | Portfolio weight; total implied variance; PDE unknown in a moving frame; a diffusion; a possible value of $W_t$; the fraction of a coupon period to the next payment.  Capital $W$: Brownian motion; the Wronskian |
@@ -489,10 +494,10 @@ The same letter means different things in different places.  Read the context.
 | $p$ / $c$ | Put premium; probability; risk-neutral up probability / call premium; annual coupon rate; the unknown point in a Lagrange remainder |
 | $q$ | Dividend yield; position quantity; an arbitrary function of time; a helper function or integrand |
 | $A$, $B$ | Matrices; events; drift and diffusion of an SDE, in either order |
-| $F$, $G$ | CDF $F$; forward price $F_T$; functions in Itô's lemma; names of processes; $G$ is also an integrand and the G-spread |
-| $J$ | Cost function; probability flux |
+| $F$, $G$ | CDF $F$; forward price $F_T$; functions in Itô's lemma; names of processes; $G$ is also an integrand, the G-spread and the fundamental solution of the heat equation |
+| $J$ | Cost function; probability flux; heat flux |
 | $Z$ | Standard normal draw; a discount factor; a density process; the logarithm of a process |
-| $h$, $k$ | Finite-difference step; small moves in a Taylor series; a test function $h(x)$; $k$ is also a gamma shape |
+| $h$, $k$ | Finite-difference step; small moves in a Taylor series; a test function $h(x)$; $k$ is also a gamma shape and the diffusivity in the heat equation |
 | $d$, $D$ | Down factor in a tree; differential in $dx$; a rank difference.  Capital $D$: discount factor $D(t)$; diagonal eigenvalue matrix; second-derivative-test discriminant; a diagonal matrix in $\Sigma = DRD$ |
 | $S$, $K$ | Spot, strike; skewness and kurtosis inside the Jarque–Bera statistic |
 | $i$ | Imaginary unit; an index |
