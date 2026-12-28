@@ -117,6 +117,9 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\int f(x)\thinspace dx$, $\int_a^b f(x)\thinspace dx$ | Indefinite and definite integral | MP | |
 | $\left[F(x)\right]_a^b$ | $F(b) - F(a)$, with $F$ an antiderivative | MP | |
 | $A(x)$ | Area under $f$ from 0 to $x$, $\int_0^x f(t)\thinspace dt$ | MP | |
+| $\text{erf}(x)$ | Error function, $\frac{2}{\sqrt{\pi}}\int_0^x e^{-t^2}\thinspace dt$ | MP | An antiderivative of $e^{-x^2}$ is $\frac{\sqrt{\pi}}{2}\text{erf}(x)$ |
+| $\bar{f}$ | Average value of $f$ over $[a, b]$, $\frac{1}{b-a}\int_a^b f(x)\thinspace dx$ | MP | |
+| $s(t)$, $u$, $g$ | Height of a thrown ball, its launch speed and gravity | MP | $u$ is not a substitution here |
 | $\varepsilon$ | A small positive number, here how close to a singularity an integral stops | MP | Also a random draw; see [Stochastic calculus](#stochastic-calculus) |
 | $m$ | Gradient of a straight line $y = mx$ | MP | Also the root of an auxiliary equation, and a number of tests |
 | $I_n$ | An integral indexed by $n$, as in a reduction formula | — | Also the identity matrix $I_n$ |
@@ -295,7 +298,7 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $dS = \mu S\thinspace dt + \sigma S\thinspace dW_t$ | Geometric Brownian motion | MP, QF | |
 | $\mu$ | Drift | MP, QF | |
 | $\sigma$ | Volatility (diffusion coefficient) | MP, QF | |
-| $A(\cdot)$, $B(\cdot)$ | Drift and diffusion of a general SDE, $dG = A\thinspace dt + B\thinspace dX$ | — | Sometimes the other way round, $dS = A\thinspace dW_t + B\thinspace dt$: read which differential each multiplies |
+| $A(\cdot)$, $B(\cdot)$ | Drift and diffusion of a general SDE, $dG = A\thinspace dt + B\thinspace dX$ | MP | Sometimes the other way round, $dS = A\thinspace dW_t + B\thinspace dt$: read which differential each multiplies |
 | $G$ | A generic diffusion process | — | $A$, $B$, $C$ can also be constants inside a particular SDE |
 | $\delta W$ | Brownian increment over a finite step $\delta t$ | — | |
 | $\psi = \sqrt{dt}\thinspace\phi$ | Standard normal draw scaled to one time step | — | Mean $0$, variance $dt$ |
@@ -309,8 +312,10 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $W_i$ | Brownian motion after $i$ time steps | — | $W_{i+1} - W_i$ is the next increment |
 | $(dW)^2 = dt$ | Itô multiplication rule | — | |
 | $-\tfrac{1}{2}\sigma^2$ | Itô correction | QF | |
-| $p(y, t; y', t')$ | Transition probability density | — | Used in Fokker–Planck and backward Kolmogorov equations |
-| $p(r, t)$, $p_\infty(r)$ | Probability density of a process; its steady state | — | |
+| $p(y, t; y', t')$ | Transition probability density | MP | $y'$ and $t'$ are later values, not derivatives.  Used in Fokker–Planck and backward Kolmogorov equations |
+| $p(r, t)$, $p_\infty(r)$, $p_\infty(y')$ | Probability density of a process; its steady state | MP | |
+| $\tau = t' - t$ | Time passed between the two ends of a transition density | MP | Elsewhere time to expiry, or a running time |
+| $z$, $s$ | Intermediate position and time in the Chapman–Kolmogorov equation | MP | |
 | $u(r, t)$, $w(r, t)$ | Drift and diffusion in the Fokker–Planck equation | — | $dr = u\thinspace dt + w\thinspace dW_t$ |
 | $J$ | Probability flux | — | $J = up - \tfrac{1}{2}\partial_r(w^2 p)$; zero at a no-flow boundary |
 | $\nu$, $\beta$ | Scale and power of a rate-dependent diffusion | — | $w = \nu r^\beta$ |
@@ -319,8 +324,8 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $X_i$, $x_n$ | Move $+1$, $0$ or $-1$ at step $i$ of a trinomial walk; position after $n$ steps | QF | |
 | $\Delta x$, $\lambda$ | Size of a move and stretch factor in a trinomial walk, $\Delta x = \sigma\sqrt{\lambda\thinspace\Delta t}$ | QF | |
 | $\nu$ | Drift of the position, or of the log price, per unit time | QF | $\nu = r - \tfrac{1}{2}\sigma^2$ under $\mathbb{Q}$ |
-| $\gamma$, $\kappa$ | Mean-reversion speed | — | Vasicek: $dr = \gamma(\bar{r} - r)\thinspace dt + \sigma\thinspace dX$, or $\kappa(\theta - r)$ |
-| $\bar{r}$, $\theta$ | Long-run mean level | — | |
+| $\gamma$, $\kappa$ | Mean-reversion speed | MP | $\gamma(\bar{y} - y)$ in maths-python.  Vasicek: $dr = \gamma(\bar{r} - r)\thinspace dt + \sigma\thinspace dX$, or $\kappa(\theta - r)$ |
+| $\bar{r}$, $\bar{y}$, $\theta$ | Long-run mean level | MP | |
 | $\phi$, $\varepsilon$ | Standard normal draw in a discretised SDE, e.g. $\sigma\phi\sqrt{\delta t}$ | MP | QF writes $Z$ |
 
 ## Options, pricing and Greeks
@@ -465,7 +470,7 @@ The same letter means different things in different places.  Read the context.
 | $\theta$ / $\Theta$ | Long-run mean; market price of risk; model parameters; a gamma or Weibull scale; a direction angle / option theta |
 | $\kappa$ | Mean-reversion speed; kurtosis; transaction cost rate |
 | $\nu$ | Degrees of freedom; shares traded; a drift constant; a diffusion scale.  Vega is $\mathcal{V}$, never $\nu$ |
-| $\tau$ | Time to expiry $T - t$; running time inside an integral; Black–Litterman scaling constant |
+| $\tau$ | Time to expiry $T - t$; running time inside an integral; time passed $t' - t$; Black–Litterman scaling constant |
 | $\alpha$, $\beta$ | Significance level; Jensen's alpha and market beta; GARCH coefficients; exponents in a PDE substitution; drift constant and mean-reversion speed; $\beta$ is also a power in a diffusion |
 | $\psi$ | Uniform variates or a sampling density; a scaled normal draw $\sqrt{dt}\thinspace\phi$ |
 | $a$, $b$ | Polynomial coefficients; constant PDE coefficients; $a$ is also the base of $a^x$ and a constant inside an SDE solution |
@@ -486,7 +491,7 @@ The same letter means different things in different places.  Read the context.
 | $d$, $D$ | Down factor in a tree; differential in $dx$; a rank difference.  Capital $D$: discount factor $D(t)$; diagonal eigenvalue matrix; second-derivative-test discriminant; a diagonal matrix in $\Sigma = DRD$ |
 | $S$, $K$ | Spot, strike; skewness and kurtosis inside the Jarque–Bera statistic |
 | $i$ | Imaginary unit; an index |
-| $'$ | Derivative $f'(x)$; transpose $w'$; complement $A'$ |
+| $'$ | Derivative $f'(x)$; transpose $w'$; complement $A'$; a later value $y'$, $t'$ |
 
 ## Differences between repos
 

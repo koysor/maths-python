@@ -47,6 +47,8 @@ NOTATION = {
     "alpha": r"\\alpha",
     "beta": r"\\beta",
     "Gamma": r"\\Gamma",
+    "gamma": r"\\gamma",
+    "tau": r"\\tau",
     "theta": r"\\theta",
     "lambda": r"\\lambda",
     "mu": r"\\mu",
