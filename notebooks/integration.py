@@ -242,8 +242,8 @@ def _(mo):
 
     | $f(x)$ | $\int f(x)\,dx$ |
     |---|---|
-    | $x^n$, for $n \neq -1$ | $\dfrac{x^{n+1}}{n+1} + C$ |
-    | $\dfrac{1}{x}$ | $\ln \lvert x \rvert + C$ |
+    | $x^n$, for $n \neq -1$ | $\frac{x^{n+1}}{n+1} + C$ |
+    | $\frac{1}{x}$ | $\ln \lvert x \rvert + C$ |
     | $e^x$ | $e^x + C$ |
     | $\sin x$ | $-\cos x + C$ |
     | $\cos x$ | $\sin x + C$ |

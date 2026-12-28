@@ -120,8 +120,8 @@ def _(mo):
     | Symbol | Meaning |
     |---|---|
     | $\partial$ | A curly d: differentiate with respect to one variable, holding the others fixed |
-    | $\dfrac{\partial f}{\partial x}$, $f_x$ | Partial derivative of $f$ with respect to $x$ |
-    | $\dfrac{\partial f}{\partial y}$, $f_y$ | Partial derivative of $f$ with respect to $y$ |
+    | $\frac{\partial f}{\partial x}$, $f_x$ | Partial derivative of $f$ with respect to $x$ |
+    | $\frac{\partial f}{\partial y}$, $f_y$ | Partial derivative of $f$ with respect to $y$ |
     | $x_0$, $y_0$ | Fixed values of $x$ and $y$ |
     """).callout(kind="info")
     return
@@ -191,9 +191,9 @@ def _(mo):
 
     | Symbol | Meaning |
     |---|---|
-    | $f_{xx}$, $\dfrac{\partial^2 f}{\partial x^2}$ | Differentiate twice with respect to $x$ |
+    | $f_{xx}$, $\frac{\partial^2 f}{\partial x^2}$ | Differentiate twice with respect to $x$ |
     | $f_{yy}$ | Differentiate twice with respect to $y$ |
-    | $f_{xy}$, $f_{yx}$, $\dfrac{\partial^2 f}{\partial y\,\partial x}$ | **Mixed** derivatives: once with respect to each |
+    | $f_{xy}$, $f_{yx}$, $\frac{\partial^2 f}{\partial y\,\partial x}$ | **Mixed** derivatives: once with respect to each |
     """).callout(kind="info")
     return
 
@@ -385,7 +385,7 @@ def _(mo):
     |---|---|
     | $t$ | Time, or any variable that moves you along a path |
     | $x(t)$, $y(t)$ | Your position on the path at time $t$ |
-    | $\dfrac{dx}{dt}$, $\dfrac{dy}{dt}$, $\dfrac{dz}{dt}$ | How fast $x$, $y$ and the height $z$ change with $t$ |
+    | $\frac{dx}{dt}$, $\frac{dy}{dt}$, $\frac{dz}{dt}$ | How fast $x$, $y$ and the height $z$ change with $t$ |
     """).callout(kind="info")
     return
 
