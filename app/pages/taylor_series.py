@@ -55,7 +55,7 @@ import sympy as sp
 
 x = sp.symbols('x')
 f = sp.sin(x)
-# .series(variable, expansion point, order): keeps the powers below the order
+# series(variable, point, order)
 taylor_series = f.series(x, 0, 5)
 
 st.write(taylor_series)
@@ -103,7 +103,7 @@ FUNC_CODE_STR = {
     "ln(1+x)": "sp.ln(1 + x)",
 }
 
-# x-axis bounds — ln(1+x) is restricted to its radius of convergence.
+# x-axis bounds — ln(1+x) runs a little past its radius of convergence.
 X_BOUNDS = {
     "sin(x)": (-2.0, 2.0),
     "cos(x)": (-2.0, 2.0),
@@ -129,8 +129,8 @@ INFO_MESSAGES = {
     ),
     "ln(1+x)": (
         "**ln(1+x)** has a finite radius of convergence: the series only converges for −1 < x ≤ 1. "
-        "The plot is restricted to that region so you can see how the approximation improves near "
-        "x = 0, while outside the interval no polynomial degree will catch up to the true function."
+        "The plot runs a little past x = 1: raising the degree improves the fit near x = 0, "
+        "but beyond x = 1 it makes the polynomial break away faster."
     ),
 }
 

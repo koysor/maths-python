@@ -203,7 +203,10 @@ def _(mo):
     mo.md(r"""
     Letting the degree grow without limit gives the **Maclaurin series**:
 
-    $$f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(0)}{n!} x^n = f(0) + f'(0)\,x + \frac{f''(0)}{2!}x^2 + \cdots$$
+    $$\begin{aligned}
+    f(x) &= \sum_{n=0}^{\infty} \frac{f^{(n)}(0)}{n!} x^n \\
+    &= f(0) + f'(0)\,x + \frac{f''(0)}{2!}x^2 + \cdots
+    \end{aligned}$$
 
     The equals sign is only true where the series settles down to $f(x)$, which sections 6 and 7 examine.  These are the standard results:
 
@@ -307,7 +310,11 @@ def _(factorial, maclaurin_degree, maclaurin_function, mo, np, plt, power_k):
                 "Raise the degree and watch where the dashed curve improves, and where it does not.  "
                 "In the chart, exp(x) means the exponential function."
             ),
-            mo.hstack([maclaurin_function, maclaurin_degree, power_k], justify="start"),
+            mo.hstack(
+                [maclaurin_function, maclaurin_degree, power_k],
+                justify="start",
+                wrap=True,
+            ),
             _fig,
         ]
     )
@@ -411,7 +418,11 @@ def _(centre_degree, centre_function, centre_point, factorial, mo, np, plt):
                 "Move the centre: the region of good accuracy moves with it.  "
                 "For the natural logarithm (ln), the shaded region where the series converges also widens."
             ),
-            mo.hstack([centre_function, centre_point, centre_degree], justify="start"),
+            mo.hstack(
+                [centre_function, centre_point, centre_degree],
+                justify="start",
+                wrap=True,
+            ),
             _fig,
         ]
     )
@@ -522,7 +533,7 @@ def _(error_function, error_x, factorial, mo, np, plt):
                 "but a larger distance from the centre needs a higher degree.  Very small errors level off "
                 "near $10^{-16}$: that is the computer's rounding, not the mathematics."
             ),
-            mo.hstack([error_function, error_x], justify="start"),
+            mo.hstack([error_function, error_x], justify="start", wrap=True),
             _fig,
         ]
     )
@@ -646,7 +657,11 @@ def _(diverge_degree, diverge_function, diverge_x, mo, np, plt):
 
     mo.vstack(
         [
-            mo.hstack([diverge_function, diverge_x, diverge_degree], justify="start"),
+            mo.hstack(
+                [diverge_function, diverge_x, diverge_degree],
+                justify="start",
+                wrap=True,
+            ),
             _fig,
             mo.md(f"At $x = {_x:g}$ we are {_verdict}"),
         ]
@@ -753,13 +768,21 @@ def _(mo):
 
     Putting $x = 0$ into $\dfrac{\sin x}{x}$ gives the meaningless $\dfrac{0}{0}$.  Replace the sine by its series and the problem disappears:
 
-    $$\frac{\sin x}{x} = 1 - \frac{x^2}{3!} + \frac{x^4}{5!} - \cdots, \qquad \text{so} \qquad \lim_{x \to 0} \frac{\sin x}{x} = 1.$$
+    $$\frac{\sin x}{x} = 1 - \frac{x^2}{3!} + \frac{x^4}{5!} - \cdots$$
+
+    so
+
+    $$\lim_{x \to 0} \frac{\sin x}{x} = 1.$$
 
     ### Euler's formula
 
     Put $x = i\theta$ into the series for $e^x$, use $i^2 = -1$, and collect the terms with and without $i$:
 
-    $$e^{i\theta} = \left(1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \cdots\right) + i\left(\theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots\right) = \cos\theta + i\sin\theta.$$
+    $$\begin{aligned}
+    e^{i\theta} &= \left(1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \cdots\right) \\
+    &\quad + i\left(\theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots\right) \\
+    &= \cos\theta + i\sin\theta.
+    \end{aligned}$$
 
     The two brackets are exactly the series for cosine and sine.
     """)
