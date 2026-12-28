@@ -58,6 +58,12 @@ jobs:
           </head>
           <body>
             <h1>Maths Python Notebooks</h1>
+            <h2>Live app</h2>
+            <ul>
+              <li><a href="https://koysor.duckdns.org/maths/">Maths Python</a>: the Streamlit app of maths and statistics snippets</li>
+            </ul>
+            <h2>Notebooks</h2>
+            <p>These run in your browser, with no server.</p>
             <ul>
           EOF
           for notebook in notebooks/*.py; do
@@ -67,6 +73,7 @@ jobs:
           done
           cat >> _site/index.html << 'EOF'
             </ul>
+            <p><a href="https://github.com/koysor/maths-python">Source code on GitHub</a></p>
           </body>
           </html>
           EOF
