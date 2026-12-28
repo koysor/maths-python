@@ -3,6 +3,13 @@ name: Deploy Marimo to GitHub Pages
 on:
   push:
     branches: [main]
+    # Only what the published site is built from
+    paths:
+      - "notebooks/**"
+      - "!notebooks/README.md"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/deploy-marimo.yml"
   workflow_dispatch:
 
 permissions:
