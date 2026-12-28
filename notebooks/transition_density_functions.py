@@ -431,6 +431,8 @@ def _(
     _size = 1.1 * max(
         np.abs(_spread).max() * max(spread_multiplier.value, 1),
         np.abs(_carry).max(),
+        np.abs(_left).max(),
+        np.abs(_right).max(),
     )
     _ax.set_ylim(-_size, _size)
     _ax.set_ylabel("Rate of change of density")
