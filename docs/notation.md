@@ -284,12 +284,12 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 |---|---|---|---|
 | $W_t$, $W(t)$ | Brownian motion (Wiener process) | MP, QF | Preferred letter.  $B_t$ appears occasionally |
 | $dW_t$, $dX$ | Brownian increment | MP, QF | $dX$ is the lecture-note letter for the same thing; see [Differences](#differences-between-repos) |
-| $W^{\mathbb{Q}}_t$ | Brownian motion under $\mathbb{Q}$ | — | |
+| $W^{\mathbb{Q}}_t$ | Brownian motion under $\mathbb{Q}$ | QF | |
 | $\mathbb{P}$ | Real-world (physical) measure | QF | |
 | $\mathbb{Q}$ | Risk-neutral measure | QF | |
 | $\mathbb{E}^{\mathbb{Q}}[\cdot]$, $\mathbb{E}^{\mathbb{P}}[\cdot]$ | Expectation under $\mathbb{Q}$; under $\mathbb{P}$ | QF | |
-| $\frac{d\mathbb{Q}}{d\mathbb{P}}$, $\Lambda$, $Z_t$ | Radon–Nikodym derivative; its density process | — | |
-| $\theta_t$ | Girsanov kernel (market price of risk) | — | |
+| $\frac{d\mathbb{Q}}{d\mathbb{P}}$, $\Lambda$, $\Lambda_T$, $Z_t$ | Radon–Nikodym derivative; its density process | QF | $\Lambda_T$ is its value at expiry |
+| $\theta_t$, $\theta$ | Girsanov kernel (market price of risk) | QF | Constant $\theta = (\mu - r)/\sigma$ under geometric Brownian motion |
 | $\mathcal{F}_t$ | Filtration: the information known at time $t$ | — | |
 | $M_t$ | Martingale | — | |
 | $dS = \mu S\thinspace dt + \sigma S\thinspace dW_t$ | Geometric Brownian motion | MP, QF | |
