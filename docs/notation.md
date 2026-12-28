@@ -425,6 +425,9 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\text{PD}$, $\text{LGD}$, $\text{EAD}$ | Probability of default, loss given default, exposure at default | — | |
 | $\text{IR}$, $\omega_I$ | Information ratio; tracking error | — | |
 | $\text{SR}$ | Sharpe ratio, $(\mu_p - R_f)/\sigma_p$ | QF | QF names it in words rather than with a symbol |
+| $w$, $w^*$, $g(w)$ | Fraction of wealth in the risky asset; the growth-optimal (Kelly) fraction $(\mu - r)/\sigma^2$; expected growth rate of log wealth | QF | |
+| $\Pi^*_t$ | Value of the growth-optimal (numéraire) portfolio, $\Pi^*_0 = 1$; $1/\Pi^*_T$ is the deflator | QF | |
+| $\mu_V$ | Expected growth rate of an option over its life under $\mathbb{P}$ | QF | |
 
 ## Numerical methods
 
