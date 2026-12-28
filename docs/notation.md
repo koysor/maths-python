@@ -284,12 +284,12 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 |---|---|---|---|
 | $W_t$, $W(t)$ | Brownian motion (Wiener process) | MP, QF | Preferred letter.  $B_t$ appears occasionally |
 | $dW_t$, $dX$ | Brownian increment | MP, QF | $dX$ is the lecture-note letter for the same thing; see [Differences](#differences-between-repos) |
-| $W^{\mathbb{Q}}_t$ | Brownian motion under $\mathbb{Q}$ | — | |
+| $W^{\mathbb{Q}}_t$ | Brownian motion under $\mathbb{Q}$ | QF | |
 | $\mathbb{P}$ | Real-world (physical) measure | QF | |
 | $\mathbb{Q}$ | Risk-neutral measure | QF | |
 | $\mathbb{E}^{\mathbb{Q}}[\cdot]$, $\mathbb{E}^{\mathbb{P}}[\cdot]$ | Expectation under $\mathbb{Q}$; under $\mathbb{P}$ | QF | |
-| $\frac{d\mathbb{Q}}{d\mathbb{P}}$, $\Lambda$, $Z_t$ | Radon–Nikodym derivative; its density process | — | |
-| $\theta_t$ | Girsanov kernel (market price of risk) | — | |
+| $\frac{d\mathbb{Q}}{d\mathbb{P}}$, $\Lambda$, $\Lambda_T$, $Z_t$ | Radon–Nikodym derivative; its density process | QF | $\Lambda_T$ is its value at expiry |
+| $\theta_t$, $\theta$ | Girsanov kernel (market price of risk) | QF | Constant $\theta = (\mu - r)/\sigma$ under geometric Brownian motion |
 | $\mathcal{F}_t$ | Filtration: the information known at time $t$ | — | |
 | $M_t$ | Martingale | — | |
 | $dS = \mu S\thinspace dt + \sigma S\thinspace dW_t$ | Geometric Brownian motion | MP, QF | |
@@ -315,6 +315,10 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $J$ | Probability flux | — | $J = up - \tfrac{1}{2}\partial_r(w^2 p)$; zero at a no-flow boundary |
 | $\nu$, $\beta$ | Scale and power of a rate-dependent diffusion | — | $w = \nu r^\beta$ |
 | $c^2$ | Diffusion coefficient of a random walk | — | |
+| $p_u$, $p_m$, $p_d$ | Probabilities of an up, middle and down move in a trinomial walk | QF | |
+| $X_i$, $x_n$ | Move $+1$, $0$ or $-1$ at step $i$ of a trinomial walk; position after $n$ steps | QF | |
+| $\Delta x$, $\lambda$ | Size of a move and stretch factor in a trinomial walk, $\Delta x = \sigma\sqrt{\lambda\thinspace\Delta t}$ | QF | |
+| $\nu$ | Drift of the position, or of the log price, per unit time | QF | $\nu = r - \tfrac{1}{2}\sigma^2$ under $\mathbb{Q}$ |
 | $\gamma$, $\kappa$ | Mean-reversion speed | — | Vasicek: $dr = \gamma(\bar{r} - r)\thinspace dt + \sigma\thinspace dX$, or $\kappa(\theta - r)$ |
 | $\bar{r}$, $\theta$ | Long-run mean level | — | |
 | $\phi$, $\varepsilon$ | Standard normal draw in a discretised SDE, e.g. $\sigma\phi\sqrt{\delta t}$ | MP | QF writes $Z$ |
@@ -455,7 +459,7 @@ The same letter means different things in different places.  Read the context.
 | $\lvert \cdot \rvert$ | Absolute value; complex modulus; vector length; determinant $\lvert A \rvert$.  A single bar also means *given* in $P(A \mid B)$ and separates an augmented matrix |
 | $\Delta$ / $\delta$ | Option delta; a finite change $\Delta x$; a small increment $\delta t$; a constant diffusion; $\delta_{BS}$ |
 | $\Pi$ | Hedged portfolio value; Black–Litterman equilibrium returns; portfolio subscript in $\sigma_\Pi$ |
-| $\lambda$ | Eigenvalue; Lagrange multiplier; Poisson rate; risk aversion; APT factor premium; hazard rate |
+| $\lambda$ | Eigenvalue; Lagrange multiplier; Poisson rate; risk aversion; APT factor premium; hazard rate; trinomial stretch factor |
 | $\Lambda$ | Eigenvalue matrix; Radon–Nikodym derivative; exotic payoff |
 | $\gamma$ / $\Gamma$ | Mean-reversion speed; GJR leverage; RL discount factor / option gamma; the gamma function $\Gamma(k)$ |
 | $\theta$ / $\Theta$ | Long-run mean; market price of risk; model parameters; a gamma or Weibull scale; a direction angle / option theta |
