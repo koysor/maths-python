@@ -29,6 +29,8 @@ def _(mo):
     4. The forward and backward equations it obeys.
     5. Getting there by way of an intermediate time.
     6. The long-run steady state.
+
+    The two equations are derived from a random walk in the [transition probability density notebook](https://koysor.github.io/maths-python/transition_probability_density.html).
     """)
     return
 

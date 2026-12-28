@@ -131,7 +131,7 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $P_n(x)$ | Taylor polynomial of degree $n$, the partial sum of the series | MP | |
 | $R_n(x)$ | Remainder $f(x) - P_n(x)$ | MP | Lagrange form $\frac{f^{(n+1)}(c)}{(n+1)!}(x - x_0)^{n+1}$, with $c$ between $x_0$ and $x$ |
 | $R$ | Radius of convergence of a power series | MP | Also a return and a rate; see [Overloaded symbols](#overloaded-symbols) |
-| $\delta x$ | A small (finite) increment of $x$ | — | $\delta t$ is a small time step |
+| $\delta x$ | A small (finite) increment of $x$ | MP | $\delta t$ is a small time step and $\delta y$ a small move of a random walk |
 | $\Delta x$ | A finite change in $x$ | MP, QF | $\Delta t$ is a time step; $\Delta$ is also the option delta |
 | $h$ | Step size in a finite difference | MP | |
 | $h(x)$ | A smooth test function in a derivation | — | Not the step size $h$ |
@@ -149,7 +149,7 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $y_c$, $y_p$ | Complementary function and particular integral | — | Also written CF and PI |
 | $W$ | Wronskian, a determinant of solutions and their derivatives | — | Not Brownian motion |
 | $t = \ln x$ | Substitution reducing an Euler equation to constant coefficients | — | $t$ is not time here |
-| $\xi$ | Similarity variable in a PDE, e.g. $\xi = y/\sqrt{t}$ | — | |
+| $\xi$ | Similarity variable in a PDE, e.g. $\xi = y/\sqrt{t}$ | MP | |
 | $u(x, t)$, $v(x, t)$ | Unknown functions in a PDE, before and after a substitution | — | $a$ and $b$ are constant coefficients in $u_t = u_{xx} + a u_x + b u$ |
 | $\alpha, \beta$ | Constants in the substitution $u = e^{\alpha x + \beta t}v$ | — | Chosen to reduce a PDE to the heat equation $v_t = v_{xx}$ |
 | $w(z, t)$, $z = x + at$ | Unknown function and position in a moving frame | — | |
@@ -314,6 +314,7 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $-\tfrac{1}{2}\sigma^2$ | Itô correction | QF | |
 | $p(y, t; y', t')$ | Transition probability density | MP | $y'$ and $t'$ are later values, not derivatives.  Used in Fokker–Planck and backward Kolmogorov equations |
 | $p(r, t)$, $p_\infty(r)$, $p_\infty(y')$ | Probability density of a process; its steady state | MP | |
+| $\alpha$, $\beta$; $q$ | Probabilities of a trinomial walk moving up and down; $q = \alpha + \beta$ | MP | $\delta y = B\sqrt{\delta t / q}$; $f(\xi)$ is the similarity shape of the density |
 | $\tau = t' - t$ | Time passed between the two ends of a transition density | MP | Elsewhere time to expiry, or a running time |
 | $z$, $s$ | Intermediate position and time in the Chapman–Kolmogorov equation | MP | |
 | $u(r, t)$, $w(r, t)$ | Drift and diffusion in the Fokker–Planck equation | — | $dr = u\thinspace dt + w\thinspace dW_t$ |
@@ -471,7 +472,7 @@ The same letter means different things in different places.  Read the context.
 | $\kappa$ | Mean-reversion speed; kurtosis; transaction cost rate |
 | $\nu$ | Degrees of freedom; shares traded; a drift constant; a diffusion scale.  Vega is $\mathcal{V}$, never $\nu$ |
 | $\tau$ | Time to expiry $T - t$; running time inside an integral; time passed $t' - t$; Black–Litterman scaling constant |
-| $\alpha$, $\beta$ | Significance level; Jensen's alpha and market beta; GARCH coefficients; exponents in a PDE substitution; drift constant and mean-reversion speed; $\beta$ is also a power in a diffusion |
+| $\alpha$, $\beta$ | Significance level; Jensen's alpha and market beta; GARCH coefficients; exponents in a PDE substitution; drift constant and mean-reversion speed; up and down probabilities of a trinomial walk; $\beta$ is also a power in a diffusion |
 | $\psi$ | Uniform variates or a sampling density; a scaled normal draw $\sqrt{dt}\thinspace\phi$ |
 | $a$, $b$ | Polynomial coefficients; constant PDE coefficients; $a$ is also the base of $a^x$ and a constant inside an SDE solution |
 | $u$, $v$ | Parts in integration by parts; unknown functions in a PDE; $u$ is also an up factor, an error term and a drift; $v$ is also a variance |
@@ -503,6 +504,7 @@ Where the repos write the same idea differently.  New work should follow the con
 | Brownian increment | $dW_t$ | $dW_t$, and $dX$ in the random-walk notebook | $dW_t$, and $dX$ in the lecture notes |
 | Small time step | $\Delta t$ | $\Delta t$ | $\delta t$ |
 | Binomial tree: down factor; risk-neutral up probability | — | $d$; $p$ | $v$; $q$ |
+| Trinomial walk: up and down probabilities; move size | $\alpha$, $\beta$; $\delta y$ | $p_u$, $p_d$; $\Delta x$ | — |
 | Normal distribution | $\mathcal{N}(\mu, \sigma^2)$ | $N(0, \Delta t)$ | $\mathcal{N}(\mu, \sigma^2)$ |
 | Normal PDF | $\phi(x)$, or $f(x)$ where $\phi$ is the random variable | $n(x)$ | $\phi(x)$ |
 | Normal CDF | $\Phi(x)$ | $N(x)$ | $N(x)$, with $\Phi$ in statistics |

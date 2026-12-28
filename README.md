@@ -80,6 +80,7 @@ Each notebook is published in two versions from the same source file.  **View** 
 | Taylor and Maclaurin Series | [View](https://koysor.github.io/maths-python/taylor_series.html) | [Edit code](https://koysor.github.io/maths-python/taylor_series-edit.html) |
 | Tests for Means | [View](https://koysor.github.io/maths-python/tests_for_means.html) | [Edit code](https://koysor.github.io/maths-python/tests_for_means-edit.html) |
 | Transition Density Functions | [View](https://koysor.github.io/maths-python/transition_density_functions.html) | [Edit code](https://koysor.github.io/maths-python/transition_density_functions-edit.html) |
+| Transition Probability Density | [View](https://koysor.github.io/maths-python/transition_probability_density.html) | [Edit code](https://koysor.github.io/maths-python/transition_probability_density-edit.html) |
 
 Notebooks run in Pyodide, so they can use numpy, matplotlib and other Pyodide packages, but not `maths_lib`.
 
