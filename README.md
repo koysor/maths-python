@@ -67,6 +67,7 @@ Each notebook is published in two versions from the same source file.  **View** 
 | The Gamma and Weibull Distributions | [View](https://koysor.github.io/maths-python/gamma_weibull_distributions.html) | [Edit code](https://koysor.github.io/maths-python/gamma_weibull_distributions-edit.html) |
 | The Gaussian Random Variable φ | [View](https://koysor.github.io/maths-python/gaussian_random_variable.html) | [Edit code](https://koysor.github.io/maths-python/gaussian_random_variable-edit.html) |
 | The Geometric Distribution | [View](https://koysor.github.io/maths-python/geometric_distribution.html) | [Edit code](https://koysor.github.io/maths-python/geometric_distribution-edit.html) |
+| Heat Equation | [View](https://koysor.github.io/maths-python/heat_equation.html) | [Edit code](https://koysor.github.io/maths-python/heat_equation-edit.html) |
 | Higher Derivatives | [View](https://koysor.github.io/maths-python/higher_derivatives.html) | [Edit code](https://koysor.github.io/maths-python/higher_derivatives-edit.html) |
 | Hypothesis Testing | [View](https://koysor.github.io/maths-python/hypothesis_testing.html) | [Edit code](https://koysor.github.io/maths-python/hypothesis_testing-edit.html) |
 | The Indefinite Integral | [View](https://koysor.github.io/maths-python/indefinite_integral.html) | [Edit code](https://koysor.github.io/maths-python/indefinite_integral-edit.html) |
