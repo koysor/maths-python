@@ -56,6 +56,9 @@ NOTATION = {
     "phi": r"\\phi",
     "Phi": r"\\Phi",
     "chi": r"\\chi",
+    "partial derivative": r"\\partial",
+    "gradient": r"\\nabla",
+    "epsilon": r"\\varepsilon",
 }
 
 

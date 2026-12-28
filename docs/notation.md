@@ -113,9 +113,12 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\dot{y}$, $\ddot{y}$ | First and second derivatives with respect to $t$ | — | Also with respect to $t = \ln x$ in an Euler equation |
 | $\frac{\partial f}{\partial x}$, $f_x$, $\partial_x f$ | Partial derivative | MP, QF | Subscripts such as $V_S$, $w_\tau$, $w_y$ are partial derivatives |
 | $\frac{\partial^2 f}{\partial x\thinspace\partial y}$ | Mixed partial derivative | MP | |
-| $\nabla f$, $\nabla_x f$ | Gradient (vector of partial derivatives) | — | |
+| $\nabla f$, $\nabla_x f$ | Gradient (vector of partial derivatives) | MP | |
 | $\int f(x)\thinspace dx$, $\int_a^b f(x)\thinspace dx$ | Indefinite and definite integral | MP | |
-| $\left[F(x)\right]_a^b$ | $F(b) - F(a)$, with $F$ an antiderivative | — | |
+| $\left[F(x)\right]_a^b$ | $F(b) - F(a)$, with $F$ an antiderivative | MP | |
+| $A(x)$ | Area under $f$ from 0 to $x$, $\int_0^x f(t)\thinspace dt$ | MP | |
+| $\varepsilon$ | A small positive number, here how close to a singularity an integral stops | MP | Also a random draw; see [Stochastic calculus](#stochastic-calculus) |
+| $m$ | Gradient of a straight line $y = mx$ | MP | Also the root of an auxiliary equation, and a number of tests |
 | $I_n$ | An integral indexed by $n$, as in a reduction formula | — | Also the identity matrix $I_n$ |
 | $\iint$, $\iint_R f\thinspace dA$ | Double integral; over the region $R$, with area element $dA$ | — | In polar coordinates $dA = r\thinspace dr\thinspace d\theta$ |
 | $\lim_{x \to a}$ | Limit | MP | $L$ is often the value of the limit |
@@ -134,7 +137,7 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $x(t), y(t)$ | Parametric curve | MP | |
 | $L(x, y, \lambda)$, $\mathcal{L}$ | Lagrangian | MP | |
 | $\lambda$ | Lagrange multiplier | MP | |
-| $D = f_{xx}f_{yy} - f_{xy}^2$ | Discriminant of the second-derivative test (the determinant of the Hessian) | — | $D > 0$ with $f_{xx} > 0$ is a minimum; $D < 0$ a saddle |
+| $D = f_{xx}f_{yy} - f_{xy}^2$ | Discriminant of the second-derivative test (the determinant of the Hessian) | MP | $D > 0$ with $f_{xx} > 0$ is a minimum; $D < 0$ a saddle |
 | $y(a)$, $y'(a)$ | Value and gradient at $x = a$: an initial or boundary condition | — | |
 | $a_n(x), \ldots, a_0(x)$; $g(x)$ | Coefficients and forcing term of a linear ODE | — | |
 | $P(x)$, $Q(x)$; $\mu$ | The linear first-order ODE $y' + Py = Q$; its integrating factor $\mu = e^{\int P\thinspace dx}$ | — | $\mu$ is not a mean or drift here |
@@ -455,7 +458,7 @@ The same letter means different things in different places.  Read the context.
 | $\lambda$ | Eigenvalue; Lagrange multiplier; Poisson rate; risk aversion; APT factor premium; hazard rate |
 | $\Lambda$ | Eigenvalue matrix; Radon–Nikodym derivative; exotic payoff |
 | $\gamma$ / $\Gamma$ | Mean-reversion speed; GJR leverage; RL discount factor / option gamma; the gamma function $\Gamma(k)$ |
-| $\theta$ / $\Theta$ | Long-run mean; market price of risk; model parameters; a gamma or Weibull scale / option theta |
+| $\theta$ / $\Theta$ | Long-run mean; market price of risk; model parameters; a gamma or Weibull scale; a direction angle / option theta |
 | $\kappa$ | Mean-reversion speed; kurtosis; transaction cost rate |
 | $\nu$ | Degrees of freedom; shares traded; a drift constant; a diffusion scale.  Vega is $\mathcal{V}$, never $\nu$ |
 | $\tau$ | Time to expiry $T - t$; running time inside an integral; Black–Litterman scaling constant |
@@ -466,7 +469,7 @@ The same letter means different things in different places.  Read the context.
 | $T$ | Expiry date; time to expiry in years (QF); sample length in time series |
 | $r$ | Risk-free rate; short rate; a return $r_t$; the sample correlation in school statistics; modulus or polar radius in $re^{i\theta}$ |
 | $R$ | Return; annually compounded rate; correlation matrix; radius of convergence ($R_n$ is a Taylor remainder) |
-| $V$ | Option value; long-run variance in GARCH.  Vega is $\mathcal{V}$ |
+| $V$ | Option value; long-run variance in GARCH; the volume of a box.  Vega is $\mathcal{V}$ |
 | $w$, $W$ | Portfolio weight; total implied variance; PDE unknown in a moving frame; a diffusion; a possible value of $W_t$; the fraction of a coupon period to the next payment.  Capital $W$: Brownian motion; the Wronskian |
 | $C$ | Call price; constant of integration; a matrix product; a constant SDE coefficient.  Bond convexity is $\mathcal{C}$ |
 | $p$ / $c$ | Put premium; probability; risk-neutral up probability / call premium; annual coupon rate; the unknown point in a Lagrange remainder |
