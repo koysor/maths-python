@@ -139,7 +139,7 @@ def _(mo):
     | $\lim_{h \to 0}$ | Limit: the value approached as $h$ gets close to 0 |
     | $\to$ | Tends to |
     | $f'(x)$ | The **derivative** of $f$: the gradient of its tangent at $x$ |
-    | $y$, $\dfrac{dy}{dx}$ | If $y = f(x)$, another way to write the same derivative |
+    | $y$, $\frac{dy}{dx}$ | If $y = f(x)$, another way to write the same derivative |
     """).callout(kind="info")
     return
 
@@ -192,7 +192,7 @@ def _(mo):
     |---|---|
     | $x^n$ | $n x^{n-1}$ |
     | $e^x$ | $e^x$ |
-    | $\ln x$ (for positive $x$) | $\dfrac{1}{x}$ |
+    | $\ln x$ (for positive $x$) | $\frac{1}{x}$ |
     | $\sin x$ | $\cos x$ |
     | $\cos x$ | $-\sin x$ |
 
@@ -200,8 +200,8 @@ def _(mo):
     |---|---|---|
     | Sum | $u + v$ | $u' + v'$ |
     | Product | $uv$ | $u'v + uv'$ |
-    | Quotient | $\dfrac{u}{v}$ | $\dfrac{u'v - uv'}{v^2}$ |
-    | Chain | a function of a function, $y$ of $u$ of $x$ | $\dfrac{dy}{dx} = \dfrac{dy}{du} \times \dfrac{du}{dx}$ |
+    | Quotient | $\frac{u}{v}$ | $\frac{u'v - uv'}{v^2}$ |
+    | Chain | a function of a function, $y$ of $u$ of $x$ | $\frac{dy}{dx} = \frac{dy}{du} \times \frac{du}{dx}$ |
 
     Pick a function below.  Wherever the top curve is rising, the bottom curve is above zero.
     """)
@@ -285,7 +285,7 @@ def _(mo):
 
     | Symbol | Meaning |
     |---|---|
-    | $f''(x)$, $\dfrac{d^2y}{dx^2}$ | **Second derivative**: the derivative of the derivative |
+    | $f''(x)$, $\frac{d^2y}{dx^2}$ | **Second derivative**: the derivative of the derivative |
     | $V(x)$, $V'(x)$, $V''(x)$ | The volume of the box, and its first and second derivatives |
     """).callout(kind="info")
     return
