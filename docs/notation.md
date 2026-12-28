@@ -199,7 +199,7 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $P(A)$, $\Pr(A)$, $\mathrm{P}(A)$ | Probability of event $A$ | MP, QF | Not the same as the measure $\mathbb{P}$ |
 | $P(A \mid B)$ | Conditional probability | — | |
 | $\mathbb{E}[X]$, $E[X]$, $E(X)$ | Expectation | MP, QF | Preferred: $\mathbb{E}[X]$ |
-| $\mathbb{E}[X \mid \mathcal{F}_t]$ | Conditional expectation given information at time $t$ | — | |
+| $\mathbb{E}[X \mid \mathcal{F}_t]$ | Conditional expectation given information at time $t$ | QF | |
 | $\mathrm{Var}(X)$, $\text{Var}[X]$ | Variance | MP, QF | Written `\operatorname{Var}` in quant-finance and `\text{Var}` elsewhere |
 | $\mathbb{V}[X]$ | Variance | — | The lecture-note form of $\mathrm{Var}[X]$ |
 | $\mathrm{Cov}(X, Y)$ | Covariance | MP, QF | |
@@ -293,8 +293,8 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\mathbb{E}^{\mathbb{Q}}[\cdot]$, $\mathbb{E}^{\mathbb{P}}[\cdot]$ | Expectation under $\mathbb{Q}$; under $\mathbb{P}$ | QF | |
 | $\frac{d\mathbb{Q}}{d\mathbb{P}}$, $\Lambda$, $\Lambda_T$, $Z_t$ | Radon–Nikodym derivative; its density process | QF | $\Lambda_T$ is its value at expiry |
 | $\theta_t$, $\theta$ | Girsanov kernel (market price of risk) | QF | Constant $\theta = (\mu - r)/\sigma$ under geometric Brownian motion |
-| $\mathcal{F}_t$ | Filtration: the information known at time $t$ | — | |
-| $M_t$ | Martingale | — | |
+| $\mathcal{F}_t$ | Filtration: the information known at time $t$ | QF | |
+| $M_t$ | Martingale | QF | |
 | $dS = \mu S\thinspace dt + \sigma S\thinspace dW_t$ | Geometric Brownian motion | MP, QF | |
 | $\mu$ | Drift | MP, QF | |
 | $\sigma$ | Volatility (diffusion coefficient) | MP, QF | |
@@ -302,15 +302,16 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $G$ | A generic diffusion process | — | $A$, $B$, $C$ can also be constants inside a particular SDE |
 | $\delta W$ | Brownian increment over a finite step $\delta t$ | — | |
 | $\psi = \sqrt{dt}\thinspace\phi$ | Standard normal draw scaled to one time step | — | Mean $0$, variance $dt$ |
-| $F(W_t, t)$ | Function of Brownian motion and time in Itô's lemma | — | $q(t)$ is an arbitrary function of time added to $F$ |
+| $F(W_t, t)$ | Function of Brownian motion and time in Itô's lemma | QF | $q(t)$ is an arbitrary function of time added to $F$ |
 | $\overline{F}(W_t)$, $G(W_\tau)$ | Boundary term and integrand of the time integral when a stochastic integral is rewritten | — | $\int_0^t f(W_\tau)\thinspace dW_\tau = \overline{F}(W_t) + \int_0^t G(W_\tau)\thinspace d\tau$ |
 | $F_t$, $G_t$; $F_0$, $G_0$ | A process defined as a function of $W_t$ and $t$; its starting value | — | $F_t$ is not a forward price here |
 | $Y = f(Z)$ | A process $Z$ and its transform $Y$ | — | e.g. $Z = \log y$, so $Y = e^Z = y$; $Z$ is not a normal draw here |
 | $\alpha$, $\beta$, $\delta$ | Drift constant, mean-reversion speed and diffusion constant of a log process | — | $d(\log y) = (\alpha - \beta\log y)\thinspace dt + \delta\thinspace dW_t$ |
 | $m(t)$ | Mean of a stochastic process at time $t$ | — | Found by averaging its SDE, e.g. $dm/dt = \tfrac{1}{2}(\ln a)^2 m$ for $a^{W_t}$ |
-| $\int_0^t H_\tau\thinspace dW_\tau$ | Stochastic (Itô) integral of the integrand $H$ | — | $\tau$ is the running time; each $H_{t_i}$ is taken at the start of its step |
+| $\int_0^t H_\tau\thinspace dW_\tau$ | Stochastic (Itô) integral of the integrand $H$ | QF | $\tau$ is the running time; each $H_{t_i}$ is taken at the start of its step |
 | $W_i$ | Brownian motion after $i$ time steps | — | $W_{i+1} - W_i$ is the next increment |
-| $(dW)^2 = dt$ | Itô multiplication rule | — | |
+| $(dW)^2 = dt$ | Itô multiplication rule | QF | |
+| $H_i$, $\Delta W_i$, $G_n$ | Stake held over step $i$, chosen at its start; Brownian change over the step; total gain after $n$ steps, $G_n = \sum H_i\thinspace\Delta W_i$ | QF | $G$ is also a generic process |
 | $-\tfrac{1}{2}\sigma^2$ | Itô correction | QF | |
 | $p(y, t; y', t')$ | Transition probability density | MP | $y'$ and $t'$ are later values, not derivatives.  Used in Fokker–Planck and backward Kolmogorov equations |
 | $p(r, t)$, $p_\infty(r)$, $p_\infty(y')$ | Probability density of a process; its steady state | MP | |
