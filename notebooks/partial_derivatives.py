@@ -172,7 +172,7 @@ def _(mo, np, plt, slice_x, slice_y):
         _ax.grid(alpha=0.3)
     _fig.tight_layout()
 
-    mo.vstack([mo.hstack([slice_x, slice_y], justify="start"), _fig])
+    mo.vstack([mo.hstack([slice_x, slice_y], justify="start", wrap=True), _fig])
     return
 
 
@@ -203,7 +203,9 @@ def _(mo):
     mo.md(r"""
     Continuing with $f(x, y) = x^2 y + y^3$:
 
-    $$f_{xx} = \frac{\partial^2 f}{\partial x^2} = 2y, \qquad f_{yy} = 6y, \qquad f_{xy} = \frac{\partial^2 f}{\partial y\,\partial x} = 2x = f_{yx}$$
+    $$f_{xx} = \frac{\partial^2 f}{\partial x^2} = 2y, \qquad f_{yy} = 6y$$
+
+    $$f_{xy} = \frac{\partial^2 f}{\partial y\,\partial x} = 2x = f_{yx}$$
 
     The two mixed derivatives agree.  This is **Clairaut's theorem**: it holds wherever the second derivatives are continuous (have no jumps).
     """)
@@ -360,7 +362,7 @@ def _(grid_x, grid_y, mo, plt, shape_a, shape_b, shape_c):
 
     mo.vstack(
         [
-            mo.hstack([shape_a, shape_b, shape_c], justify="start"),
+            mo.hstack([shape_a, shape_b, shape_c], justify="start", wrap=True),
             mo.md(f"$D = {_d:g}$: the origin is **{_kind}**."),
             _fig,
         ]

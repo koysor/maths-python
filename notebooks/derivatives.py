@@ -110,7 +110,7 @@ def _(chord_point, chord_step, mo, np, plt):
 
     mo.vstack(
         [
-            mo.hstack([chord_point, chord_step], justify="start"),
+            mo.hstack([chord_point, chord_step], justify="start", wrap=True),
             _fig,
             mo.md(
                 f"Chord gradient: **{_chord:.3f}**.  Tangent gradient: **{2 * _a:.3f}**.  "
@@ -259,7 +259,7 @@ def _(example_grid, example_name, example_point, examples, mo, np, plt, sp, symb
 
     mo.vstack(
         [
-            mo.hstack([example_name, example_point], justify="start"),
+            mo.hstack([example_name, example_point], justify="start", wrap=True),
             mo.md(
                 f"$$f(x) = {sp.latex(_expr, ln_notation=True)}, \\qquad "
                 f"f'(x) = {sp.latex(_slope, ln_notation=True)}$$"
@@ -399,7 +399,7 @@ def _(mo, np, plt, zoom_level, zoom_name):
     _ax.grid(alpha=0.3)
     _fig.tight_layout()
 
-    mo.vstack([mo.hstack([zoom_name, zoom_level], justify="start"), _fig])
+    mo.vstack([mo.hstack([zoom_name, zoom_level], justify="start", wrap=True), _fig])
     return
 
 
@@ -428,7 +428,9 @@ def _(mo):
     mo.md(r"""
     A computer can estimate a gradient by using a small step.  These are **finite differences**:
 
-    $$\text{forward: } f'(x) \approx \frac{f(x+h) - f(x)}{h}, \qquad \text{central: } f'(x) \approx \frac{f(x+h) - f(x-h)}{2h}$$
+    $$\text{forward: } f'(x) \approx \frac{f(x+h) - f(x)}{h}$$
+
+    $$\text{central: } f'(x) \approx \frac{f(x+h) - f(x-h)}{2h}$$
 
     Smaller steps help only up to a point.  The computer stores about 16 significant figures, so when $f(x+h)$ and $f(x)$ are almost equal, their difference is mostly rounding error.  The chart uses $e^x$ at $x = 1$, where the true derivative is $e$.
     """)

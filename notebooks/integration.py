@@ -116,7 +116,7 @@ def _(mo, np, plt, strip_count, strip_rule):
 
     mo.vstack(
         [
-            mo.hstack([strip_count, strip_rule], justify="start"),
+            mo.hstack([strip_count, strip_rule], justify="start", wrap=True),
             _fig,
             mo.md(
                 f"Rectangle total **{_total:.5f}**, exact area **0.33333**, error **{_total - 1 / 3:+.5f}**."
@@ -159,7 +159,9 @@ def _(mo):
 
     Integration undoes differentiation.  So to find an area we do not need rectangles, only an antiderivative:
 
-    $$\int_a^b f(x)\,dx = \left[F(x)\right]_a^b = F(b) - F(a), \qquad F'(x) = f(x)$$
+    $$\int_a^b f(x)\,dx = \left[F(x)\right]_a^b = F(b) - F(a)$$
+
+    $$F'(x) = f(x)$$
 
     For $x^2$, $F(x) = \dfrac{x^3}{3}$, which gives one third from 0 to 1.
     """)
@@ -380,7 +382,10 @@ def _(mo):
 
     - **Simpson's rule:** fit a parabola to each pair of strips, so $n$ must be even.
 
-    $$\int_a^b f(x)\,dx \approx \frac{h}{3}\left(y_0 + 4y_1 + 2y_2 + 4y_3 + \cdots + 4y_{n-1} + y_n\right)$$
+    $$\begin{aligned}
+    \int_a^b f(x)\,dx \approx \frac{h}{3}\big(&y_0 + 4y_1 + 2y_2 + 4y_3 \\
+    &+ \cdots + 4y_{n-1} + y_n\big)
+    \end{aligned}$$
     """)
     return
 
