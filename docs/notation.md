@@ -121,7 +121,10 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $\lim_{x \to a}$ | Limit | MP | $L$ is often the value of the limit |
 | $\frac{0}{0}$, $\frac{\infty}{\infty}$ | Indeterminate forms of a limit | — | |
 | $\overset{\frac{0}{0}}{=}$ | An equals sign labelled with its reason, here a L'Hôpital step on a $\frac{0}{0}$ form | — | |
-| $x_0$ | The point a Taylor series is expanded about | — | Maclaurin series when $x_0 = 0$ |
+| $x_0$ | The point a Taylor series is expanded about | MP | Maclaurin series when $x_0 = 0$ |
+| $P_n(x)$ | Taylor polynomial of degree $n$, the partial sum of the series | MP | |
+| $R_n(x)$ | Remainder $f(x) - P_n(x)$ | MP | Lagrange form $\frac{f^{(n+1)}(c)}{(n+1)!}(x - x_0)^{n+1}$, with $c$ between $x_0$ and $x$ |
+| $R$ | Radius of convergence of a power series | MP | Also a return and a rate; see [Overloaded symbols](#overloaded-symbols) |
 | $\delta x$ | A small (finite) increment of $x$ | — | $\delta t$ is a small time step |
 | $\Delta x$ | A finite change in $x$ | MP, QF | $\Delta t$ is a time step; $\Delta$ is also the option delta |
 | $h$ | Step size in a finite difference | MP | |
@@ -462,11 +465,11 @@ The same letter means different things in different places.  Read the context.
 | $u$, $v$ | Parts in integration by parts; unknown functions in a PDE; $u$ is also an up factor, an error term and a drift; $v$ is also a variance |
 | $T$ | Expiry date; time to expiry in years (QF); sample length in time series |
 | $r$ | Risk-free rate; short rate; a return $r_t$; the sample correlation in school statistics; modulus or polar radius in $re^{i\theta}$ |
-| $R$ | Return; annually compounded rate; correlation matrix |
+| $R$ | Return; annually compounded rate; correlation matrix; radius of convergence ($R_n$ is a Taylor remainder) |
 | $V$ | Option value; long-run variance in GARCH.  Vega is $\mathcal{V}$ |
 | $w$, $W$ | Portfolio weight; total implied variance; PDE unknown in a moving frame; a diffusion; a possible value of $W_t$; the fraction of a coupon period to the next payment.  Capital $W$: Brownian motion; the Wronskian |
 | $C$ | Call price; constant of integration; a matrix product; a constant SDE coefficient.  Bond convexity is $\mathcal{C}$ |
-| $p$ / $c$ | Put premium; probability; risk-neutral up probability / call premium; annual coupon rate |
+| $p$ / $c$ | Put premium; probability; risk-neutral up probability / call premium; annual coupon rate; the unknown point in a Lagrange remainder |
 | $q$ | Dividend yield; position quantity; an arbitrary function of time; a helper function or integrand |
 | $A$, $B$ | Matrices; events; drift and diffusion of an SDE, in either order |
 | $F$, $G$ | CDF $F$; forward price $F_T$; functions in Itô's lemma; names of processes; $G$ is also an integrand and the G-spread |
