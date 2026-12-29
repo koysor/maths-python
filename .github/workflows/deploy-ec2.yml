@@ -99,10 +99,15 @@ jobs:
         env:
           EC2_HOST: ${{ secrets.EC2_HOST }}
           EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          # The server's public host key, as "ssh-ed25519 AAAA..."
+          EC2_HOST_KEY: ${{ vars.EC2_HOST_KEY }}
         run: |
           # Plain OpenSSH from the runner image: nothing is downloaded at run time,
           # so an outage of GitHub release downloads cannot break the deploy.
+          : "${EC2_HOST_KEY:?Set the EC2_HOST_KEY repository variable}"
           install -m 700 -d ~/.ssh
+          # Connect only to the server holding this key, whatever its address
+          printf 'ec2 %s\n' "$EC2_HOST_KEY" > ~/.ssh/known_hosts
           printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/ec2
           chmod 600 ~/.ssh/ec2
           cat >> ~/.ssh/config <<EOF
@@ -112,7 +117,8 @@ jobs:
             IdentityFile ~/.ssh/ec2
             IdentitiesOnly yes
             BatchMode yes
-            StrictHostKeyChecking accept-new
+            HostKeyAlias ec2
+            StrictHostKeyChecking yes
             ConnectTimeout 30
             ConnectionAttempts 3
             ServerAliveInterval 30
@@ -133,9 +139,10 @@ jobs:
           git fetch origin
           git reset --hard origin/main
 
-          # Stop existing containers (both named project and legacy 'docker' project)
+          # The app keeps running until the new image is on the host, so a
+          # failed pull leaves it up.  Only containers of the legacy 'docker'
+          # project are stopped here, as they would hold the port.
           cd docker
-          docker-compose -f docker-compose.prod.yml down --remove-orphans 2>/dev/null || true
           docker-compose -p docker -f docker-compose.prod.yml down --remove-orphans 2>/dev/null || true
           cd ..
 
@@ -155,7 +162,7 @@ jobs:
 
           # Start service with docker-compose
           cd docker
-          docker-compose -f docker-compose.prod.yml up -d
+          docker-compose -f docker-compose.prod.yml up -d --remove-orphans
           REMOTE
           )
           ssh -n ec2 "$script"
