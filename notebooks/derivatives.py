@@ -391,7 +391,8 @@ def _(mo, np, plt, zoom_level, zoom_name):
     elif zoom_name.value == "Corner":
         _ys = np.abs(_xs)
     else:
-        _ys = np.where(_xs < 0, _xs, _xs + _w / 2)
+        # A fixed jump: zooming in must not shrink it
+        _ys = np.where(_xs < 0, _xs, _xs + 0.5)
 
     _fig, _ax = plt.subplots(figsize=(8, 3.5))
     _ax.plot(_xs, _ys, ".", markersize=3)

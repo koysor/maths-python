@@ -402,10 +402,10 @@ def _(mo):
             mo.md(r"""
     ## Predict, then reveal
 
-    Events arrive at 4 a year.  Is the chance of none in six months half, or more than half, of the chance of none in a year?
+    Events arrive at 4 a year.  Is the chance of none in six months twice the chance of none in a year, or more than twice?
     """),
             mo.accordion({"Show the answer": mo.md(r"""
-    Far more than half: the chances are $e^{-2}$, about 0.135, and $e^{-4}$, about 0.018.
+    Far more than twice: the chances are $e^{-2}$, about 0.135, and $e^{-4}$, about 0.018, so it is over seven times as likely.
     """)}),
         ]
     )
