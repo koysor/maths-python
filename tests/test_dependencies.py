@@ -5,7 +5,7 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LOCAL_MODULES = {"app", "maths_lib", "pages", "utils"}
+LOCAL_MODULES = {"app", "maths_lib", "pages"}
 # Top-level modules provided by a package with a different name
 PROVIDED_BY = {"mpl_toolkits": "matplotlib"}
 # Modules that need a package their own distribution doesn't install

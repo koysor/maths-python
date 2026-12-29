@@ -37,6 +37,7 @@ uv run ruff check .
 
 ```bash
 uv run mypy src/maths_lib
+uv run mypy --check-untyped-defs app/  # pages
 ```
 
 **CI runs the format and lint checks on the entire repo** (not just `app/`), so format and lint from the root.
@@ -88,8 +89,6 @@ uv add <package>  # Add new dependency
 
 **Dependencies:** anything the app needs at runtime belongs in `[project].dependencies`, because the Docker image installs with `--no-dev`. `tests/test_dependencies.py` checks this.
 
-**Key utility:** `app/utils.py:display_run_python_snippet()` - Standard pattern for showing code with 4/6 width layout and executing it inline.
-
 ### Directory Structure
 
 - `app/`: Main application code.
@@ -105,25 +104,25 @@ Each page follows this structure:
 
 1. `st.set_page_config(layout="wide")`
 2. Markdown content with LaTeX math notation
-3. Code snippets using `display_run_python_snippet()` or direct `st.code()` + `exec()`
+3. Code snippets, using the pattern below
 4. Interactive components (sliders, inputs) for visualization
 
-**Choosing a code snippet pattern:**
-
-- `display_run_python_snippet(code)` — use for standalone snippets; renders code at 4/6 screen width with output below.
-- Code-as-string + `st.code` + `exec` — use for side-by-side layouts where the code is shown in one column and its output (e.g. a chart) in another. Define the code once as a string to avoid duplication:
+**Code snippets:** there is one pattern. Define the code once as a string, then pass that same string to both `st.code` and `exec`, so the code shown is the code run. Use columns to place it:
 
 ```python
-chart_code = """
-import matplotlib.pyplot as plt
+snippet = """
+import numpy as np
+import streamlit as st
 ...
-st.pyplot(fig)
+st.write(result)
 """
-with col_left:
-    st.code(chart_code, language="python")
-with col_right:
-    exec(chart_code)
+col_code, _ = st.columns([4, 2])  # standalone snippet with its output below
+with col_code:
+    st.code(snippet, language="python")
+    exec(snippet)
 ```
+
+For code beside its output (such as a chart), call `st.code` in one column and `exec` in the other. A snippet must import everything it uses. Longer snippets may live in `app/pages/code_snippets/`, read into a string; `tests/test_snippets.py` runs those.
 
 ## Key Libraries
 

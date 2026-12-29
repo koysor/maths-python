@@ -79,7 +79,8 @@ st.write(
 
 
 @st.fragment
-def base_explorer():
+def base_explorer() -> None:
+    """Plot log_a(x) for the base chosen on the slider."""
     base = st.slider(
         "Base (a)",
         min_value=0.2,
@@ -108,9 +109,12 @@ def base_explorer():
             label=label,
         )
 
-    # Active curve
-    y = np.log(x) / np.log(base)
-    ax.plot(x, y, color="#4A90D9", linewidth=2.5, label=rf"$\log_{{{base:.1f}}}(x)$")
+    # There is no base 1 logarithm (ln 1 = 0), so there is no curve to draw
+    is_base_one = np.isclose(base, 1.0)
+    if not is_base_one:
+        y = np.log(x) / np.log(base)
+        label = rf"$\log_{{{base:.1f}}}(x)$"
+        ax.plot(x, y, color="#4A90D9", linewidth=2.5, label=label)
 
     ax.axhline(0, color="black", linewidth=0.5)
     ax.axvline(0, color="black", linewidth=0.5)
@@ -127,7 +131,7 @@ def base_explorer():
     )
 
     # Mark (a, 1)
-    if 0.01 < base <= 20:
+    if 0.01 < base <= 20 and not is_base_one:
         ax.plot(base, 1, "go", markersize=7, zorder=5)
         ax.annotate(
             f"({base:.1f}, 1)",
@@ -148,6 +152,7 @@ def base_explorer():
 
     fig.tight_layout()
     st.pyplot(fig)
+    plt.close(fig)
 
     if base < 1:
         st.info(
@@ -177,7 +182,8 @@ st.write(
 
 
 @st.fragment
-def inverse_explorer():
+def inverse_explorer() -> None:
+    """Plot a^x and log_a(x) as mirror images in y = x."""
     base_inv = st.slider(
         "Base (a)",
         min_value=1.1,
@@ -260,6 +266,7 @@ def inverse_explorer():
 
     fig.tight_layout()
     st.pyplot(fig)
+    plt.close(fig)
 
 
 inverse_explorer()

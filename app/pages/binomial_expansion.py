@@ -74,6 +74,6 @@ st.write(expansion)
 st.code(code_snippet, language="python")
 exec(code_snippet)
 st.write(
-    f"In this example, we use the SymPy library to compute the Binomial Expansion of the expression $$(a + b)^{n}$$."
+    f"In this example, we use the SymPy library to compute the Binomial Expansion of the expression $$(a + b)^{{{n}}}$$."
 )
 st.write("The output will show the expanded form of the expression.")

@@ -123,6 +123,7 @@ if n > 20:
     ax.set_xticks(np.arange(0, n + 1, max(1, n // 10)))
 
 st.pyplot(fig)
+plt.close(fig)
 
 # Display statistics
 col_stat1, col_stat2, col_stat3 = st.columns(3)

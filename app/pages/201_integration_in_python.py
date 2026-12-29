@@ -10,7 +10,7 @@ st.header("Integration Example with SymPy")
 
 st.write("To calculate the definite integral:")
 
-latex_code = """
+latex_code = r"""
 \int_{2}^{5} (6x + 1) \,dx
 """
 st.latex(latex_code)

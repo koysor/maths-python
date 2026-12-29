@@ -1,10 +1,6 @@
 import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt
-from sys import path as sys_path
-
-sys_path.append("app")
-from utils import display_run_python_snippet
 
 st.set_page_config(page_title="Correlation", layout="wide")
 st.header("Correlation")
@@ -79,6 +75,7 @@ ax.set_ylabel("Y")
 ax.set_title(f"Scatter plot  (target ρ = {rho_target:.2f})")
 ax.legend()
 st.pyplot(fig)
+plt.close(fig)
 
 col_m1, col_m2, col_m3 = st.columns(3)
 with col_m1:
@@ -117,4 +114,7 @@ st.write(f"ρ = Cov / (σ_X·σ_Y) = {rho:.4f}")
 st.write(f"np.corrcoef check  = {np.corrcoef(X, Y)[0, 1]:.4f}")
 """
 
-display_run_python_snippet(snippet)
+col_code, _ = st.columns([4, 2])
+with col_code:
+    st.code(snippet, language="python")
+    exec(snippet)

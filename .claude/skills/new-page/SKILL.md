@@ -36,9 +36,6 @@ import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt
 # ... other imports as needed
-from sys import path as sys_path
-sys_path.append("app")
-from utils import display_run_python_snippet
 
 st.set_page_config(page_title="<Topic>", layout="wide")
 st.header("<Topic Title>")
@@ -67,18 +64,26 @@ Right column — `st.info()` with bullet-point properties and key rules.
 
 ### Section 3 — Code Snippet  (`st.divider()` first)
 
-Use `display_run_python_snippet(snippet)` for standalone, self-contained code that:
-- Demonstrates the step-by-step calculation from the formula
-- Imports everything it needs (including `import streamlit as st`)
-- Finishes with `st.write()` calls showing labelled results
+Define the code once as a string and pass that same string to both `st.code` and `exec`. The snippet must:
+- Demonstrate the step-by-step calculation from the formula
+- Import everything it needs (including `import streamlit as st`)
+- Finish with `st.write()` calls showing labelled results
 
-For side-by-side layouts (code left, chart right), use the string + `st.code` + `exec` pattern:
 ```python
-chart_code = """
-import matplotlib.pyplot as plt
+snippet = """
+import numpy as np
+import streamlit as st
 ...
-st.pyplot(fig)
+st.write(result)
 """
+col_code, _ = st.columns([4, 2])
+with col_code:
+    st.code(snippet, language="python")
+    exec(snippet)
+```
+
+For code beside its output (such as a chart), call `st.code` in one column and `exec` in the other:
+```python
 col_left, col_right = st.columns(2)
 with col_left:
     st.code(chart_code, language="python")

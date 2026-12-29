@@ -86,6 +86,7 @@ plt.title('Complex Number on the Complex Plane')
 plt.gca().set_aspect('equal')
 
 st.pyplot(plt.gcf())
+plt.close()
 """
     st.code(code_snippet, language="python")
     exec(code_snippet)

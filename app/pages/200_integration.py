@@ -46,7 +46,7 @@ latex_code = r"""
 """
 st.code(latex_code, language="latex")
 st.latex(latex_code)
-st.write("$$\int$$ is the symbol for integration.")
+st.write(r"$$\int$$ is the symbol for integration.")
 st.write("We increase the power of x by 1 and then divide by the new power.")
 st.write(
     "Add $$C$$ which is the constant of integration.  When we differentiate, any constant terms will disapper.  Therefore many functions have the same derivative."
@@ -103,7 +103,7 @@ col1, col2 = st.columns([4, 3])
 
 with col1:
     st.write("Example of a definite integral: Integrate (6x + 1) from 2 to 5.")
-    latex_code = """
+    latex_code = r"""
     \int_{2}^{5} (6x + 1) \,dx
     """
     st.code(latex_code, language="latex")

@@ -1,8 +1,8 @@
 import streamlit as st
-from sympy import symbols, diff
+from sympy import diff, sqrt, symbols
 
 x = symbols("x")
-y = (x**3 + 1) ** (1 / 2)
+y = sqrt(x**3 + 1)
 
 # Compute the derivative using chain rule
 dy_dx = diff(y, x)

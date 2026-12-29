@@ -40,6 +40,9 @@ jobs:
       - name: Check types with mypy
         run: uv run mypy src/maths_lib
 
+      - name: Check page types with mypy
+        run: uv run mypy --check-untyped-defs app/
+
   tests:
     permissions:
       contents: read

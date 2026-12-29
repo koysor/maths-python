@@ -1,3 +1,5 @@
+from typing import Any
+
 import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt
@@ -42,7 +44,7 @@ with col_right:
     # Illustrate compatible dimensions schematically
     fig, ax = plt.subplots(figsize=(5, 2.5))
     ax.axis("off")
-    style = dict(
+    style: dict[str, Any] = dict(
         ha="center",
         va="center",
         fontsize=13,

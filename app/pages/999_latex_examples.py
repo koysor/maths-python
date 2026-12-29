@@ -13,7 +13,8 @@ st.write(
 )
 
 
-def latex_print(latex_code):
+def latex_print(latex_code: str) -> None:
+    """Show a LaTeX expression as source and as rendered maths."""
     st.code(latex_code, language="latex")
     st.latex(latex_code)
 

@@ -87,6 +87,7 @@ step1_code = """
 import numpy as np
 import matplotlib.pyplot as plt
 import streamlit as st
+from maths_lib.plotting import matrix_heatmap
 
 A_np = np.array([[2, 1], [1, -3]], dtype=float)
 b_np = np.array([[5], [1]], dtype=float)
@@ -149,6 +150,7 @@ step2_code = """
 import numpy as np
 import matplotlib.pyplot as plt
 import streamlit as st
+from maths_lib.plotting import matrix_heatmap
 
 A_np = np.array([[2, 1], [1, -3]], dtype=float)
 A_inv_np = np.linalg.inv(A_np)
@@ -211,6 +213,7 @@ step3_code = """
 import numpy as np
 import matplotlib.pyplot as plt
 import streamlit as st
+from maths_lib.plotting import matrix_heatmap
 
 A_np = np.array([[2, 1], [1, -3]], dtype=float)
 b_np = np.array([[5], [1]], dtype=float)

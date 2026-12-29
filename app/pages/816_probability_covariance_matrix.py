@@ -1,10 +1,6 @@
 import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt
-from sys import path as sys_path
-
-sys_path.append("app")
-from utils import display_run_python_snippet
 
 st.set_page_config(page_title="Covariance Matrix", layout="wide")
 st.header("Covariance Matrix")
@@ -149,6 +145,7 @@ plt.colorbar(im1, ax=axes[1])
 
 plt.tight_layout()
 st.pyplot(fig)
+plt.close(fig)
 
 col_m1, col_m2, col_m3 = st.columns(3)
 with col_m1:
@@ -199,4 +196,7 @@ for i in range(3):
              f"np.var(X{i+1}, ddof=1) = {np.var(data[:, i], ddof=1):.4f}")
 """
 
-display_run_python_snippet(snippet)
+col_code, _ = st.columns([4, 2])
+with col_code:
+    st.code(snippet, language="python")
+    exec(snippet)

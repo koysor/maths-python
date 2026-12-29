@@ -354,6 +354,7 @@ st.latex(r'\\lambda_2 = ' + f'{eigenvals[1]:.4g}')
     )
 
 with col_right:
+    A = np.array([[4, 2], [1, 3]], dtype=float)
     eigenvals_np, eigenvecs_np = np.linalg.eig(A)
     fig, ax = plt.subplots(figsize=(5, 5))
     origin = np.zeros(2)

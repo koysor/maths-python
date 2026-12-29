@@ -2,7 +2,7 @@ import streamlit as st
 from maths_lib.calculus import numerical_derivative
 
 
-def f(x):
+def f(x: float) -> float:
     return x**2 + 3 * x + 5
 
 

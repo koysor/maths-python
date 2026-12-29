@@ -3,7 +3,7 @@ import numpy as np
 from scipy.optimize import approx_fprime
 
 
-def f(x):
+def f(x: np.ndarray) -> float:
     return x[0] ** 2 + 3 * x[0] + 5  # Function expects an array input
 
 

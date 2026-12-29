@@ -62,6 +62,7 @@ ax.set_title(f"Difference rule: $g(x) = {sp.latex(f_diff)}$ and its derivative")
 ax.legend()
 ax.grid(True, alpha=0.3)
 st.pyplot(fig)
+plt.close(fig)
 
 st.info(
     "The **blue curve** is the original function and the **orange curve** is its derivative. "

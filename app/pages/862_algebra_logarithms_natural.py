@@ -1,7 +1,9 @@
+import pandas as pd
 import streamlit as st
 import sympy as sp  # noqa: F401 — used by exec'd SymPy snippet
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.figure import Figure
 from maths_lib.logarithms import convergence_table, exponential_derivatives
 
 st.set_page_config(
@@ -70,7 +72,8 @@ st.write(f"**True value:** $e = {MATH_E:.15f}\\\\ldots$")
 
 
 @st.cache_data
-def _calculate_convergence_table():
+def _calculate_convergence_table() -> pd.DataFrame:
+    """Cache the table of approximations to e."""
     return convergence_table()
 
 
@@ -147,7 +150,8 @@ st.markdown("#### Graphs of $e^x$ and $\\ln(x)$")
 
 
 @st.cache_resource
-def _build_static_graphs():
+def _build_static_graphs() -> Figure:
+    """Draw the graphs of e^x and ln(x), once per server."""
     fig, (ax_exp, ax_ln) = plt.subplots(1, 2, figsize=(10, 5))
 
     # Left panel: e^x
@@ -217,6 +221,7 @@ def _build_static_graphs():
     ax_ln.set_ylim(-3, 3)
 
     fig.tight_layout()
+    plt.close(fig)  # the cached figure can still be drawn
     return fig
 
 
@@ -297,7 +302,8 @@ st.write("d/dx a^x =", deriv_ax)
 
 
 @st.cache_data
-def _compute_sympy_derivatives():
+def _compute_sympy_derivatives() -> tuple[str, str, str]:
+    """Cache the derivatives of e^x, ln(x) and a^x."""
     return exponential_derivatives()
 
 
