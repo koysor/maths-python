@@ -8,9 +8,7 @@ col1, col2 = st.columns([4, 3])
 
 with col1:
 
-    st.write(
-        "Integrations by partys is used to integrate the product of two functions."
-    )
+    st.write("Integration by parts is used to integrate the product of two functions.")
 
     latex_code = r"""
     \int u \frac{dv}{dx} \, dx = uv - \int v \frac{du}{dx} \, dx
