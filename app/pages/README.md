@@ -10,7 +10,6 @@ The integer prefixes in the `.py` file names are used to control the ordering in
 
 - **100s**: Calculus & Differentiation
 - **200s**: Integration techniques
-- **300s**: Stochastic calculus
 - **700s**: Linear algebra
 - **800s**: Probability & Statistics
 - **850s–860s**: Algebra (logarithms, completing the square)
