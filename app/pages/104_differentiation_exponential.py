@@ -35,7 +35,7 @@ with col1:
             "The derivative of a natural logarithm function is the reciprocal of the function."
         )
         latex_code = r"""
-        \frac{d}{dx} (ln x) = \frac{1}{x}
+        \frac{d}{dx} (\ln x) = \frac{1}{x}
         """
         st.code(latex_code, language="latex")
         st.latex(latex_code)

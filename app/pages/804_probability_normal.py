@@ -105,6 +105,7 @@ ax.legend()
 
 # Show plot in Streamlit
 st.pyplot(fig)
+plt.close(fig)
 
 # Display the probability P(X ≤ a)
 p = norm.cdf(a, mu, sigma)

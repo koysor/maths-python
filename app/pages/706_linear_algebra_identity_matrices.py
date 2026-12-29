@@ -298,13 +298,13 @@ st.latex(r'A^{-1} \\cdot A = ' + latex(A_inv * A))
     )
 
 with col_right:
-    A_inv_np = np.array([[4, 7], [2, 6]], dtype=float)
-    A_inv_inv = np.linalg.inv(A_inv_np)
-    result = A_inv_np @ A_inv_inv
+    A_original = np.array([[4, 7], [2, 6]], dtype=float)
+    A_inverse = np.linalg.inv(A_original)
+    result = A_original @ A_inverse
 
     fig, axes = plt.subplots(1, 3, figsize=(7, 3))
-    matrix_heatmap(axes[0], A_inv_np, "A")
-    matrix_heatmap(axes[1], A_inv_inv, "A⁻¹")
+    matrix_heatmap(axes[0], A_original, "A")
+    matrix_heatmap(axes[1], A_inverse, "A⁻¹")
     matrix_heatmap(axes[2], result, "A · A⁻¹ = I")
     axes[1].set_xlabel("×", fontsize=18, labelpad=2)
     axes[2].set_xlabel("=  I", fontsize=11, labelpad=2)

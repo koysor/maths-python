@@ -1,6 +1,7 @@
 import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.axes import Axes
 from maths_lib.plotting import matrix_heatmap
 
 st.set_page_config(
@@ -9,7 +10,9 @@ st.set_page_config(
 st.header("Linear Algebra Matrix Operations")
 
 
-def transformed_square(ax, M, label, color, alpha=1.0):
+def transformed_square(
+    ax: Axes, M: np.ndarray, label: str, color: str, alpha: float = 1.0
+) -> None:
     """Draw the image of the unit square under matrix M."""
     corners = np.array([[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]).T
     transformed = M @ corners

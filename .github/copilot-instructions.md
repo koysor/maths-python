@@ -14,6 +14,7 @@ uv run pytest tests/test_calculus.py::test_name
 uv run black --check .
 uv run ruff check .
 uv run mypy src/maths_lib
+uv run mypy --check-untyped-defs app/  # pages
 uv run pre-commit run --all-files
 ```
 

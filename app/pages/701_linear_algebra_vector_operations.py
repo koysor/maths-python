@@ -407,8 +407,8 @@ with col_right:
     )
     ax.annotate(
         "",
-        xy=a,
-        xytext=origin,
+        xy=(a[0], a[1]),
+        xytext=(0, 0),
         arrowprops=dict(arrowstyle="-", color="seagreen", lw=1.5, linestyle="dashed"),
     )
     ax.text(a[0] / 2 + 0.2, a[1] / 2, f"‖a‖ = {mag:.0f}", color="seagreen", fontsize=11)

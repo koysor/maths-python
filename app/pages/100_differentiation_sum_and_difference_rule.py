@@ -75,7 +75,7 @@ st.write(
 )
 
 
-def g_func(x):
+def g_func(x: float) -> float:
     """
     Calculate the value of the example function g(x) = 4x^3 - 2x.
 
@@ -88,7 +88,7 @@ def g_func(x):
     return 4 * x**3 - 2 * x
 
 
-def g_prime_func(x):
+def g_prime_func(x: float) -> float:
     """
     Calculate the value of the derivative g'(x) = 12x^2 - 2.
 

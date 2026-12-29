@@ -3,7 +3,7 @@ from scipy.integrate import quad
 
 
 # Define the function
-def f(x):
+def f(x: float) -> float:
     return 6 * x + 1
 
 

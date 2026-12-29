@@ -37,6 +37,7 @@ uv run ruff check .
 
 ```bash
 uv run mypy src/maths_lib
+uv run mypy --check-untyped-defs app/  # pages
 ```
 
 **CI runs the format and lint checks on the entire repo** (not just `app/`), so format and lint from the root.

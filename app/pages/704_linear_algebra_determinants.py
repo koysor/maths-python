@@ -1,6 +1,7 @@
 import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.axes import Axes
 
 st.set_page_config(
     page_title="Linear Algebra Determinants", page_icon="📐", layout="wide"
@@ -8,7 +9,9 @@ st.set_page_config(
 st.header("Linear Algebra Determinants")
 
 
-def plot_parallelogram(ax, col1, col2, det, title):
+def plot_parallelogram(
+    ax: Axes, col1: np.ndarray, col2: np.ndarray, det: float, title: str
+) -> None:
     """Plot the parallelogram formed by two column vectors, labelled with the determinant."""
     origin = np.zeros(2)
     para = np.array([origin, col1, col1 + col2, col2, origin])

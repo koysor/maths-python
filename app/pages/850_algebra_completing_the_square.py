@@ -302,6 +302,7 @@ ax_sq.set_title(
 
 fig_geo.tight_layout()
 st.pyplot(fig_geo)
+plt.close(fig_geo)
 
 st.write(r"""The blue region ($x^{2}$) is common to both shapes.  In the rectangle,
 the orange strip has area $bx$.  In the square, that same $bx$ area is split
@@ -400,7 +401,7 @@ with col_result:
     a_times_sq = sp.Integer(a_val) * square_term
     constant_combined = sp.Integer(c_val) - a_times_sq
 
-    def _signed_latex(val):
+    def _signed_latex(val: sp.Expr) -> str:
         """Return ' + <val>' or ' - <|val|>' for LaTeX."""
         if val >= 0:
             return f" + {sp.latex(val)}"
@@ -557,6 +558,7 @@ ax.legend()
 ax.grid(True, alpha=0.3)
 
 st.pyplot(fig)
+plt.close(fig)
 
 
 # ── Why it is useful ────────────────────────────────────────────────────────────

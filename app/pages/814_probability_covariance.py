@@ -84,6 +84,7 @@ ax.set_ylabel("Y")
 ax.set_title(f"Scatter plot  (σ_X={sigma_x}, σ_Y={sigma_y}, ρ={rho:.2f})")
 ax.legend()
 st.pyplot(fig)
+plt.close(fig)
 
 col_m1, col_m2, col_m3, col_m4 = st.columns(4)
 with col_m1:

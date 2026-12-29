@@ -145,6 +145,7 @@ plt.colorbar(im1, ax=axes[1])
 
 plt.tight_layout()
 st.pyplot(fig)
+plt.close(fig)
 
 col_m1, col_m2, col_m3 = st.columns(3)
 with col_m1:

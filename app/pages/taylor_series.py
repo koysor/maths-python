@@ -216,3 +216,4 @@ with col_chart:
     ax.legend()
     ax.grid(alpha=0.3)
     st.pyplot(fig)
+    plt.close(fig)
