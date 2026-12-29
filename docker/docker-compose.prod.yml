@@ -4,9 +4,17 @@
 
 name: maths-python
 
+# Cap each container's log, which would otherwise grow until the disk is full
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   maths-python:
-    image: ghcr.io/koysor/maths-python:latest
+    logging: *logging
+    image: ghcr.io/koysor/maths-python:${IMAGE_TAG:-latest}
     ports:
       - "8505:8501"
     restart: unless-stopped
