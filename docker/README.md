@@ -46,10 +46,13 @@ Access at: http://localhost:8505/maths/
 
 ### How it works
 
-1. GitHub Actions builds the Docker image and pushes to GHCR
-2. The deploy job SSHs into EC2, pulls the image, and starts the container via docker-compose
+1. GitHub Actions builds the Docker image and pushes it to GHCR, tagged with the commit SHA and `latest`
+2. The deploy job SSHs into EC2 and runs [`deploy.sh`](deploy.sh) from that commit, which pulls that image and starts it with docker-compose. Deploys run one at a time, including those of quant-finance
 3. The container publishes port 8505 on the host
 4. Caddy (from quant-finance) routes `https://koysor.duckdns.org/maths/*` to `host.docker.internal:8505`
+5. The job checks the app inside the container and at its public URL. If either fails, it rolls back to the image and commit that were running before, and the job fails
+
+Only this repository deploys the app. The container keeps at most three 10 MB log files.
 
 ### Docker Compose files
 
@@ -60,24 +63,20 @@ Access at: http://localhost:8505/maths/
 
 ### Manual deployment
 
+Re-run a deploy job in GitHub Actions to deploy that run's commit again. On the server itself:
+
 ```bash
 # SSH into EC2
-cd ~/maths-python/docker
-
-# Pull latest image and start
-docker-compose -f docker-compose.prod.yml pull
-docker-compose -f docker-compose.prod.yml up -d
-```
-
-### Updating
-
-```bash
 cd ~/maths-python
 git pull
 cd docker
+
+# Start the newest image built from main
 docker-compose -f docker-compose.prod.yml pull
 docker-compose -f docker-compose.prod.yml up -d
 ```
+
+To run a particular build, set `IMAGE_TAG` to its full commit SHA for both commands.
 
 ## Port Allocation on Shared EC2
 

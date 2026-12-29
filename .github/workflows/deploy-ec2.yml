@@ -75,7 +75,7 @@ jobs:
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
-            type=sha,prefix=
+            type=sha,prefix=,format=long
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Build and push Docker image
@@ -93,6 +93,11 @@ jobs:
     needs: build-and-push
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    # One deploy at a time: a newer deploy waits for the running one, and
+    # replaces any older deploy still waiting, so the newest commit wins
+    concurrency:
+      group: deploy-ec2
+      cancel-in-progress: false
 
     steps:
       - name: Set up SSH
@@ -126,75 +131,39 @@ jobs:
           EOF
 
       - name: Deploy to EC2 via SSH
-        timeout-minutes: 20
+        id: deploy
+        timeout-minutes: 30
+        env:
+          IMAGE_TAG: ${{ github.sha }}
         run: |
-          # Sent as the ssh command (not on stdin), like appleboy/ssh-action
-          # did; -n gives the remote side an empty stdin for docker exec.
-          script=$(cat <<'REMOTE'
-          set -e
+          # The script (docker/deploy.sh) is copied out of the commit being
+          # deployed.  -n gives the remote side an empty stdin for docker exec.
+          ssh -n ec2 "set -e
+            rm -f ~/.deploy-maths-python
+            test -d ~/maths-python || git clone https://github.com/koysor/maths-python.git ~/maths-python
+            git -C ~/maths-python fetch origin
+            git -C ~/maths-python show $IMAGE_TAG:docker/deploy.sh > ~/deploy-maths-python.sh
+            bash ~/deploy-maths-python.sh deploy $IMAGE_TAG"
 
-          # Clone or update repository (for docker-compose files)
-          cd ~/maths-python || git clone https://github.com/koysor/maths-python.git ~/maths-python
-          cd ~/maths-python
-          git fetch origin
-          git reset --hard origin/main
+      - name: Health check on the server
+        timeout-minutes: 10
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: ssh -n ec2 "bash ~/deploy-maths-python.sh check $IMAGE_TAG"
 
-          # The app keeps running until the new image is on the host, so a
-          # failed pull leaves it up.  Only containers of the legacy 'docker'
-          # project are stopped here, as they would hold the port.
-          cd docker
-          docker-compose -p docker -f docker-compose.prod.yml down --remove-orphans 2>/dev/null || true
-          cd ..
-
-          # Stop legacy standalone container (from previous docker run deployments)
-          docker stop maths-python 2>/dev/null || true
-          docker rm maths-python 2>/dev/null || true
-
-          # Stop nginx if previously installed (Caddy now handles reverse proxy)
-          sudo systemctl stop nginx 2>/dev/null || true
-          sudo systemctl disable nginx 2>/dev/null || true
-
-          # Cleanup unused Docker resources (preserve caddy_data volume)
-          docker system prune -f || true
-
-          # Pull latest image from GHCR (public package, no auth required)
-          docker pull ghcr.io/koysor/maths-python:latest
-
-          # Start service with docker-compose
-          cd docker
-          docker-compose -f docker-compose.prod.yml up -d --remove-orphans
-          REMOTE
-          )
-          ssh -n ec2 "$script"
-
-      - name: Health check
+      - name: Check the public URLs
         timeout-minutes: 10
         run: |
-          # Sent as the ssh command (not on stdin), like appleboy/ssh-action
-          # did; -n gives the remote side an empty stdin for docker exec.
-          script=$(cat <<'REMOTE'
-          set -e
-          echo "Waiting for app to start..."
-          sleep 30
+          # From outside the server: DNS, the certificate and the proxy routes
+          for url in https://koysor.duckdns.org/maths/_stcore/health; do
+            curl -fsS -o /dev/null --max-time 20 --retry 10 --retry-delay 6 --retry-all-errors "$url"
+            echo "OK $url"
+          done
 
-          # Verify container is running
-          cd ~/maths-python/docker
-          if ! docker-compose -f docker-compose.prod.yml ps | grep -q "maths-python"; then
-            echo "Container is not running!"
-            docker-compose -f docker-compose.prod.yml logs
-            exit 1
-          fi
-
-          # Check Streamlit health endpoint
-          docker-compose -f docker-compose.prod.yml exec -T maths-python curl -f http://localhost:8501/maths/_stcore/health
-          echo " Maths Python OK"
-
-          echo "Health check passed!"
-          REMOTE
-          )
-          ssh -n ec2 "$script"
-
-      - name: Deployment summary
-        run: |
-          echo "Deployed to EC2"
-          echo "App available at: https://koysor.duckdns.org/maths/"
+      # The job still fails after a rollback, so the broken commit is noticed
+      - name: Roll back
+        if: failure() && steps.deploy.outcome != 'skipped'
+        timeout-minutes: 15
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: ssh -n ec2 "bash ~/deploy-maths-python.sh rollback $IMAGE_TAG"
