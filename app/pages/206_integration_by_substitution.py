@@ -58,7 +58,7 @@ st.write("The new integral should now be simpler to solve.")
 
 st.info("4. Integrate with respect to $$u$$.")
 latex_code = r"""
-= \frac{1}{3} (u + 1)^{-1} + C
+= - \frac{1}{3} (u + 1)^{-1} + C
 """
 st.code(latex_code, language="latex")
 st.latex(latex_code)

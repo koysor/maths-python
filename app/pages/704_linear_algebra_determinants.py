@@ -178,7 +178,7 @@ st.latex(r'\\det A = ' + latex(det_A))
     exec(code)
     st.latex(r"""
 \det A = 2(4 \times 6 - (-2) \times 5) - (-1)(0 \times 6 - (-2) \times 1) + 3(0 \times 5 - 4 \times 1)
-= 2(34) + 1(-2) + 3(-4) = 68 - 2 - 12 = 54
+= 2(34) + 1(2) + 3(-4) = 68 + 2 - 12 = 58
 """)
 
 with col_right:

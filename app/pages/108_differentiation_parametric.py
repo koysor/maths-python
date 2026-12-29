@@ -52,7 +52,7 @@ with col1:
     ~ \\
     y = 2 \tan t \\
     ~ \\
-    0 \leq t \geq \frac{\pi}{2}
+    0 < t < \frac{\pi}{2}
     """
     st.code(latex_code, language="latex")
     st.latex(latex_code)

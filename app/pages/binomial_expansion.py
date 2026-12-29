@@ -15,8 +15,8 @@ st.code(latex_code, language="latex")
 st.latex(latex_code)
 
 st.write("Where:")
-st.write("- \(a\) and \(b\) are the terms being expanded.")
-st.write("- \(n\) is a non-negative integer.")
+st.write("- $a$ and $b$ are the terms being expanded.")
+st.write("- $n$ is a non-negative integer.")
 latex_code = r"""
 \binom{n}{k}
 """
@@ -25,7 +25,7 @@ st.write("And:")
 st.code(latex_code, language="latex")
 st.latex(latex_code)
 st.write(
-    "- Is the binomial coefficient, which represents the number of ways to choose \(k\) elements from a set of \(n\) elements."
+    "- Is the binomial coefficient, which represents the number of ways to choose $k$ elements from a set of $n$ elements."
 )
 
 

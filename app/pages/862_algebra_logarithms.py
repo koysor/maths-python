@@ -34,7 +34,7 @@ with col2:
         b = st.number_input("Enter a value for b:", value=8, step=1)
 
     latex_code = f"""
-    \\log_{a}{b} = x \\iff {a}^x = {b}
+    \\log_{{{a}}}{{{b}}} = x \\iff {a}^x = {b}
     """
     st.code(latex_code, language="latex")
     st.latex(latex_code)

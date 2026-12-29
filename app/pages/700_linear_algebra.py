@@ -12,7 +12,7 @@ st.write(
     "A vector is a quantity that has both magnitude and direction. It can be represented as an ordered list of numbers, which are called components."
 )
 
-st.write("A vector in 2D space can be represented as:")
+st.write("A vector in 3D space can be represented as:")
 latex_code = r"""
 \vec{v} = 
 \begin{bmatrix}

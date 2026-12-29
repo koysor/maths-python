@@ -81,7 +81,7 @@ with col1:
     st.code(convergence_code, language="python")
     df = _calculate_convergence_table()
     st.dataframe(df, hide_index=True, width="content")
-    st.write(f"**True value:** $e = {MATH_E:.15f}\\\\ldots$")
+    st.write(f"**True value:** $e = {MATH_E:.15f}\\ldots$")
 
 
 # -- Relationship between e and ln ---------------------------------------------
