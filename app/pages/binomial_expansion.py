@@ -1,3 +1,5 @@
+import math
+
 import streamlit as st
 
 st.set_page_config(page_title="Binomial Expansion", page_icon="📐", layout="wide")
@@ -49,10 +51,8 @@ st.write(answer)
 st.code(code_snippet, language="python")
 exec(code_snippet)
 st.write(
-    r"In this example, we use the `math` library to compute the binomial coefficient $$\binom{5}{2}$$."
-)
-st.write(
-    "The output will show the value of the binomial coefficient, which is 10 in this case."
+    "In this example, we use the `math` library to compute the binomial coefficient "
+    rf"$$\binom{{{n}}}{{{k}}} = {math.comb(n, k)}$$."
 )
 
 

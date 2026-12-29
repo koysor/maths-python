@@ -236,10 +236,10 @@ with col_left:
 import streamlit as st
 from sympy import Matrix, latex
 
-a = Matrix([1, 2, 3])
+a = Matrix([1, 2])
 st.latex(r'\\mathbf{a} = ' + latex(a))
 
-b = Matrix([4, -5, 6])
+b = Matrix([4, -5])
 st.latex(r'\\mathbf{b} = ' + latex(b))
 
 dot = a.dot(b)
@@ -249,7 +249,9 @@ st.latex(r'\\mathbf{a} \\cdot \\mathbf{b} = ' + latex(dot))
     exec(code)
     st.info("""
 Multiply corresponding components and sum:
-- (1×4) + (2×(-5)) + (3×6) = 4 - 10 + 18 = 12
+- (1×4) + (2×(-5)) = 4 - 10 = -6
+
+It is negative because the angle between the vectors is more than 90°.
 """)
 
 with col_right:
@@ -298,7 +300,7 @@ with col_right:
     ax.axvline(0, color="grey", linewidth=0.5)
     ax.set_aspect("equal")
     ax.legend(fontsize=8)
-    ax.set_title(f"Dot Product (2D) — angle = {theta:.1f}°, a·b = {dot}")
+    ax.set_title(f"Dot Product — angle = {theta:.1f}°, a·b = {dot}")
     ax.grid(True, alpha=0.3)
     st.pyplot(fig)
     plt.close(fig)

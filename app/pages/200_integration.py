@@ -49,6 +49,10 @@ st.latex(latex_code)
 st.write(r"$$\int$$ is the symbol for integration.")
 st.write("We increase the power of x by 1 and then divide by the new power.")
 st.write(
+    r"This works for any $$n \neq -1$$, which would divide by zero.  In that case "
+    r"$$\int \frac{a}{x} \,dx = a \ln|x| + C$$."
+)
+st.write(
     "Add $$C$$ which is the constant of integration.  When we differentiate, any constant terms will disapper.  Therefore many functions have the same derivative."
 )
 st.write(

@@ -38,7 +38,7 @@ with col_props:
         "- **ρ = 1** — perfect positive linear relationship\n"
         "- **ρ = −1** — perfect negative linear relationship\n"
         "- **ρ = 0** — no *linear* relationship (non-linear patterns may still exist)\n"
-        "- Correlation is dimensionless — it is unaffected by scaling or shifting either variable\n"
+        "- Correlation is dimensionless — shifting either variable, or scaling it by a positive number, leaves it unchanged; a negative scale flips its sign\n"
         "- Correlation does **not** imply causation"
     )
 
