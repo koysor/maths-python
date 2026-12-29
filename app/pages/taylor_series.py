@@ -180,7 +180,8 @@ x_vals = np.linspace({x_lo}, {x_hi}, 400)
 fig, ax = plt.subplots(figsize=(9, 4))
 ax.plot(x_vals, f_true(x_vals),
         label="True: {func_name}", linewidth=2)
-ax.plot(x_vals, f_approx(x_vals),
+# A constant polynomial returns one number, so repeat it for every x
+ax.plot(x_vals, f_approx(x_vals) * np.ones_like(x_vals),
         label="Taylor ({degree_label})",
         linestyle="--", linewidth=2, color="orange")
 ax.set_ylim(-4, 4)
@@ -200,9 +201,10 @@ plt.show()
 with col_chart:
     fig, ax = plt.subplots(figsize=(9, 4))
     ax.plot(x_vals, f_true(x_vals), label=f"True: {func_name}", linewidth=2)
+    # A constant polynomial returns one number, so repeat it for every x
     ax.plot(
         x_vals,
-        f_approx(x_vals),
+        f_approx(x_vals) * np.ones_like(x_vals),
         label=f"Taylor ({degree_label})",
         linestyle="--",
         linewidth=2,

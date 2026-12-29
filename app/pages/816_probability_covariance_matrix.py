@@ -77,7 +77,7 @@ with col_s2:
         "ρ₁₂ (corr X₁, X₂)", min_value=-0.99, max_value=0.99, value=0.7, step=0.05
     )
     r13 = st.slider(
-        "ρ₁₃ (corr X₁, X₃)", min_value=-0.99, max_value=0.99, value=-0.3, step=0.05
+        "ρ₁₃ (corr X₁, X₃)", min_value=-0.99, max_value=0.99, value=-0.1, step=0.05
     )
     r23 = st.slider(
         "ρ₂₃ (corr X₂, X₃)", min_value=-0.99, max_value=0.99, value=0.5, step=0.05
@@ -171,9 +171,9 @@ import streamlit as st
 
 # Define the true covariance matrix
 sigma = np.array([1.0, 2.0, 1.5])
-R = np.array([[1.0,  0.7, -0.3],
+R = np.array([[1.0,  0.7, -0.1],
               [0.7,  1.0,  0.5],
-              [-0.3, 0.5,  1.0]])
+              [-0.1, 0.5,  1.0]])
 D = np.diag(sigma)
 cov_true = D @ R @ D
 

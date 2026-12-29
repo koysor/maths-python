@@ -45,7 +45,7 @@ with col1:
         "Many statistical tests and methods assume that the data follows a normal distribution."
     )
     st.write(
-        "The normal distribution is important in statistics because of the Central Limit Theorem, which states that the sum of a large number of independent and identically distributed random variables will be approximately normally distributed, regardless of the underlying distribution."
+        "The normal distribution is important in statistics because of the Central Limit Theorem, which states that the sum of a large number of independent and identically distributed random variables, once standardised, is approximately normally distributed, whatever their distribution, provided its variance is finite.  Very heavy-tailed distributions, with infinite variance, are the exception."
     )
 
 with col2:
