@@ -51,9 +51,27 @@ Put an info box explaining any mathematical notation **immediately before its fi
 
 ## Publishing
 
-The deploy workflow picks up the notebook automatically, publishing `$0.html` (view) and `$0-edit.html` (edit code). Add a row to the notebooks table in both `README.md` ("Interactive Marimo Notebooks") and `notebooks/README.md`, keeping the tables alphabetical:
+The deploy workflow picks up the notebook automatically, publishing `$0.html` (view) and `$0-edit.html` (edit code). Add a row to the notebooks table in both `README.md` ("Interactive Marimo Notebooks") and `notebooks/README.md`, keeping the tables alphabetical.
 
 `| Title | [View](https://koysor.github.io/maths-python/$0.html) | [Edit code](https://koysor.github.io/maths-python/$0-edit.html) |`
+
+### Landing page
+
+Add a card to `landing/index.html`, the front page of the GitHub Pages site, in the section that matches what the notebook teaches:
+
+| Section | Holds |
+|---|---|
+| Calculus | Differentiation, integration, series, limits and constants |
+| Probability distributions | A named distribution or random variable |
+| Statistics and testing | Inference from data: estimation, hypothesis tests, limit theorems |
+| Random processes | Quantities that evolve at random or over time and space, and the equations they obey |
+
+- If none fits, add a `<section>` with its own heading rather than forcing it into one.
+- Place the card next to the most closely related notebook, not alphabetically.
+- Copy an existing card: a title, a one-line description, one formula and the `View` (`$0.html`) and `Edit code` (`$0-edit.html`) links.
+- Write the formula as plain HTML, using only notation in `docs/notation.md`.
+
+`tests/test_landing_page.py` fails if a notebook is not linked, but it cannot tell whether the card is in the right section.
 
 ## Verification
 
