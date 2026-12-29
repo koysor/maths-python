@@ -6,6 +6,7 @@ on:
     # Only what the published site is built from
     paths:
       - "notebooks/**"
+      - "landing/**"
       - "!notebooks/README.md"
       - "pyproject.toml"
       - "uv.lock"
@@ -45,45 +46,8 @@ jobs:
             uv run marimo export html-wasm "$notebook" -o "_site/${name}-edit.html" --mode edit
           done
 
-      - name: Create index page
-        run: |
-          cat > _site/index.html << 'EOF'
-          <!DOCTYPE html>
-          <html lang="en">
-          <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Maths Python Notebooks</title>
-            <style>
-              body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
-              h1 { color: #333; }
-              ul { list-style: none; padding: 0; }
-              li { margin: 1rem 0; }
-              a { color: #0066cc; text-decoration: none; font-size: 1.1rem; }
-              a:hover { text-decoration: underline; }
-            </style>
-          </head>
-          <body>
-            <h1>Maths Python Notebooks</h1>
-            <h2>Live app</h2>
-            <ul>
-              <li><a href="https://koysor.duckdns.org/maths/">Maths Python</a>: the Streamlit app of maths and statistics snippets</li>
-            </ul>
-            <h2>Notebooks</h2>
-            <p>These run in your browser, with no server.</p>
-            <ul>
-          EOF
-          for notebook in notebooks/*.py; do
-            name=$(basename "$notebook" .py)
-            title=$(echo "$name" | tr '_' ' ' | sed 's/.*/\u&/')
-            echo "      <li>${title}: <a href=\"${name}.html\">View</a> &middot; <a href=\"${name}-edit.html\">Edit code</a></li>" >> _site/index.html
-          done
-          cat >> _site/index.html << 'EOF'
-            </ul>
-            <p><a href="https://github.com/koysor/maths-python">Source code on GitHub</a></p>
-          </body>
-          </html>
-          EOF
+      - name: Add the landing page
+        run: cp landing/index.html _site/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

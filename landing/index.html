@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Maths and statistics explained with Python, in interactive notebooks and an app.">
+  <title>Maths Python</title>
+  <style>
+    :root { --bg: #f7f8fa; --card: #fff; --text: #1d2433; --muted: #5b6475; --line: #e1e5ec; --accent: #3949ab; --tint: #eef0fa; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #12151c; --card: #1b1f29; --text: #e8eaf0; --muted: #a3abbd; --line: #2d3342; --accent: #9fa8ff; --tint: #252a3a; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; line-height: 1.5; }
+    main { max-width: 1040px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+    h1 { margin: 0; font-size: 2rem; }
+    h2 { margin: 2.5rem 0 1rem; font-size: 1.25rem; }
+    h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
+    p { margin: .25rem 0 .75rem; color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+    .card { display: flex; flex-direction: column; padding: 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+    .formula { margin: 0 0 .75rem; padding: .6rem; background: var(--tint); border-radius: 6px; font-family: Cambria, "STIX Two Math", Georgia, serif; text-align: center; overflow-x: auto; white-space: nowrap; }
+    .links { margin-top: auto; }
+    .card ul { margin: 0 0 .75rem; padding-left: 1.1rem; }
+    .label { margin: 0; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    input[type=search] { width: 100%; max-width: 24rem; padding: .6rem .8rem; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Maths Python</h1>
+      <p>Maths and statistics explained with Python, in interactive notebooks and an app.</p>
+      <nav>
+        <a href="https://koysor.duckdns.org/maths/">Live app</a>
+        <a href="https://github.com/koysor/maths-python/blob/main/docs/notation.md">Notation guide</a>
+        <a href="https://github.com/koysor/maths-python">Source on GitHub</a>
+      </nav>
+    </header>
+    <section>
+      <h2>Live app</h2>
+      <div class="card">
+        <h3><a href="https://koysor.duckdns.org/maths/">Maths Python app</a></h3>
+        <p>Worked Python snippets on calculus, linear algebra, probability and algebra.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Notebooks</h2>
+      <p>Interactive explanations that run in your browser, with no server.</p>
+      <input type="search" id="search" placeholder="Search notebooks" aria-label="Search notebooks" hidden>
+      <p id="none" hidden>No notebooks match.</p>
+    </section>
+    <section>
+      <h2>Calculus</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Derivatives</h3>
+          <p>How fast a function is changing at a single point.</p>
+          <div class="formula"><i>f</i>′(<i>x</i>) = lim<sub><i>h</i>→0</sub> (<i>f</i>(<i>x</i>+<i>h</i>) − <i>f</i>(<i>x</i>)) / <i>h</i></div>
+          <nav class="links"><a href="derivatives.html">View</a> <a href="derivatives-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>The chain rule</h3>
+          <p>Differentiate a function of a function by multiplying rates.</p>
+          <div class="formula"><i>dy</i>/<i>dx</i> = <i>dy</i>/<i>du</i> · <i>du</i>/<i>dx</i></div>
+          <nav class="links"><a href="chain_rule.html">View</a> <a href="chain_rule-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Higher derivatives</h3>
+          <p>Differentiate again: acceleration, curvature and beyond.</p>
+          <div class="formula"><i>f</i>″(<i>x</i>) = <i>d</i>²<i>y</i>/<i>dx</i>²</div>
+          <nav class="links"><a href="higher_derivatives.html">View</a> <a href="higher_derivatives-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Partial derivatives</h3>
+          <p>Rates of change when there is more than one input.</p>
+          <div class="formula">∂<i>f</i>/∂<i>x</i>, ∂<i>f</i>/∂<i>y</i></div>
+          <nav class="links"><a href="partial_derivatives.html">View</a> <a href="partial_derivatives-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Integration</h3>
+          <p>Add up a changing quantity: the area under a curve.</p>
+          <div class="formula">∫ <i>x</i><sup><i>n</i></sup> <i>dx</i> = <i>x</i><sup><i>n</i>+1</sup>/(<i>n</i>+1) + <i>C</i></div>
+          <nav class="links"><a href="integration.html">View</a> <a href="integration-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>The indefinite integral</h3>
+          <p>Differentiation run backwards, and the constant it leaves.</p>
+          <div class="formula">∫ <i>f</i>(<i>x</i>) <i>dx</i> = <i>F</i>(<i>x</i>) + <i>C</i></div>
+          <nav class="links"><a href="indefinite_integral.html">View</a> <a href="indefinite_integral-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>The definite integral</h3>
+          <p>The limit of a sum of many thin slices.</p>
+          <div class="formula">∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>f</i>(<i>x</i>) <i>dx</i> = <i>F</i>(<i>b</i>) − <i>F</i>(<i>a</i>)</div>
+          <nav class="links"><a href="definite_integral.html">View</a> <a href="definite_integral-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Taylor and Maclaurin series</h3>
+          <p>Replace a difficult function with a polynomial.</p>
+          <div class="formula"><i>f</i>(<i>x</i>) = ∑ <i>f</i><sup>(<i>n</i>)</sup>(<i>a</i>) (<i>x</i>−<i>a</i>)<sup><i>n</i></sup> / <i>n</i>!</div>
+          <nav class="links"><a href="taylor_series.html">View</a> <a href="taylor_series-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Euler's number</h3>
+          <p>Where the constant e comes from.</p>
+          <div class="formula"><i>e</i> = lim<sub><i>n</i>→∞</sub> (1 + 1/<i>n</i>)<sup><i>n</i></sup></div>
+          <nav class="links"><a href="eulers_number.html">View</a> <a href="eulers_number-edit.html">Edit code</a></nav>
+        </article>
+      </div>
+    </section>
+    <section>
+      <h2>Probability distributions</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Bernoulli</h3>
+          <p>One yes-or-no trial.</p>
+          <div class="formula">P(<i>X</i> = 1) = <i>p</i></div>
+          <nav class="links"><a href="bernoulli_distribution.html">View</a> <a href="bernoulli_distribution-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Binomial</h3>
+          <p>How many successes in a fixed number of trials.</p>
+          <div class="formula">P(<i>X</i> = <i>k</i>) = <i>n</i>!/(<i>k</i>!(<i>n</i>−<i>k</i>)!) <i>p</i><sup><i>k</i></sup>(1−<i>p</i>)<sup><i>n</i>−<i>k</i></sup></div>
+          <nav class="links"><a href="binomial_distribution.html">View</a> <a href="binomial_distribution-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Geometric</h3>
+          <p>How many trials until the first success.</p>
+          <div class="formula">P(<i>X</i> = <i>k</i>) = (1−<i>p</i>)<sup><i>k</i>−1</sup><i>p</i></div>
+          <nav class="links"><a href="geometric_distribution.html">View</a> <a href="geometric_distribution-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Poisson</h3>
+          <p>How many events happen in a fixed interval.</p>
+          <div class="formula">P(<i>X</i> = <i>k</i>) = λ<sup><i>k</i></sup><i>e</i><sup>−λ</sup> / <i>k</i>!</div>
+          <nav class="links"><a href="poisson_distribution.html">View</a> <a href="poisson_distribution-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Discrete uniform</h3>
+          <p>Every value in a finite list is equally likely.</p>
+          <div class="formula">P(<i>X</i> = <i>x</i>) = 1/<i>n</i></div>
+          <nav class="links"><a href="discrete_uniform_distribution.html">View</a> <a href="discrete_uniform_distribution-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Continuous uniform</h3>
+          <p>Equally likely to fall anywhere in an interval.</p>
+          <div class="formula"><i>f</i>(<i>x</i>) = 1/(<i>b</i>−<i>a</i>)</div>
+          <nav class="links"><a href="uniform_distribution.html">View</a> <a href="uniform_distribution-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Exponential</h3>
+          <p>The waiting time until a random event.</p>
+          <div class="formula"><i>f</i>(<i>x</i>) = λ<i>e</i><sup>−λ<i>x</i></sup></div>
+          <nav class="links"><a href="exponential_distribution.html">View</a> <a href="exponential_distribution-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Gamma and Weibull</h3>
+          <p>Waiting times with a changing hazard, or for several events.</p>
+          <div class="formula"><i>F</i>(<i>x</i>) = 1 − <i>e</i><sup>−(<i>x</i>/θ)<sup><i>k</i></sup></sup></div>
+          <nav class="links"><a href="gamma_weibull_distributions.html">View</a> <a href="gamma_weibull_distributions-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Normal</h3>
+          <p>The bell curve.</p>
+          <div class="formula"><i>X</i> ~ <i>N</i>(μ, σ²)</div>
+          <nav class="links"><a href="normal_distribution.html">View</a> <a href="normal_distribution-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>The Gaussian random variable φ</h3>
+          <p>The standard normal variable used in random walks.</p>
+          <div class="formula">φ ~ <i>N</i>(0, 1)</div>
+          <nav class="links"><a href="gaussian_random_variable.html">View</a> <a href="gaussian_random_variable-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Lognormal</h3>
+          <p>A positive quantity whose logarithm is normal.</p>
+          <div class="formula">ln <i>X</i> ~ <i>N</i>(μ, σ²)</div>
+          <nav class="links"><a href="lognormal_distribution.html">View</a> <a href="lognormal_distribution-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Beta</h3>
+          <p>An unknown proportion or probability.</p>
+          <div class="formula">E[<i>X</i>] = α/(α+β)</div>
+          <nav class="links"><a href="beta_distribution.html">View</a> <a href="beta_distribution-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Chi-squared</h3>
+          <p>A sum of squared standard normals.</p>
+          <div class="formula"><i>Q</i> = <i>Z</i><sub>1</sub>² + ⋯ + <i>Z</i><sub><i>k</i></sub>²</div>
+          <nav class="links"><a href="chi_squared_distribution.html">View</a> <a href="chi_squared_distribution-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Student's t</h3>
+          <p>Inference about a mean when the variance is estimated.</p>
+          <div class="formula"><i>T</i> = <i>Z</i> / √(<i>V</i>/ν)</div>
+          <nav class="links"><a href="students_t_distribution.html">View</a> <a href="students_t_distribution-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>F</h3>
+          <p>Comparing two variances.</p>
+          <div class="formula"><i>F</i> = (<i>U</i>/<i>d</i><sub>1</sub>) / (<i>V</i>/<i>d</i><sub>2</sub>)</div>
+          <nav class="links"><a href="f_distribution.html">View</a> <a href="f_distribution-edit.html">Edit code</a></nav>
+        </article>
+      </div>
+    </section>
+    <section>
+      <h2>Statistics and testing</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>The central limit theorem</h3>
+          <p>Why averages tend towards a bell curve.</p>
+          <div class="formula">SE = σ/√<i>n</i></div>
+          <nav class="links"><a href="central_limit_theorem.html">View</a> <a href="central_limit_theorem-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Hypothesis testing</h3>
+          <p>Are the data surprising enough to reject an assumption?</p>
+          <div class="formula">H<sub>0</sub> against H<sub>1</sub></div>
+          <nav class="links"><a href="hypothesis_testing.html">View</a> <a href="hypothesis_testing-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Tests for means</h3>
+          <p>Is an average what was claimed, or do two groups differ?</p>
+          <div class="formula"><i>z</i> = (<i>x̄</i> − μ<sub>0</sub>) / (σ/√<i>n</i>)</div>
+          <nav class="links"><a href="tests_for_means.html">View</a> <a href="tests_for_means-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Errors and power</h3>
+          <p>The two ways a test can be wrong.</p>
+          <div class="formula">power = 1 − β</div>
+          <nav class="links"><a href="errors_and_power.html">View</a> <a href="errors_and_power-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Multiple testing</h3>
+          <p>Test enough ideas and some look good by luck.</p>
+          <div class="formula">1 − (1−α)<sup><i>m</i></sup></div>
+          <nav class="links"><a href="multiple_testing.html">View</a> <a href="multiple_testing-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Chi-squared test of independence</h3>
+          <p>Are two ways of classifying items related?</p>
+          <div class="formula">χ² = ∑ (<i>O</i>−<i>E</i>)² / <i>E</i></div>
+          <nav class="links"><a href="chi_squared_independence.html">View</a> <a href="chi_squared_independence-edit.html">Edit code</a></nav>
+        </article>
+      </div>
+    </section>
+    <section>
+      <h2>Random processes</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Transition density functions</h3>
+          <p>Where something that moves at random may be later.</p>
+          <div class="formula">∫ <i>p</i>(<i>y</i>, <i>t</i>; <i>y</i>′, <i>t</i>′) <i>dy</i>′ = 1</div>
+          <nav class="links"><a href="transition_density_functions.html">View</a> <a href="transition_density_functions-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Transition probability density</h3>
+          <p>From one step of a random walk to the equations it obeys.</p>
+          <div class="formula"><i>dy</i> = <i>A</i>(<i>y</i>) <i>dt</i> + <i>B</i>(<i>y</i>) <i>dW<sub>t</sub></i></div>
+          <nav class="links"><a href="transition_probability_density.html">View</a> <a href="transition_probability_density-edit.html">Edit code</a></nav>
+        </article>
+        <article class="card">
+          <h3>Heat equation</h3>
+          <p>How sharp differences are smoothed out over time.</p>
+          <div class="formula">∂<i>u</i>/∂<i>t</i> = <i>k</i> ∂²<i>u</i>/∂<i>x</i>²</div>
+          <nav class="links"><a href="heat_equation.html">View</a> <a href="heat_equation-edit.html">Edit code</a></nav>
+        </article>
+      </div>
+    </section>
+    <footer>
+      <nav>
+        <a href="https://stats.uptimerobot.com/75Jq7PxIkL">App status</a>
+        <a href="https://github.com/koysor/maths-python">Source code</a>
+      </nav>
+    </footer>
+  </main>
+  <script>
+    const search = document.getElementById("search");
+    search.hidden = false;
+    function filter() {
+      const query = search.value.trim().toLowerCase();
+      let total = 0;
+      for (const grid of document.querySelectorAll(".grid")) {
+        let shown = 0;
+        for (const card of grid.children) {
+          card.hidden = !card.textContent.toLowerCase().includes(query);
+          if (!card.hidden) shown++;
+        }
+        grid.parentElement.hidden = shown === 0;
+        total += shown;
+      }
+      document.getElementById("none").hidden = total > 0;
+    }
+    search.addEventListener("input", filter);
+  </script>
+</body>
+</html>
