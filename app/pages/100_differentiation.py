@@ -25,7 +25,7 @@ with col2:
     """
     st.code(latex_code, language="latex")
     st.latex(latex_code)
-    st.write("I.e. how quicky $$y$$ changes as $$x$$ changes.")
+    st.write("I.e. how quickly $$y$$ changes as $$x$$ changes.")
 
 
 st.header("Differentiating from First Principles")

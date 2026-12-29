@@ -21,6 +21,6 @@ st.write(
 
 st.markdown("##### Cumulative Distribution Functions (CDF)")
 st.write(
-    "In simplete terms, the CDF sums up the probabillities of all possible outcomes up to a certain point. "
+    "In simple terms, the CDF sums up the probabilities of all possible outcomes up to a certain point. "
     "It gives the probability that a random variable is less than or equal to a certain value."
 )
