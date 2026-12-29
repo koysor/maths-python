@@ -30,7 +30,7 @@ order and group topics (100s calculus, 200s integration,
 pages).
 `src/maths_lib/` is an installable package for calculations the reader never
 sees and helpers shared between pages; code displayed as part of a lesson stays
-in its page. `app/utils.py` provides the shared snippet display helper.
+in its page.
 `app/pages/code_snippets/` contains standalone examples used by pages.
 
 `notebooks/` holds educational marimo notebooks. Each `.py` file in it is
@@ -53,9 +53,8 @@ sets, so pages must not import from `app.`. Anything needed at runtime belongs i
 - Use British English in page prose and labels. Use two spaces after full stops
   in new user-facing prose strings; older pages are mixed.
 - Pages use `st.set_page_config(layout="wide")` and `st.latex()` for equations.
-  Use `display_run_python_snippet(code)` for a standalone snippet. For
-  side-by-side code and output, define the code once as a string and both show
-  and execute that same string.
+  For code snippets, define the code once as a string and pass that same string
+  to both `st.code` and `exec`, whether the output goes below or beside it.
 - Numeric page prefixes control order and are hidden in the UI. New draft pages
   ending in `_.py` are gitignored, although Streamlit still lists them. Pages
   without numeric prefixes have no guaranteed sidebar order.

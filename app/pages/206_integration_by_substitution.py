@@ -14,7 +14,7 @@ with col1:
         "Also known as the **Reverse Chain Rule** or **u-substitution** is used to simplify an integral, particularly when the integral contains a **composite** function."
     )
 
-    st.write("Example, find the integral using substitution $$\,u = e^{3x}$$:")
+    st.write(r"Example, find the integral using substitution $$\,u = e^{3x}$$:")
     latex_code = r"""
     \int \frac{e^{3x}}{(e^{3x} +1)^2} \,dx
     """

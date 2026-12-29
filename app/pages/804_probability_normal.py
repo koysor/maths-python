@@ -27,7 +27,7 @@ with col1:
     """
     st.code(latex_code, language="latex")
     st.latex(latex_code)
-    st.write("""Where:
+    st.write(r"""Where:
     - $$\mu$$ is the mean
     - $$\sigma$$ is the standard deviation
     - $$\sigma^2$$ is the variance
@@ -60,7 +60,7 @@ with col2:
     """
     st.code(latex_code, language="latex")
     st.latex(latex_code)
-    st.write("""Where:
+    st.write(r"""Where:
     - $$f(x)$$ is the probability density function (PDF)
     - $$\mu$$ is the mean
     - $$\sigma$$ is the standard deviation

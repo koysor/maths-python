@@ -1,10 +1,6 @@
 import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt
-from sys import path as sys_path
-
-sys_path.append("app")
-from utils import display_run_python_snippet
 
 st.set_page_config(page_title="Correlation", layout="wide")
 st.header("Correlation")
@@ -117,4 +113,7 @@ st.write(f"ρ = Cov / (σ_X·σ_Y) = {rho:.4f}")
 st.write(f"np.corrcoef check  = {np.corrcoef(X, Y)[0, 1]:.4f}")
 """
 
-display_run_python_snippet(snippet)
+col_code, _ = st.columns([4, 2])
+with col_code:
+    st.code(snippet, language="python")
+    exec(snippet)

@@ -1,5 +1,4 @@
 import streamlit as st
-import pathlib
 
 st.set_page_config(page_title="Maths Python", page_icon="📐", layout="wide")
 st.header("Snippets of Python and LaTeX Code for Maths Operations")
@@ -17,10 +16,4 @@ st.write(
 )
 
 
-col1, col2 = st.columns(2)
-
-with col1:
-    st.image("app/assets/images/maths_python", caption="Maths Python App", width=450)
-
-with col2:
-    st.write(f"Current working directory: {pathlib.Path().cwd()}")
+st.image("app/assets/images/maths_python", caption="Maths Python App", width=450)

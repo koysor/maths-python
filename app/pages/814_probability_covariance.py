@@ -1,10 +1,6 @@
 import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt
-from sys import path as sys_path
-
-sys_path.append("app")
-from utils import display_run_python_snippet
 
 st.set_page_config(page_title="Covariance", layout="wide")
 st.header("Covariance")
@@ -124,4 +120,7 @@ st.write(f"Cov(X, X) = Var(X)     = {cov_matrix[0, 0]:.4f}")
 st.write(f"np.var(X, ddof=1)      = {np.var(X, ddof=1):.4f}")
 """
 
-display_run_python_snippet(snippet)
+col_code, _ = st.columns([4, 2])
+with col_code:
+    st.code(snippet, language="python")
+    exec(snippet)
