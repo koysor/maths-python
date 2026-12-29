@@ -79,7 +79,6 @@ uv add <package>  # Add new dependency
 
 - 100s: Calculus/Differentiation
 - 200s: Integration techniques
-- 300s: Stochastic calculus
 - 700s: Linear algebra
 - 800s: Probability & statistics
 - 850s–860s: Algebra (logarithms, completing the square)
@@ -169,7 +168,7 @@ with col_right:
 
 - Use British English spellings (e.g., "colour", "centre", "organised", "behaviour")
 - Use two spaces after a full stop in new prose strings (`st.info`, `st.markdown`, etc.); older pages are mixed
-- New draft pages use `*_.py` pattern and are gitignored, but 7 older ones (e.g., `300_calculus_stochastic_.py`) are tracked, so edits to them do show up; pages without a numeric prefix appear in the sidebar but have no guaranteed ordering
+- New draft pages use `*_.py` pattern and are gitignored; pages without a numeric prefix appear in the sidebar but have no guaranteed ordering
 - Use `st.latex()` for math notation with SymPy's `latex()` function
 - Wide layout is standard: `st.set_page_config(layout="wide")`
 - Column-based layouts for side-by-side content

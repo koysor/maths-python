@@ -25,8 +25,8 @@ Docker instructions are in `docker/README.md`.
 
 `app/maths_python.py` is the Streamlit entry point. Streamlit discovers each
 Python file in `app/pages/` as a page; numeric filename prefixes set sidebar
-order and group topics (100s calculus, 200s integration, 300s stochastic
-calculus, 700s linear algebra, 800s probability and algebra, and 999s reference
+order and group topics (100s calculus, 200s integration,
+700s linear algebra, 800s probability and algebra, and 999s reference
 pages).
 `src/maths_lib/` is an installable package for calculations the reader never
 sees and helpers shared between pages; code displayed as part of a lesson stays
@@ -57,8 +57,7 @@ sets, so pages must not import from `app.`. Anything needed at runtime belongs i
   side-by-side code and output, define the code once as a string and both show
   and execute that same string.
 - Numeric page prefixes control order and are hidden in the UI. New draft pages
-  ending in `_.py` are gitignored, but 7 older ones (for example
-  `810_probability_poisson_.py`) are tracked, so edits to them do show up. Pages
+  ending in `_.py` are gitignored, although Streamlit still lists them. Pages
   without numeric prefixes have no guaranteed sidebar order.
 - Keep heatmap scales comparable: use `Blues` with `vmin=0` and
   `vmax=abs_max*2` for non-negative matrices; use `RdBu_r` with symmetric

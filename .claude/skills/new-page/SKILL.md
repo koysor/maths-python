@@ -19,7 +19,6 @@ If no topic was given, ask the user what mathematical topic they want to add.
 1. **Determine the file number prefix** — scan `app/pages/` to find the right numeric slot:
    - 100s: Calculus / Differentiation
    - 200s: Integration
-   - 300s: Stochastic calculus
    - 700s: Linear algebra
    - 800s: Probability & statistics
    - 850s–860s: Algebra
@@ -98,7 +97,7 @@ with col_right:
 | Figure size | `figsize=(8, 4)` or smaller — no wider than 10 |
 | Heatmaps — non-negative | `cmap="Blues"`, `vmin=0`, `vmax=abs_max*2` |
 | Heatmaps — with negatives | `cmap="RdBu_r"`, symmetric `vmin=-abs_max`, `vmax=abs_max` |
-| Draft pages | Suffix `_` before `.py` (e.g. `300_stochastic_.py`) to hide from sidebar |
+| Draft pages | Suffix `_` before `.py` (e.g. `800_draft_.py`) to keep it out of git; Streamlit still lists it in the sidebar |
 | Captions | `st.caption()` for small explanatory notes (e.g. Bessel's correction) |
 
 ## After writing
