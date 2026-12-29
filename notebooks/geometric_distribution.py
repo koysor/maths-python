@@ -78,7 +78,7 @@ def _(mo):
 
     $$P(X > r) = q^r, \qquad P(X \le r) = 1 - q^r.$$
 
-    Some books, and `numpy` users should check this, count the *failures* before the first success instead, which is $X - 1$.
+    Some books count the *failures* before the first success instead, which is $X - 1$.  NumPy and SciPy count trials, as here.
 
     ## 2. Mean and variance
     """)

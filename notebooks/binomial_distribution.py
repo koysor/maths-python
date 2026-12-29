@@ -462,7 +462,7 @@ def _(mo):
     Defaults are correlated but the average default probability is still 5%.  Is the chance of **no** defaults higher or lower than with independent loans?
     """),
             mo.accordion({"Show the answer": mo.md(r"""
-    Higher.  Correlation fattens both ends: most years are calmer than average and a few are far worse.  With the default settings, move the sliders above and compare.
+    Higher.  Correlation fattens both ends: most years are calmer than average and a few are far worse.  Move the sliders above to compare the two.
     """)}),
         ]
     )

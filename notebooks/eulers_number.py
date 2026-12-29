@@ -63,7 +63,7 @@ def _(mo):
 
     $$e = \lim_{n \to \infty} \left( 1 + \frac{1}{n} \right)^n$$
 
-    The function $y = e^x$ has a slope of 1 at $x = 0$ .
+    The function $y = e^x$ has a slope of 1 at $x = 0$.
     The gradient of the function $e^x$ is also $e^x$.
     """)
     return

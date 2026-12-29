@@ -101,6 +101,7 @@ def _(mo):
     | $\bar{X}$ | Sample mean: a bar means an average |
     | $\sum_{i=1}^{n}$ | Add up the terms for $i = 1$ to $n$ |
     | $\xrightarrow{n \to \infty}$ | Tends to, as $n$ grows without limit ($\infty$ is infinity) |
+    | $\approx$ | Is approximately equal to; after a random variable, "is approximately distributed as" |
     | $\mathcal{N}(\mu, \sigma^2)$ | Normal distribution with mean $\mu$ and variance $\sigma^2$ |
     | $\ge$ | Is greater than or equal to (at least) |
     | $<$ | Is less than |
@@ -117,7 +118,7 @@ def _(mo):
 
     be their sample mean.  $\bar{X}$ is itself a random variable, and for large $n$
 
-    $$\bar{X} \;\xrightarrow{n \to \infty}\; \mathcal{N}\!\left(\mu,\ \frac{\sigma^2}{n}\right), \qquad\text{equivalently}\qquad \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \;\xrightarrow{n \to \infty}\; \mathcal{N}(0, 1).$$
+    $$\bar{X} \approx \mathcal{N}\!\left(\mu,\ \frac{\sigma^2}{n}\right), \qquad\text{or, stated exactly,}\qquad \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \;\xrightarrow{n \to \infty}\; \mathcal{N}(0, 1).$$
 
     | Ingredient | What it means |
     |---|---|
