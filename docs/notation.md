@@ -369,7 +369,7 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 | $p^{\mathbb{P}}$ | Real-world probability of an up move, $\frac{e^{\mu\Delta t} - d}{u - d}$ | QF | Does not enter the price |
 | $V^+$, $V^-$ | Option values after an up and a down move in a binomial tree | QF | |
 | $S_{i,j}$, $V_{i,j}$ | Stock price and option value at node $(i, j)$ of a tree: step $i$, after $j$ down moves | QF | |
-| $D_T$, $F_T$ | Discount factor and forward price to $T$ | — | |
+| $D_T$, $F_T$ | Discount factor and forward price to $T$ | QF | |
 | $\kappa$, $\nu$ | Transaction cost rate; shares traded | — | |
 | $\Lambda(S)$ | Exotic payoff in static hedging | — | |
 | $r_b$, $r_q$ | Interest rates of the base and quote currencies of an FX pair (Garman–Kohlhagen) | — | $r_b$ plays the role of $q$; written this way because "domestic" and "foreign" are used both ways round |
@@ -380,8 +380,8 @@ Units (years, continuously compounded decimal rates, annualised volatility) and 
 |---|---|---|---|
 | $\sigma_{\text{imp}}$, $\sigma^{\text{mkt}}_{ij}$ | Implied volatility; market quote at expiry $T_i$, strike $K_j$ | QF | |
 | $\sigma_{\text{loc}}$ | Local volatility (Dupire) | — | |
-| $y = \ln(K/F_T)$ | Log-moneyness | — | Also a generic variable |
-| $w(T, y) = T\thinspace\sigma_{\text{imp}}^2$ | Total implied variance | — | Also portfolio weights |
+| $y = \ln(K/F_T)$ | Log-moneyness | QF | Also a generic variable |
+| $w(T, y) = T\thinspace\sigma_{\text{imp}}^2$ | Total implied variance | QF | Also portfolio weights |
 | $g$ | Denominator of the Dupire formula in $(w, y)$ form | — | |
 | $`\text{RR}_{25}`$, $`\text{BF}_{25}`$ | 25-delta risk reversal (call vol minus put vol, a measure of skew) and butterfly (average wing vol minus ATM vol, a measure of curvature) | — | FX quoting convention |
 
